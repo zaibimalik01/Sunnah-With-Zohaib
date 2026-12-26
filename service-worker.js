@@ -1,12 +1,12 @@
-const C='sunnah-with-zohaib-v70';
-const FILES=['./','./index.html','./fonts.css?v=70','./style.css?v=70','./script.js?v=70','./prayer.js?v=70','./data.js?v=70','./translations.js?v=70','./extra-data.js?v=70','./add-tools.js?v=70','./add-worship.js?v=70','./add-general.js?v=70','./add-hadith.js?v=70','./islam-expand.js?v=70','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v71';
+const FILES=['./','./index.html','./fonts.css?v=71','./style.css?v=71','./script.js?v=71','./prayer.js?v=71','./data.js?v=71','./translations.js?v=71','./extra-data.js?v=71','./add-tools.js?v=71','./add-worship.js?v=71','./add-general.js?v=71','./add-hadith.js?v=71','./islam-expand.js?v=71','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=70','./script.js?v=70','./data.js?v=70'];
+const CORE=['./index.html','./style.css?v=71','./script.js?v=71','./data.js?v=71'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);
@@ -33,7 +33,11 @@ self.addEventListener('fetch',e=>{
   const url=new URL(e.request.url);
   const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
-    const cached=await caches.match(e.request,{ignoreSearch:true});
+    const curCache=await caches.open(C);
+    /* Version wali file exact match: purani style.css?v=71 nayi v71 ko na roke.
+       Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
+    let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
+    if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
     const net=fetch(e.request,{cache:sameOrigin?'no-cache':'default'}).then(res=>{
       if(res&&(res.ok||res.type==='opaque')){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
       return res;

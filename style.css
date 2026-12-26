@@ -457,6 +457,6 @@ footer,footer a,footer p,footer small{font-family:'Manrope',system-ui,sans-serif
 
 /* Malik 2026-12-26: Select Language box size hamesha Urdu wala jitna,
    English ya lambi language par bara na ho aur menu ke neeche na aaye. */
-header .langbar{display:flex;justify-content:center;width:100%;box-sizing:border-box;background:transparent;border:none;box-shadow:none;padding:0}
-header .lang-select-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:min(232px,calc(100vw - 136px));height:48px;min-height:48px;max-height:48px;box-sizing:border-box;padding:0 10px;font-size:.88rem;line-height:1;white-space:nowrap;overflow:hidden}
-header .lang-select-btn .lang-select-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header .langbar{display:flex!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0 auto 18px!important}
+header .lang-select-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;flex:0 0 auto!important;width:min(200px,calc(100vw - 136px))!important;min-width:min(200px,calc(100vw - 136px))!important;max-width:min(200px,calc(100vw - 136px))!important;height:48px!important;min-height:48px!important;max-height:48px!important;box-sizing:border-box!important;padding:0 8px!important;font-size:.8rem!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important}
+header .lang-select-btn .lang-select-label{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
