@@ -1037,7 +1037,7 @@ async function makeCardImage(id){
   x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,1306,972,140);
   x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,1306,972,140);
   x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
-  x.fillText('zaibimalik01.github.io/Sunnah-With-Zohaib',540,1352);
+  x.fillText(APP_URL.replace('https://','').replace(/\/$/,''),540,1352);
   x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
   x.fillText('by Malik Zada',540,1396);
   x.fillStyle='#f6d365';
