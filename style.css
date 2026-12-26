@@ -454,3 +454,9 @@ body:not(.ltr),body:not(.ltr) button,body:not(.ltr) input,body:not(.ltr) select,
 body.ltr,body.ltr button,body.ltr input,body.ltr select,body.ltr textarea,body.ltr p,body.ltr .fdesc,body.ltr .daily-tr{font-family:'Manrope','Noto Sans KR',system-ui,sans-serif}
 body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,.drawer-head b,.flogo,footer .flogo,.mailing h3{font-family:'Fraunces','Manrope',serif}
 footer,footer a,footer p,footer small{font-family:'Manrope',system-ui,sans-serif}
+
+/* Malik 2026-12-26: Select Language box size hamesha Urdu wala jitna,
+   English ya lambi language par bara na ho aur menu ke neeche na aaye. */
+header .langbar{display:flex;justify-content:center;width:100%;box-sizing:border-box;background:transparent;border:none;box-shadow:none;padding:0}
+header .lang-select-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:min(232px,calc(100vw - 136px));height:48px;min-height:48px;max-height:48px;box-sizing:border-box;padding:0 14px;font-size:.95rem;line-height:1;white-space:nowrap;overflow:hidden}
+header .lang-select-btn .lang-select-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
