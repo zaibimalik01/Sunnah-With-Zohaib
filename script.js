@@ -409,9 +409,9 @@ function bindCards(root){
   });
 }
 const APP_URL='https://zaibimalik01.github.io/Sunnah-With-Zohaib/';
-function shareTextOf(id,it){return locTitle(id,it)+'\n\n'+(it.a||'')+'\n\n'+(locText(id,it)||'')+'\n\n— Sunnah With Zohaib\n'+APP_URL;}
+function shareTextOf(id,it){return locTitle(id,it)+'\n\n'+(it.full||it.a||'')+'\n\n'+(locText(id,it)||'')+(locImp(id,it)?'\n\n'+locImp(id,it):'')+'\n\n— Sunnah With Zohaib\n'+APP_URL;}
 /* Share sheet: native share (all installed apps incl. Instagram/TikTok) + platform buttons */
-function openShareSheet(title,text,file,imgUrl){
+function openShareSheet(title,text,file,imgUrl,files){
   closeShareSheet();
   const note=lang==='ur'?'Instagram اور TikTok کے لیے پہلا بڑا بٹن دبائیں، موبائل کی شیئر لسٹ میں تمام ایپس آئیں گی۔ تصویر وہاں سے بھیجیں۔':lang==='ko'?'Instagram과 TikTok은 첫 번째 큰 버튼을 누르세요. 휴대폰 공유 목록에 모든 앱이 나타납니다.':'For Instagram & TikTok tap the first big button — your phone share list shows all installed apps. Send the picture there.';
   const head=lang==='ur'?'کہاں شیئر کریں؟':lang==='ko'?'어디에 공유할까요?':'Share to';
@@ -444,7 +444,7 @@ function openShareSheet(title,text,file,imgUrl){
   ov.querySelector('#shClose').onclick=closeShareSheet;
   const nativeShare=async()=>{
     try{
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title,text});return;}
+      const shareFiles=(files&&files.length)?files:(file?[file]:[]);if(shareFiles.length&&navigator.canShare&&navigator.canShare({files:shareFiles})){await navigator.share({files:shareFiles,title,text});return;}
       if(navigator.share){await navigator.share({title,text,url:APP_URL});return;}
     }catch(e){if(e.name==='AbortError')return;}
     window.open('https://wa.me/?text='+enc,'_blank');
@@ -1033,73 +1033,152 @@ async function ensureCardFonts(title,arabic,translation){
     await document.fonts.ready;
   }catch(e){}
 }
+/* Malik 2026-12-28: saved/shared pic mein POORA text, size thora chhota taake araam se sama jaye — Arabic mukammal,
+   tarjuma poora, tafseel/fazeelat aur source bhi. Kuch kata nahi jata:
+   pic ki lambai text ke hisaab se barhti hai, aur bohat lamba item
+   (masalan mukammal Surah Baqarah) hisson (Part 1, 2...) mein jata hai
+   taake har hissa parhne layak rahe aur baat adhoori na rahe. */
+function cleanCardText(t){
+  return String(t||'')
+    .replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>/gi,'\n').replace(/<[^>]+>/g,'')
+    .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'")
+    .replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+}
+function wrapCardLines(x,text,maxW){
+  const lines=[];
+  for(const para of String(text).split('\n')){
+    const words=para.trim().split(/\s+/).filter(Boolean);
+    if(!words.length){lines.push('');continue;}
+    let line='';
+    for(let w of words){
+      while(x.measureText(w).width>maxW&&w.length>1){
+        let cut=w.length-1;
+        while(cut>1&&x.measureText(w.slice(0,cut)).width>maxW)cut--;
+        if(line){lines.push(line);line='';}
+        lines.push(w.slice(0,cut));w=w.slice(cut);
+      }
+      if(line&&x.measureText(line+' '+w).width>maxW){lines.push(line);line=w;}
+      else line=line?line+' '+w:w;
+    }
+    if(line)lines.push(line);
+  }
+  while(lines.length&&lines[lines.length-1]==='')lines.pop();
+  return lines;
+}
 async function makeCardImage(id){
   const it=itemOf(id);if(!it)return null;
-  const title=locTitle(id,it),arabic=(it.a||'').slice(0,260),translation=(locText(id,it)||'').slice(0,340);
+  const [k,idx]=id.split(':');
+  const ur=lang==='ur';
+  const title=cleanCardText(locTitle(id,it));
+  const arabic=cleanCardText(it.full||it.a||'');           /* mukammal Arabic, kata nahi */
+  const translation=cleanCardText(locText(id,it)||'');    /* poora tarjuma */
+  const imp=cleanCardText(locImp(id,it)||'');              /* tafseel/fazeelat + source */
   await ensureCardFonts(title,arabic,translation);
-  const c=document.createElement('canvas');c.width=1080;c.height=1500;
-  const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,1500);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#06231a');
-  x.fillStyle=g;x.fillRect(0,0,1080,1500);
-  x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,1008,1428);
-  x.strokeStyle='rgba(201,162,39,.45)';x.lineWidth=2;x.strokeRect(54,54,972,1392);
-  x.textAlign='center';x.direction='ltr';
-  x.fillStyle='#c9a227';x.font='bold 54px Georgia,serif';
-  x.fillText('☪ SUNNAH WITH ZOHAIB',540,145);
-  /* Title: Urdu ho to Jameel Noori Nastaleeq */
-  x.fillStyle='#fdf8ec';
-  x.font=lang==='ur'?'54px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif':'bold 46px Georgia,serif';
-  x.direction=lang==='ur'?'rtl':'ltr';
-  wrapText(x,title,540,255,920,lang==='ur'?92:58,2);
-  /* Arabic: Traditional Arabic */
-  x.font='64px "Traditional Arabic","Amiri",serif';x.fillStyle='#f6d365';x.direction='rtl';
-  wrapText(x,arabic,540,500,900,104,5);
-  /* Tarjuma: Urdu ho to Jameel Noori Nastaleeq */
-  x.fillStyle='#fdf8ec';
-  x.font=lang==='ur'?'46px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif':'38px Georgia,serif';
-  x.direction=lang==='ur'?'rtl':'ltr';
-  wrapText(x,translation,540,1050,900,lang==='ur'?78:52,3);
-  /* Neeche band: link, naam aur source line — har pic par lazmi */
-  x.direction='ltr';
-  x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,1306,972,140);
-  x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,1306,972,140);
-  x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
-  x.fillText('zaibimalik01.github.io/Sunnah-With-Zohaib',540,1352); /* Malik 2026-12-26 pakka: pic par hamesha Zohaib link */
-  x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
-  x.fillText('by Malik Zada',540,1396);
-  x.fillStyle='#f6d365';
-  const partnerLine='Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com';
-  let pSize=27;x.font='bold '+pSize+'px Georgia,serif';
-  while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='bold '+pSize+'px Georgia,serif';}
-  x.fillText(partnerLine,540,1436);
-  return new Promise(res=>c.toBlob(blob=>{
-    if(!blob){res(null);return;}
-    res({file:new File([blob],'Sunnah-With-Zohaib.png',{type:'image/png'}),url:URL.createObjectURL(blob)});
-  },'image/png'));
+  const nast='"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif';
+  const geo='Georgia,"Noto Sans KR",serif';
+  const secs=[];
+  if(title)secs.push({text:title,font:ur?'48px '+nast:'bold 42px '+geo,lh:ur?84:54,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:34});
+  if(arabic)secs.push({text:arabic,font:'52px "Traditional Arabic","Amiri",serif',lh:88,color:'#f6d365',dir:'rtl',gap:40,divider:true});
+  if(translation)secs.push({label:cleanCardText(t().tarjuma),text:translation,font:ur?'40px '+nast:'34px '+geo,lh:ur?70:48,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:36,divider:true});
+  if(imp)secs.push({label:cleanCardText(t().fazeelat),text:imp,font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:32,divider:true});
+  if(typeof GRADE!=='undefined'&&GRADE[k]){
+    secs.push({text:cleanCardText(L2().grade+' '+(GRADE[k][lang]||GRADE[k].en)),font:ur?'36px '+nast:'bold 29px '+geo,lh:ur?64:42,color:'#f6d365',dir:ur?'rtl':'ltr',gap:26,divider:true});
+    secs.push({text:cleanCardText((SHARAH[lang]||SHARAH.en)+'\n'+L2().amal+' '+(AMAL[(+idx)%AMAL.length][lang]||AMAL[(+idx)%AMAL.length].en)),font:ur?'36px '+nast:'29px '+geo,lh:ur?64:42,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:30});
+  }
+  if(k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[idx])
+    secs.push({label:cleanCardText(L2().surahIntro),text:cleanCardText(SURAH_INTRO[idx][lang]||SURAH_INTRO[idx].en),font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:30,divider:true});
+  /* Pehle naapo, phir lambai tay karo — khaali jagah nahi, kata text nahi */
+  const meas=document.createElement('canvas').getContext('2d');
+  const W=1080,TEXTW=900,HEADER=190,FOOTER=196,TOP=54;
+  for(const sec of secs){
+    meas.font=sec.font;
+    sec.lines=wrapCardLines(meas,sec.text,TEXTW);
+    sec.labelH=sec.label?(ur?64:50):0;
+    sec.h=sec.labelH+sec.lines.length*sec.lh+sec.gap;
+  }
+  /* Bohat lamba text hisson mein: har hissa parhne layak, baat poori */
+  const MAXH=14500,pages=[];let page=[],pageH=HEADER+FOOTER+TOP;
+  for(const sec of secs){
+    let start=0;
+    while(start<sec.lines.length||(start===0&&!sec.lines.length)){
+      const room=MAXH-pageH-(start===0?sec.labelH:0)-sec.gap;
+      const fit=Math.max(1,Math.floor(room/sec.lh));
+      const take=Math.min(fit,sec.lines.length-start);
+      const chunk={sec,lines:sec.lines.slice(start,start+take),label:start===0?sec.label:null};
+      page.push(chunk);
+      pageH+=(start===0?sec.labelH:0)+take*sec.lh+(start+take>=sec.lines.length?sec.gap:24);
+      start+=take;
+      if(start<sec.lines.length){pages.push({chunks:page,h:pageH});page=[];pageH=HEADER+FOOTER+TOP;}
+      if(!sec.lines.length)break;
+    }
+  }
+  if(page.length)pages.push({chunks:page,h:pageH});
+  const files=[];let firstUrl=null;
+  for(let p=0;p<pages.length;p++){
+    const H=Math.max(980,Math.ceil(pages[p].h)+120); /* divider/label slack: text footer se na takraye */
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b3d2e');g.addColorStop(1,'#06231a');
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);
+    x.strokeStyle='rgba(201,162,39,.45)';x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
+    x.textAlign='center';x.textBaseline='alphabetic';
+    x.direction='ltr';x.fillStyle='#c9a227';x.font='bold 54px Georgia,serif';
+    x.fillText('☪ SUNNAH WITH ZOHAIB',540,145);
+    if(pages.length>1){x.font='bold 30px Georgia,serif';x.fillStyle='#f6d365';
+      x.fillText('Part '+(p+1)+' / '+pages.length,540,190);}
+    let y=TOP+HEADER-40;
+    for(const chunk of pages[p].chunks){
+      const sec=chunk.sec;
+      if(sec.divider&&chunk.label!==undefined&&pages[p].chunks.indexOf(chunk)>0){
+        x.strokeStyle='rgba(201,162,39,.5)';x.lineWidth=2;
+        x.beginPath();x.moveTo(240,y-6);x.lineTo(840,y-6);x.stroke();y+=22;
+      }
+      if(chunk.label){
+        x.direction=ur?'rtl':'ltr';x.fillStyle='#c9a227';
+        x.font=ur?'40px '+nast:'bold 29px '+geo;
+        y+=ur?52:38;x.fillText(chunk.label,540,y);y+=12;
+      }
+      x.direction=sec.dir;x.fillStyle=sec.color;x.font=sec.font;
+      for(const line of chunk.lines){y+=sec.lh;x.fillText(line,540,y-Math.round(sec.lh*0.22));}
+      y+=sec.gap;
+    }
+    /* Neeche band: link, naam aur source line — har pic par lazmi */
+    const fy=H-54-140;
+    x.direction='ltr';
+    x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,fy,972,140);
+    x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,fy,972,140);
+    x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
+    x.fillText('zaibimalik01.github.io/Sunnah-With-Zohaib',540,fy+46);
+    x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
+    x.fillText('by Malik Zada',540,fy+90);
+    x.fillStyle='#f6d365';
+    const partnerLine='Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com';
+    let pSize=27;x.font='bold '+pSize+'px Georgia,serif';
+    while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='bold '+pSize+'px Georgia,serif';}
+    x.fillText(partnerLine,540,fy+130);
+    const blob=await new Promise(res=>c.toBlob(res,'image/png'));
+    if(!blob)continue;
+    const name=pages.length>1?'Sunnah-With-Zohaib-Part-'+(p+1)+'-of-'+pages.length+'.png':'Sunnah-With-Zohaib.png';
+    files.push(new File([blob],name,{type:'image/png'}));
+    if(!firstUrl)firstUrl=URL.createObjectURL(blob);
+  }
+  if(!files.length)return null;
+  return {file:files[0],files,url:firstUrl};
 }
 /* Save Pic button: sirf pic download/save hoti hai, share sheet nahi khulti */
 async function saveImage(id,btn){
   const it=itemOf(id);if(!it)return;
   const made=await makeCardImage(id);if(!made)return;
-  downloadFile(made.file);
+  (made.files||[made.file]).forEach((f,i)=>setTimeout(()=>downloadFile(f),i*450));
   if(btn){const old=btn.textContent;btn.textContent=L2().savedImg;setTimeout(()=>{btn.textContent=old;},2200);}
 }
 /* Share Pic button: pic alag alag platforms par share hoti hai */
 async function shareImage(id){
   const it=itemOf(id);if(!it)return;
   const made=await makeCardImage(id);if(!made)return;
-  openShareSheet(locTitle(id,it),shareTextOf(id,it),made.file,made.url);
-}
-function wrapText(x,text,cx,y,maxW,lh,maxLines){
-  const words=String(text).split(/\s+/);let line='',lines=0;
-  for(const w of words){
-    if(x.measureText(line+' '+w).width>maxW&&line){
-      x.fillText(line,cx,y);y+=lh;lines++;line=w;
-      if(lines>=maxLines)return y;
-    }else line=line?line+' '+w:w;
-  }
-  if(line&&lines<maxLines)x.fillText(line,cx,y);
-  return y+lh;
+  openShareSheet(locTitle(id,it),shareTextOf(id,it),made.file,made.url,made.files);
 }
 /* ---- qari recitation for surah folder ---- */
 const SURAH_NUM=[1,2,2,2,3,18,36,55,56,67,93,94,97,99,103,109,112,113,114];
@@ -1360,7 +1439,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=81';
+    const sc=document.createElement('script');sc.src=f+'?v=82';
     sc.onload=()=>{if(i<=5)refresh();next();}; /* i=5 dedupe.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
