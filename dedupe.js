@@ -16,4 +16,6 @@ Object.keys(REPL).forEach(function(id){
  DATA[k].items[i]={n:r.n,c:r.c||1,a:r.a,u:r.u,i:r.i};
  if(typeof TR!=='undefined')TR[id]=r.tr;
 });
+/* Malik 2026-12-27 audit: aakhri exact duplicate (Tasbeeh-e-Fatima tasbeeh+namaz dono mein) — namaz wali jagah nayi masnoon dua, source ke saath */
+if(DATA.namaz&&DATA.namaz.items[5]){DATA.namaz.items[5]={n:'نماز کے بعد: اَللّٰهُمَّ أَنْتَ السَّلَام',c:1,a:'اَللّٰهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',u:'اے اللہ! تو ہی سلامتی والا ہے اور تیری ہی طرف سے سلامتی ہے، تو بڑا بابرکت ہے اے جلال و اکرام والے۔',i:'حوالہ: صحیح مسلم 591'};if(typeof TR!=='undefined')TR['namaz:5']={ne:'After prayer: Allahumma Antas-Salam',ue:'O Allah, You are As-Salam (the Source of Peace) and from You comes all peace. Blessed are You, O Possessor of Majesty and Honour.',ie:'Source: Sahih Muslim 591',nk:'예배 후: 알라훔마 안타스살람',uk:'오 알라, 당신은 평안의 근원이시며 모든 평안은 당신으로부터 옵니다. 위엄과 영광의 소유자시여, 당신은 복되십니다.',ik:'출처: Sahih Muslim 591'};}
 })();
