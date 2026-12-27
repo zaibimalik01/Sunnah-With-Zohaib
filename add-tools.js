@@ -1,5 +1,5 @@
 /* =====================================================================
-   Sunnah With Zaibi — add-tools.js (NEW, self-contained, additive only)
+   Sunnah With Zohaib — add-tools.js (NEW, self-contained, additive only)
    ---------------------------------------------------------------------
    Malik ka hukm (2026-12-26): Islam24/7 jaisi features add karo
    (Ruqyah audio NAHI), lekin app ki layout / settings / scroll /

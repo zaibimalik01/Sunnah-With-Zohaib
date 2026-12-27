@@ -1,4 +1,4 @@
-// Sunnah With Zaibi — offline prayer times (PrayTimes algorithm) + Qibla.
+// Sunnah With Zohaib — offline prayer times (PrayTimes algorithm) + Qibla.
 // Pure local astronomical calculation: no internet needed after install.
 // Works in browser (window.SWZ) and Node (module.exports) for testing.
 (function (root) {
