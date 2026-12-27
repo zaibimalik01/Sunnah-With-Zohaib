@@ -27,18 +27,18 @@ quran:{en:['Surahs of the Quran','Complete virtuous surahs — tap Read More, wo
 hifazat:{en:['Protection Duas','Protection from every evil, envy and calamity'],ko:['보호 두아','모든 악과 질투와 재난으로부터의 보호']},
 rizq:{en:['Rizq & Barakah','Duas for halal provision, blessing and relief'],ko:['리스크와 바라카','할랄 생계와 축복과 어려움을 위한 두아']},
 ramadan:{en:['Ramadan & Hajj','Duas for fasting, Laylatul Qadr, Hajj and Umrah'],ko:['라마단과 핫즈','단식, 라일라툴 까드르, 핫즈와 움라 두아']},
-mishkat:{en:['Duas from Mishkat al-Masabih','Selected authentic duas from Kitab ad-Da‘awaat'],ko:['미슈카트 알마사비흐의 두아','키탑 앗다아와트에서 선별한 두아']},
-bukhari:{en:['Duas from Sahih al-Bukhari','Selected famous authentic duas with references'],ko:['사히 알부카리의 두아','출처와 함께 선별한 유명한 두아']},
-muslim:{en:['Duas from Sahih Muslim','Selected famous authentic duas with references'],ko:['사히 무슬림의 두아','출처와 함께 선별한 유명한 두아']},
-abudawud:{en:['Duas from Sunan Abi Dawud','Selected famous authentic duas with references'],ko:['수난 아비 다우드의 두아','출처와 함께 선별한 유명한 두아']},
+mishkat:{en:['Hadiths from Mishkat al-Masabih','Selected authentic duas from Kitab ad-Da‘awaat'],ko:['미슈카트 알마사비흐의 두아','키탑 앗다아와트에서 선별한 두아']},
+bukhari:{en:['Hadiths from Sahih al-Bukhari','Selected famous authentic duas with references'],ko:['사히 알부카리의 두아','출처와 함께 선별한 유명한 두아']},
+muslim:{en:['Hadiths from Sahih Muslim','Selected famous authentic duas with references'],ko:['사히 무슬림의 두아','출처와 함께 선별한 유명한 두아']},
+abudawud:{en:['Hadiths from Sunan Abi Dawud','Selected famous authentic duas with references'],ko:['수난 아비 다우드의 두아','출처와 함께 선별한 유명한 두아']},
 tirmizi:{en:['Duas from Jami‘ at-Tirmidhi','Selected famous authentic duas with references'],ko:['자미 앗티르미디의 두아','출처와 함께 선별한 유명한 두아']},
 nasai:{en:['Duas from Sunan an-Nasa’i','Selected famous authentic duas with references'],ko:['수난 안나사이의 두아','출처와 함께 선별한 유명한 두아']},
-ibnmajah:{en:['Duas from Sunan Ibn Majah','Selected authentic duas with Urdu translation and references'],ko:['수난 이븐 마자의 두아','우르두 번역과 출처 포함']},
-muwatta:{en:['Duas from Muwatta Imam Malik','Selected authentic duas with Urdu translation and references'],ko:['무왓타 이맘 말릭의 두아','우르두 번역과 출처 포함']},
-musnadahmad:{en:['Duas from Musnad Ahmad','Selected authentic duas with Urdu translation and references'],ko:['무스나드 아흐마드의 두아','우르두 번역과 출처 포함']},
-ibnhibban:{en:['Duas from Sahih Ibn Hibban','Selected authentic duas with Urdu translation and references'],ko:['사히 이븐 힙반의 두아','우르두 번역과 출처 포함']},
-mustadrak:{en:['Duas from Mustadrak al-Hakim','Duas declared authentic by Imam al-Hakim, with references'],ko:['무스타드라크 알하킴의 두아','이맘 알하킴이 사히로 판정한 두아']},
-mishkat2:{en:['More Duas from Mishkat','More selected authentic duas with references'],ko:['미슈카트의 추가 두아','출처와 함께 선별한 추가 두아']},
+ibnmajah:{en:['Hadiths from Sunan Ibn Majah','Selected authentic duas with Urdu translation and references'],ko:['수난 이븐 마자의 두아','우르두 번역과 출처 포함']},
+muwatta:{en:['Hadiths from Muwatta Imam Malik','Selected authentic duas with Urdu translation and references'],ko:['무왓타 이맘 말릭의 두아','우르두 번역과 출처 포함']},
+musnadahmad:{en:['Hadiths from Musnad Ahmad','Selected authentic duas with Urdu translation and references'],ko:['무스나드 아흐마드의 두아','우르두 번역과 출처 포함']},
+ibnhibban:{en:['Hadiths from Sahih Ibn Hibban','Selected authentic duas with Urdu translation and references'],ko:['사히 이븐 힙반의 두아','우르두 번역과 출처 포함']},
+mustadrak:{en:['Hadiths from Mustadrak al-Hakim','Duas declared authentic by Imam al-Hakim, with references'],ko:['무스타드라크 알하킴의 두아','이맘 알하킴이 사히로 판정한 두아']},
+mishkat2:{en:['More Hadiths from Mishkat','More selected authentic duas with references'],ko:['미슈카트의 추가 두아','출처와 함께 선별한 추가 두아']},
 hisnehaseen:{en:['Duas from Hisn-e-Haseen','Selected authentic duas by Imam Ibn al-Jazari'],ko:['히스네 하신의 두아','이맘 이븐 알자자리의 선별 두아']},
 kitabuddua:{en:['Duas from Kitab ad-Dua (Tabarani)','Selected authentic duas by Imam at-Tabarani'],ko:['키탑 앗두아 (타바라니)의 두아','이맘 앗타바라니의 선별 두아']},
 amalyaum:{en:['Duas from Amal al-Yaum wal-Laylah','Selected authentic duas of Nasa’i and Ibn as-Sunni'],ko:['아말 알야움 왈라일라의 두아','나사이와 이븐 앗순니의 선별 두아']},
@@ -99,8 +99,24 @@ function applyMailingLang(){
   const n=document.getElementById('mailName');if(n)n.placeholder=a[2];
   const m=document.getElementById('mailMsg');if(m){m.textContent='';m.className='mail-msg';}
 }
-function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;return lang==='ur'||!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0]}
+function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;return lang==='ur'?(TITLE_UR[k]||DATA[k].title):(!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0])}
 function fDesc(k){if(!DATA[k])return '';return lang==='ur'||!F[k]?DATA[k].desc:(F[k][lang]||F[k].en)[1]}
+/* Malik 2026-12-27: har folder ka count label usi ki type ka ho —
+   Quran par Suraten, hadeeth par Hadeeth, Islam kya hai par Mazameen,
+   99 Naam par Naam, Sawal par Sawal, Seerat/Tareekh par Waqiat, duaon par Duayein */
+const COUNT_LABEL={
+ islamkya:['مضامین','topics','주제'],quranfull:['سورتیں','surahs','수라'],quran:['سورتیں','surahs','수라'],
+ names99:['نام','names','이름'],sawal:['سوال','questions','질문'],kids:['مضامین','topics','주제'],
+ seerat:['واقعات','events','사건'],anbiya:['انبیاء','prophets','예언자'],ghazwaat:['غزوات','battles','전투'],
+ 'islamic-history':['واقعات','events','사건'],manzil:['حصے','sections','부분'],namaznabvi:['قدم','steps','단계'],
+ subah:['اذکار','azkaar','아즈카르'],sham:['اذکار','azkaar','아즈카르'],tasbeeh:['اذکار','azkaar','아즈카르'],
+ soneazkar:['اذکار','azkaar','아즈카르'],darood:['درود','durood','두루드'],
+ bukhari:['حدیثیں','hadiths','하디스'],muslim:['حدیثیں','hadiths','하디스'],abudawud:['حدیثیں','hadiths','하디스'],
+ tirmizi:['حدیثیں','hadiths','하디스'],nasai:['حدیثیں','hadiths','하디스'],ibnmajah:['حدیثیں','hadiths','하디스'],
+ muwatta:['حدیثیں','hadiths','하디스'],musnadahmad:['حدیثیں','hadiths','하디스'],ibnhibban:['حدیثیں','hadiths','하디스'],
+ mustadrak:['حدیثیں','hadiths','하디스'],mishkat:['حدیثیں','hadiths','하디스'],mishkat2:['حدیثیں','hadiths','하디스']};
+function countLabel(k){const L=COUNT_LABEL[k];if(!L)return t().duas;return lang==='ur'?L[0]:lang==='ko'?L[2]:L[1];}
+const TITLE_UR={bukhari:'صحیح بخاری کی حدیثیں',muslim:'صحیح مسلم کی حدیثیں',abudawud:'سنن ابوداؤد کی حدیثیں',tirmizi:'جامع ترمذی کی حدیثیں',nasai:'سنن نسائی کی حدیثیں',ibnmajah:'سنن ابن ماجہ کی حدیثیں',muwatta:'موطا امام مالک کی حدیثیں',musnadahmad:'مسند احمد کی حدیثیں',ibnhibban:'صحیح ابن حبان کی حدیثیں',mustadrak:'مستدرک حاکم کی حدیثیں',mishkat:'مشکوٰۃ المصابیح کی حدیثیں',mishkat2:'مشکوٰۃ المصابیح کی مزید حدیثیں'};
 function applyLang(){
   document.documentElement.lang=selLang;
   document.documentElement.dir=langInfo()[3];
@@ -263,7 +279,7 @@ function home(restoreFolder){
       <button class="folder" data-k="${k}" style="animation-delay:${i*50}ms">
         <span class="ficon">${s.icon}</span>
         <b>${esc(fTitle(k))}</b>
-        <small>${s.items.length} ${t().duas}</small>
+        <small>${s.items.length} ${countLabel(k)}</small>
         <span class="fdesc">${esc(fDesc(k))}</span>
       </button>`}).join('')}</div>
   </section>`).join('');
@@ -1327,14 +1343,14 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 (function(){
   /* Counts pehle sahi hon: translations+expansion files SAB SE PEHLE,
      Quran ki 9MB files sab se aakhir mein (warna Subah 16 dikhta tha) */
-  const files=['add-general.js','add-worship.js','islam-expand.js','add-hadith.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
+  const files=['add-general.js','add-worship.js','islam-expand.js','add-hadith.js','dedupe.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
   let i=0;
   const refresh=()=>{try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}};
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=57';
-    sc.onload=()=>{if(i<=3)refresh();next();};
+    const sc=document.createElement('script');sc.src=f+'?v=74';
+    sc.onload=()=>{if(i<=4)refresh();next();};
     sc.onerror=next;document.body.appendChild(sc);
   };
   next();

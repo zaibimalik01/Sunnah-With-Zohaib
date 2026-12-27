@@ -1,12 +1,12 @@
-const C='sunnah-with-zohaib-v73';
-const FILES=['./','./index.html','./fonts.css?v=73','./style.css?v=73','./script.js?v=73','./prayer.js?v=73','./data.js?v=73','./translations.js?v=73','./extra-data.js?v=73','./add-tools.js?v=73','./add-worship.js?v=73','./add-general.js?v=73','./add-hadith.js?v=73','./islam-expand.js?v=73','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v74';
+const FILES=['./','./index.html','./fonts.css?v=74','./style.css?v=74','./script.js?v=74','./prayer.js?v=74','./data.js?v=74','./translations.js?v=74','./extra-data.js?v=74','./add-tools.js?v=74','./add-worship.js?v=74','./add-general.js?v=74','./add-hadith.js?v=74','./dedupe.js?v=74','./islam-expand.js?v=74','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=73','./script.js?v=73','./data.js?v=73'];
+const CORE=['./index.html','./style.css?v=74','./script.js?v=74','./data.js?v=74'];
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
     const c=await caches.open(C);
@@ -34,7 +34,7 @@ self.addEventListener('fetch',e=>{
   const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
     const curCache=await caches.open(C);
-    /* Version wali file exact match: purani style.css?v=73 nayi v73 ko na roke.
+    /* Version wali file exact match: purani style.css?v=74 nayi v74 ko na roke.
        Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
     let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
     if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
