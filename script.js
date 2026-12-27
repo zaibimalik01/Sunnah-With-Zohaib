@@ -219,19 +219,21 @@ async function daily(){
     try{localStorage.setItem('swz-ayah-'+lang,JSON.stringify({s,a,res}));}catch(e){}
     showAyah(res);
   }catch(e){/* offline cached/local ayat pehle se dikh rahi hai */}
-  const showHadith=j=>{box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${collapsible(j.hadeeth_ar,260)}</p><p class="daily-tr">${collapsible(j.hadeeth,340)}</p><p class="src">${esc(j.attribution)} · ${esc(j.grade)}<br>Source: HadeethEnc.com</p>`;};
+  /* Malik 2026-12-28: roz ki hadeeth ki tashreeh bhi select ki hui
+     language mein aaye. Pehle attribution mein Urdu tashreeh (it.i)
+     har language mein chipki hui thi aur purani cached copy bhi wahi
+     dikhati thi. Ab tarjuma+tashreeh locText/locImp se aate hain:
+     Urdu sirf Urdu select honay par, Korean na ho to English. */
+  const showHadith=j=>{box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="arabic">${collapsible(j.hadeeth_ar,260)}</p><p class="daily-tr" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}>${collapsible(j.hadeeth,340)}</p>${j.imp?`<div class="imp" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().fazeelat}</b> ${collapsible(j.imp,240)}</div>`:''}<p class="src">Source: HadeethEnc.com</p>`;};
   let hadithShown=false;
-  try{const saved=JSON.parse(localStorage.getItem('swz-hadith-'+(lang==='ur'?'ur':'en'))||'null');if(saved){showHadith(saved);hadithShown=true;}}catch(e){}
-  if(!hadithShown){
-    try{
-      const items=(DATA.bukhari&&DATA.bukhari.items)||[];
-      if(items.length){
-        const idx=day%items.length,it=items[idx],tr=(typeof TR!=='undefined'&&TR['bukhari:'+idx])||null;
-        const txt=lang==='ur'?it.u:(tr?(lang==='en'?tr.ue:tr.uk):it.u);
-        showHadith({hadeeth_ar:it.a,hadeeth:txt,attribution:it.i||'Sahih al-Bukhari',grade:''});hadithShown=true;
-      }
-    }catch(e){}
-  }
+  try{localStorage.removeItem('swz-hadith-ur');localStorage.removeItem('swz-hadith-en');}catch(e){}
+  try{
+    const items=(DATA.bukhari&&DATA.bukhari.items)||[];
+    if(items.length){
+      const idx=day%items.length,it=items[idx],id='bukhari:'+idx;
+      showHadith({hadeeth_ar:it.a,hadeeth:locText(id,it),imp:locImp(id,it)});hadithShown=true;
+    }
+  }catch(e){}
   if(!hadithShown)box.children[1].innerHTML=`<h3>${t().dailyHadith}</h3><p class="daily-load">${t().loading}</p>`;
   /* Hadees rozana Islami tareekh ke saath local data se change hoti hai, offline */
 }
@@ -403,9 +405,14 @@ function cardHTML(k,it,i){
 }
 function itemOf(id){const [k,i]=id.split(':');return DATA[k]&&DATA[k].items[+i];}
 function trOf(id){return (typeof TR!=='undefined'&&TR[id])||{};}
-function locTitle(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][0];return lang==='en'?(tr.ne||it.n):lang==='ko'?(tr.nk||it.n):it.n;}
-function locText(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][1];return lang==='en'?(tr.ue||it.u):lang==='ko'?(tr.uk||it.u):it.u;}
-function locImp(id,it){const tr=trOf(id);return lang==='en'?(tr.ie||it.i):lang==='ko'?(tr.ik||it.i):it.i;}
+/* Malik 2026-12-28: jo language select ho, title/tarjuma/tashreeh sab
+   usi mein aaye. Urdu sirf Urdu select honay par; select language mein
+   na mile to English, Urdu kabhi na ghuse. Korean tashreeh sirf source
+   line ho (tashreeh na ho) to English tashreeh aaye. */
+function srcOnlyImp(v){return !!v&&v.length<200&&/^(출처|Source)\s*[:：]/.test(v.trim());}
+function locTitle(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][0];return lang==='ur'?it.n:lang==='ko'?(tr.nk||tr.ne||''):lang==='en'?(tr.ne||''):'';}
+function locText(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][1];return lang==='ur'?it.u:lang==='ko'?(tr.uk||tr.ue||''):lang==='en'?(tr.ue||''):'';}
+function locImp(id,it){const tr=trOf(id);if(lang==='ur')return it.i||'';if(lang==='ko')return (tr.ik&&!srcOnlyImp(tr.ik))?tr.ik:(tr.ie||'');return tr.ie||'';}
 function bindCards(root){
   root.querySelectorAll('.card').forEach(card=>{
     const btn=card.querySelector('.count-btn'),bar=card.querySelector('.bar i'),target=+btn.dataset.c;let n=0;
@@ -1260,7 +1267,7 @@ async function makeCardImage(id){
   const title=cleanCardText(pick(it.n,tr.ne,tr.nk,xSel&&xSel[0]));
   const arabic=cleanCardText(it.full||it.a||'');           /* mukammal Arabic, kata nahi */
   const translation=cleanCardText(pick(it.u,tr.ue,tr.uk,xSel&&xSel[1])); /* poora tarjuma, aik hi language */
-  const imp=cleanCardText(pick(it.i,tr.ie,tr.ik,null));    /* tafseel/fazeelat + source, usi language ya English */
+  const imp=cleanCardText(pick(it.i,tr.ie,(tr.ik&&!srcOnlyImp(tr.ik))?tr.ik:null,null));    /* tafseel/fazeelat + source, usi language ya English */
   const ui=picLang==='ur'?UI.ur:picLang==='ko'?UI.ko:picLang===selLang?t():UI.en;
   const ui2=picLang==='ur'?LX2.ur:picLang==='ko'?LX2.ko:picLang===selLang?L2():LX2.en;
   const base3=['ur','en','ko'].includes(picLang)?picLang:'en';
@@ -1859,7 +1866,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=88';
+    const sc=document.createElement('script');sc.src=f+'?v=89';
     sc.onload=()=>{if(i<=7)refresh();next();}; /* i=7 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
