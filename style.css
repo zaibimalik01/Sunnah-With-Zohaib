@@ -536,3 +536,11 @@ h1{font-size:1.95rem!important;line-height:1.3!important}
 #tagu,.tagu{font-size:.92rem!important;line-height:1.65!important}
 header .tag{font-size:1.15rem!important}
 .arabic{font-size:calc(1.65rem*var(--fs))!important;line-height:2!important}
+
+/* Malik 2026-12-28 v79: section heading menu button (fixed top-left) se
+   na kate — heading/subtitle ko left jagah do, har language/direction.
+   Word size chota v78 wala hi rakha hai. */
+.group-head{padding-left:78px!important;box-sizing:border-box}
+.sec-head{padding-left:70px!important;padding-right:70px!important;box-sizing:border-box}
+.group-sec{scroll-margin-top:78px}
+@media(max-width:520px){.group-head{padding-left:72px!important}.sec-head{padding-left:62px!important;padding-right:62px!important}}

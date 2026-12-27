@@ -46,7 +46,8 @@ adhkar:{en:['Duas from Al-Adhkar (Nawawi)','Selected authentic duas by Imam an-N
 anbiya:{en:['The Noble Prophets ﷺ','Lives, call and lessons of the famous Prophets in detail'],ko:['존귀한 예언자들 ﷺ','유명한 예언자들의 삶과 가르침']},
 ghazwaat:{en:['Battles of the Prophet ﷺ','Details, causes and lessons of the famous expeditions'],ko:['예언자 ﷺ의 전투','유명한 원정들의 상세와 교훈']},
 'islamic-history':{en:['Islamic History','Key events and personalities from the Rashidun to the Ottomans'],ko:['이슬람 역사','라시둔 시대부터 오스만 시대까지']},
-seerat:{en:['Seerah of the Prophet ﷺ','From his blessed birth to his passing'],ko:['예언자 ﷺ의 시라','축복받은 탄생부터 서거까지']}
+seerat:{en:['Seerah of the Prophet ﷺ','From his blessed birth to his passing'],ko:['예언자 ﷺ의 시라','축복받은 탄생부터 서거까지']},
+quranfull:{en:['The Complete Quran','114 surahs, 6,236 verses — with vowels and translation, works offline'],ko:['꾸란 전문','114개 수라, 6,236구절 — 모음 기호와 번역 포함, 오프라인 가능']}
 };
 const CAT={azkaar:['subah','sham','munajat','rozmarra','darood','tasbeeh','namaz','quran','hifazat','rizq','ramadan'],books:['mishkat','bukhari','muslim','abudawud','tirmizi','nasai','ibnmajah','muwatta','musnadahmad','ibnhibban','mustadrak','mishkat2','hisnehaseen','kitabuddua','amalyaum','adhkar'],history:['anbiya','ghazwaat','islamic-history','seerat']};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -99,8 +100,15 @@ function applyMailingLang(){
   const n=document.getElementById('mailName');if(n)n.placeholder=a[2];
   const m=document.getElementById('mailMsg');if(m){m.textContent='';m.className='mail-msg';}
 }
-function fTitle(k){const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;return lang==='ur'?(TITLE_UR[k]||DATA[k].title):(!F[k]?DATA[k].title:(F[k][lang]||F[k].en)[0])}
-function fDesc(k){if(!DATA[k])return '';return lang==='ur'||!F[k]?DATA[k].desc:(F[k][lang]||F[k].en)[1]}
+/* Malik 2026-12-28 clarified: sirf Quran walay folder/section mein kharabi hai.
+   Sirf Quran folder titles/descriptions selected language mein; baqi folders same. */
+const F_AR={
+quran:['سور من القرآن','سور ذات فضل كاملة — اضغط اقرأ المزيد، تعمل دون إنترنت'],
+quranfull:['القرآن الكريم كاملًا','١١٤ سورة، ٦٢٣٦ آية — بالتشكيل والترجمة، يعمل دون إنترنت']};
+const GROUP_AR={quranG:['القرآن','سور ذات فضل كاملة مع التلاوة والتعريف']};
+const COUNT_AR={quranfull:'سورة',quran:'سورة'};
+function fTitle(k){if(selLang==='ar'&&F_AR[k])return F_AR[k][0];const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;if(lang==='ur')return TITLE_UR[k]||DATA[k].title;const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);return f?(f[lang]||f.en)[0]:k}
+function fDesc(k){if(selLang==='ar'&&F_AR[k])return F_AR[k][1];if(!DATA[k])return '';if(lang==='ur')return DATA[k].desc;const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);return f?(f[lang]||f.en)[1]:''}
 /* Malik 2026-12-27: har folder ka count label usi ki type ka ho —
    Quran par Suraten, hadeeth par Hadeeth, Islam kya hai par Mazameen,
    99 Naam par Naam, Sawal par Sawal, Seerat/Tareekh par Waqiat, duaon par Duayein */
@@ -115,7 +123,7 @@ const COUNT_LABEL={
  tirmizi:['حدیثیں','hadiths','하디스'],nasai:['حدیثیں','hadiths','하디스'],ibnmajah:['حدیثیں','hadiths','하디스'],
  muwatta:['حدیثیں','hadiths','하디스'],musnadahmad:['حدیثیں','hadiths','하디스'],ibnhibban:['حدیثیں','hadiths','하디스'],
  mustadrak:['حدیثیں','hadiths','하디스'],mishkat:['حدیثیں','hadiths','하디스'],mishkat2:['حدیثیں','hadiths','하디스']};
-function countLabel(k){const L=COUNT_LABEL[k];if(!L)return t().duas;return lang==='ur'?L[0]:lang==='ko'?L[2]:L[1];}
+function countLabel(k){if(selLang==='ar'&&COUNT_AR[k])return COUNT_AR[k];const L=COUNT_LABEL[k];if(!L)return t().duas;return lang==='ur'?L[0]:lang==='ko'?L[2]:L[1];}
 const TITLE_UR={bukhari:'صحیح بخاری کی حدیثیں',muslim:'صحیح مسلم کی حدیثیں',abudawud:'سنن ابوداؤد کی حدیثیں',tirmizi:'جامع ترمذی کی حدیثیں',nasai:'سنن نسائی کی حدیثیں',ibnmajah:'سنن ابن ماجہ کی حدیثیں',muwatta:'موطا امام مالک کی حدیثیں',musnadahmad:'مسند احمد کی حدیثیں',ibnhibban:'صحیح ابن حبان کی حدیثیں',mustadrak:'مستدرک حاکم کی حدیثیں',mishkat:'مشکوٰۃ المصابیح کی حدیثیں',mishkat2:'مشکوٰۃ المصابیح کی مزید حدیثیں'};
 function applyLang(){
   document.documentElement.lang=selLang;
@@ -274,7 +282,7 @@ function home(restoreFolder){
   <div class="cats"><button class="cat ${cat==='all'?'active':''}" data-c="all">${t().cats.all}</button>${GROUPS.map(g=>`<button class="cat ${g.id===cat?'active':''}" data-c="${g.id}">${g.icon} ${groupLabel(g)[0]}</button>`).join('')}</div>
   ` + groups.map(g=>`
   <section class="group-sec">
-    <div class="group-head"><h3>${g.icon} ${groupLabel(g)[0]}</h3><p>${g[lang][1]}</p></div>
+    <div class="group-head"><h3>${g.icon} ${groupLabel(g)[0]}</h3><p>${groupLabel(g)[1]}</p></div>
     <div class="folders">${g.folders.filter(k=>DATA[k]).map((k,i)=>{const s=DATA[k];return `
       <button class="folder" data-k="${k}" style="animation-delay:${i*50}ms">
         <span class="ficon">${s.icon}</span>
@@ -819,6 +827,7 @@ const GROUPS=[
   ko:['시라와 역사','예언자 ﷺ, 예언자들, 전투와 이슬람 역사']}
 ];
 function groupLabel(g){
+  if(selLang==='ar'&&GROUP_AR[g.id])return GROUP_AR[g.id];
   if(isBaseLang())return g[lang];
   const u=uiPack(),map={islamG:u.whatIslam,roz:u.dailyCompanion,quranG:u.quran,booksG:u.hadithBooks,mauqa:u.duasOccasion,historyG:u.seerahHistory};
   return [map[g.id]||g.en[0],g.en[1]];
@@ -1349,7 +1358,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=78';
+    const sc=document.createElement('script');sc.src=f+'?v=79';
     sc.onload=()=>{if(i<=5)refresh();next();}; /* i=5 dedupe.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
