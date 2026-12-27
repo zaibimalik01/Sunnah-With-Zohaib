@@ -709,3 +709,48 @@ body.ltr .plan-card h3,body.ltr .quick-card b{font-family:'Fraunces','Manrope','
    dir wale selector ke saath hai taake hamesha jeete. */
 html[dir="rtl"] .drawer.open,html[dir="ltr"] .drawer.open{transform:translateX(0)!important;visibility:visible!important}
 html[dir="rtl"] .drawer:not(.open),html[dir="ltr"] .drawer:not(.open){visibility:hidden}
+
+/* ===== v90 (2026-12-28): CONTRAST fix — Malik screenshot: roz wali hadeeth
+   ke gehre sabz card par tashreeh (.imp) ka gehra sabz text (#14532d)
+   ghayab tha. Wajah: .imp/.urdu halke background ke rang lete hain,
+   daily-card gehra hai. Ab gehre card par saara text cream/safed,
+   jaali pattern peeche halka, button/source saaf. ===== */
+.daily-card::before{opacity:.07}
+.daily-card::after{color:rgba(246,211,101,.08)}
+.daily-card,.aaj-card,.ramadan-card,.next-prayer,.drawer-head{color:#fdf8ec}
+.daily-card .imp,.aaj-card .imp,.ramadan-card .imp,
+.daily-card .sharah,.aaj-card .sharah,
+.daily-card .urdu,.aaj-card .urdu,
+.daily-card .daily-tr,.aaj-card .daily-tr,
+.daily-card p,.aaj-card p,.ramadan-card p{
+  color:#fdf8ec;background:rgba(255,255,255,.09);
+  border-color:rgba(246,211,101,.55)}
+.daily-card .daily-tr,.daily-card p.daily-tr,.aaj-card p{background:transparent}
+.daily-card .imp b,.aaj-card .imp b,.daily-card .sharah b{color:#f6d365}
+.daily-card .arabic,.aaj-card .arabic{color:#ffffff}
+.daily-card .grade-line,.aaj-card .grade-line{color:#a7f3c9}
+.daily-card .src,.aaj-card .src{color:#f6d365;font-weight:700}
+.daily-card .read-more,.aaj-card .read-more{
+  background:linear-gradient(160deg,#f6d365,#e8c04a);color:#3a2a00;
+  border-color:#c9a227;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.daily-card .read-more.open,.aaj-card .read-more.open{
+  background:#fdf8ec;color:#0b3d2e;border-color:#f6d365}
+/* halke card par gehra text pakka (folder item cards, light mode) */
+.card .imp,.card .sharah{color:#14532d}
+.card .sharah{background:rgba(201,162,39,.14)}
+.card .urdu{color:#1d3a2f}
+.card .grade-line{color:#0b5a3c}
+/* dark mode: har card par halka text, koi gehra text gehre par nahi */
+body.dark .card .imp,body.dark .card .sharah,body.dark .imp,body.dark .sharah{
+  color:#eafff2;background:rgba(255,255,255,.08)}
+body.dark .card .urdu,body.dark .urdu{color:#e8f3ec}
+body.dark .card .arabic{color:#fdf3d3}
+body.dark .grade-line{color:#7fd6ae}
+body.dark .read-more{background:linear-gradient(160deg,#f6d365,#e8c04a);color:#3a2a00;border-color:#c9a227}
+body.dark .read-more.open{background:#fdf8ec;color:#0b3d2e}
+body.dark .reminder-card p,body.dark .reminder-card .urdu{color:#fdf3d3}
+body.dark .drawer-item{color:#e8f3ec}
+body.dark .drawer-item .ddesc{color:#d8c98f}
+body.dark .folder .fdesc{color:#a8c8b8}
+body.dark .group-head p{color:#a8c8b8;opacity:1}
+.group-head p{opacity:1;color:#2c4a3d}
