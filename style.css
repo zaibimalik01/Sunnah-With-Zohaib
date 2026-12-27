@@ -702,3 +702,10 @@ body.dark .plan-juz{background:rgba(255,255,255,.07);color:#fdf3d3;border-color:
 html[lang="ur"] .plan-card h3,html[lang="ur"] .quick-card b,html[lang="ur"] .ramadan-count-label{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2}
 html[lang="ko"] .plan-card,html[lang="ko"] .quick-card,html[lang="ko"] .home-soc{font-family:'Noto Sans KR','Manrope',sans-serif}
 body.ltr .plan-card h3,body.ltr .quick-card b{font-family:'Fraunces','Manrope','Noto Sans KR',serif}
+
+/* Malik 2026-12-28 v87 menu fix: html[dir] .drawer ka transform !important
+   specificity mein .drawer.open se zyada tha, is liye open class lagne par bhi
+   drawer screen se bahir rehta tha (RTL 110%, LTR -110%). Open rule ab
+   dir wale selector ke saath hai taake hamesha jeete. */
+html[dir="rtl"] .drawer.open,html[dir="ltr"] .drawer.open{transform:translateX(0)!important;visibility:visible!important}
+html[dir="rtl"] .drawer:not(.open),html[dir="ltr"] .drawer:not(.open){visibility:hidden}
