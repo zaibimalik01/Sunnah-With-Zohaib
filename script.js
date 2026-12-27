@@ -394,8 +394,8 @@ function cardHTML(k,it,i){
 }
 function itemOf(id){const [k,i]=id.split(':');return DATA[k]&&DATA[k].items[+i];}
 function trOf(id){return (typeof TR!=='undefined'&&TR[id])||{};}
-function locTitle(id,it){const tr=trOf(id);return lang==='en'?(tr.ne||it.n):lang==='ko'?(tr.nk||it.n):it.n;}
-function locText(id,it){const tr=trOf(id);return lang==='en'?(tr.ue||it.u):lang==='ko'?(tr.uk||it.u):it.u;}
+function locTitle(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][0];return lang==='en'?(tr.ne||it.n):lang==='ko'?(tr.nk||it.n):it.n;}
+function locText(id,it){const tr=trOf(id);if(!isBaseLang()&&tr.x&&tr.x[selLang])return tr.x[selLang][1];return lang==='en'?(tr.ue||it.u):lang==='ko'?(tr.uk||it.u):it.u;}
 function locImp(id,it){const tr=trOf(id);return lang==='en'?(tr.ie||it.i):lang==='ko'?(tr.ik||it.i):it.i;}
 function bindCards(root){
   root.querySelectorAll('.card').forEach(card=>{
@@ -1023,14 +1023,24 @@ function calendarView(){
    HAR pic mein lazmi: Urdu = Jameel Noori Nastaleeq, Arabic = Traditional Arabic,
    aur neeche source line. Fonts pehle load kar ke phir canvas par likhte hain. */
 async function ensureCardFonts(title,arabic,translation){
+  /* Malik 2026-12-28: picture fonts app walay hi — Urdu Jameel Noori
+     Nastaleeq, Arabic Traditional Arabic, English Fraunces/Manrope
+     (app headings/body), Korean Noto Sans KR. Load ka intezaar lazmi,
+     fallback font picture mein na aaye. */
   try{
-    await Promise.all([
+    const loads=[
       document.fonts.load('54px "Jameel Noori Nastaleeq"',title||'اردو'),
       document.fonts.load('46px "Jameel Noori Nastaleeq"',translation||'اردو'),
       document.fonts.load('64px "Traditional Arabic"',arabic||'العربية'),
-      document.fonts.load('700 54px Georgia','SUNNAH WITH ZOHAIB')
-    ]);
-    await document.fonts.ready;
+      document.fonts.load('700 54px "Fraunces"','SUNNAH WITH ZOHAIB'),
+      document.fonts.load('600 42px "Fraunces"',title||'Sunnah'),
+      document.fonts.load('34px "Manrope"',translation||'Sunnah With Zohaib'),
+      document.fonts.load('700 34px "Manrope"','Content from IslamHouse.com'),
+      document.fonts.load('34px "Noto Sans KR"',translation||'한국어'),
+      document.fonts.load('700 42px "Noto Sans KR"',title||'한국어')
+    ];
+    await Promise.race([Promise.all(loads),new Promise(r=>setTimeout(r,6000))]);
+    await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))]);
   }catch(e){}
 }
 /* Malik 2026-12-28: saved/shared pic mein POORA text, size thora chhota taake araam se sama jaye — Arabic mukammal,
@@ -1076,9 +1086,9 @@ async function makeCardImage(id){
   const imp=cleanCardText(locImp(id,it)||'');              /* tafseel/fazeelat + source */
   await ensureCardFonts(title,arabic,translation);
   const nast='"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif';
-  const geo='Georgia,"Noto Sans KR",serif';
+  const geo=lang==='ko'?'"Noto Sans KR","Manrope",sans-serif':'"Manrope","Noto Sans KR",sans-serif';const headFont=lang==='ko'?'"Noto Sans KR",sans-serif':'"Fraunces","Manrope",serif';
   const secs=[];
-  if(title)secs.push({text:title,font:ur?'48px '+nast:'bold 42px '+geo,lh:ur?84:54,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:34});
+  if(title)secs.push({text:title,font:ur?'48px '+nast:'700 42px '+headFont,lh:ur?84:54,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:34});
   if(arabic)secs.push({text:arabic,font:'52px "Traditional Arabic","Amiri",serif',lh:88,color:'#f6d365',dir:'rtl',gap:40,divider:true});
   if(translation)secs.push({label:cleanCardText(t().tarjuma),text:translation,font:ur?'40px '+nast:'34px '+geo,lh:ur?70:48,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:36,divider:true});
   if(imp)secs.push({label:cleanCardText(t().fazeelat),text:imp,font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:32,divider:true});
@@ -1124,9 +1134,9 @@ async function makeCardImage(id){
     x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);
     x.strokeStyle='rgba(201,162,39,.45)';x.lineWidth=2;x.strokeRect(54,54,W-108,H-108);
     x.textAlign='center';x.textBaseline='alphabetic';
-    x.direction='ltr';x.fillStyle='#c9a227';x.font='bold 54px Georgia,serif';
+    x.direction='ltr';x.fillStyle='#c9a227';x.font='700 54px "Fraunces",serif';
     x.fillText('☪ SUNNAH WITH ZOHAIB',540,145);
-    if(pages.length>1){x.font='bold 30px Georgia,serif';x.fillStyle='#f6d365';
+    if(pages.length>1){x.font='700 30px "Fraunces",serif';x.fillStyle='#f6d365';
       x.fillText('Part '+(p+1)+' / '+pages.length,540,190);}
     let y=TOP+HEADER-40;
     for(const chunk of pages[p].chunks){
@@ -1149,14 +1159,14 @@ async function makeCardImage(id){
     x.direction='ltr';
     x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,fy,972,140);
     x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,fy,972,140);
-    x.fillStyle='#c9a227';x.font='bold 33px Georgia,serif';
+    x.fillStyle='#c9a227';x.font='700 33px "Fraunces",serif';
     x.fillText('zaibimalik01.github.io/Sunnah-With-Zohaib',540,fy+46);
-    x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
+    x.font='30px "Manrope",sans-serif';x.fillStyle='#fdf8ec';
     x.fillText('by Malik Zada',540,fy+90);
     x.fillStyle='#f6d365';
     const partnerLine='Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com';
-    let pSize=27;x.font='bold '+pSize+'px Georgia,serif';
-    while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='bold '+pSize+'px Georgia,serif';}
+    let pSize=27;x.font='700 '+pSize+'px "Manrope",sans-serif';
+    while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='700 '+pSize+'px "Manrope",sans-serif';}
     x.fillText(partnerLine,540,fy+130);
     const blob=await new Promise(res=>c.toBlob(res,'image/png'));
     if(!blob)continue;
@@ -1207,6 +1217,7 @@ const QTXT={
  ko:{surah:'수라별',para:'파라(주즈)별',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11 (수라 14–35는 Hamed Choi 번역), 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
 function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
 function quranListView(mode){
+  if(!isBaseLang()&&langInfo()[4])downloadQuranPack();
   view='home';current='quranfull';mode=mode||'surah';
   const q=qtxt(),last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');
   let list='';
@@ -1231,10 +1242,15 @@ function quranListView(mode){
   window.scrollTo(0,0);
 }
 function ayahHTML(s,a){
-  const x=QURAN_FULL[s][a],pack=QPACK[selLang+':'+s],tr=pack&&pack[a]?pack[a]:x[lang==='ur'?1:lang==='en'?2:3];
+  const x=QURAN_FULL[s][a],pack=QPACK[selLang+':'+s];
+  /* Malik 2026-12-28: jis language mein translation/tafseer na mile,
+     wahan English mein show ho, khaali na aaye. Arabic hamesha dikhe. */
+  const own=pack&&pack[a]?pack[a]:null;
+  const tr=own||x[lang==='ur'?1:lang==='ko'?3:2];
+  const fb=(!isBaseLang()&&!own)?' <small>(English)</small>':'';
   return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
   <p class="arabic">${esc(x[0])}</p>
-  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}</b> ${esc(tr)}</p></article>`;
+  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p></article>`;
 }
 function quranSurahView(s,focusA){if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA);});
   current='quranfull';const q=qtxt(),name=SURAH_NAMES[s];
@@ -1251,6 +1267,7 @@ function quranSurahView(s,focusA){if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLan
   else window.scrollTo(0,0);
 }
 function quranParaView(p){
+  if(!isBaseLang()&&langInfo()[4]){const st0=PARA_START[p];for(let s0=st0[0]-1;s0<Math.min(st0[0]+6,114);s0++){if(!QPACK[selLang+':'+s0])loadQuranSura(s0).then(arr=>{if(arr&&current==='quranfull')quranParaView(p);});}}
   current='quranfull';const q=qtxt();
   const [ss,sa]=PARA_START[p];const end=p<29?PARA_START[p+1]:[115,1];
   let html='',count=0;
@@ -1433,14 +1450,14 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 (function(){
   /* Counts pehle sahi hon: translations+expansion files SAB SE PEHLE,
      Quran ki 9MB files sab se aakhir mein (warna Subah 16 dikhta tha) */
-  const files=['add-general.js','add-worship.js','islam-expand.js','add-hadith.js','dedupe.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
+  const files=['add-general.js','add-worship.js','islam-expand.js','add-hadith.js','dedupe.js','dedupe2.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
   let i=0;
   const refresh=()=>{try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}};
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=82';
-    sc.onload=()=>{if(i<=5)refresh();next();}; /* i=5 dedupe.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
+    const sc=document.createElement('script');sc.src=f+'?v=83';
+    sc.onload=()=>{if(i<=6)refresh();next();}; /* i=6 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
   next();
