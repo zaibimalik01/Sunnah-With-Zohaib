@@ -460,3 +460,79 @@ footer,footer a,footer p,footer small{font-family:'Manrope',system-ui,sans-serif
 header .langbar{display:flex!important;justify-content:center!important;width:100%!important;box-sizing:border-box!important;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0 auto 18px!important}
 header .lang-select-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;flex:0 0 auto!important;width:min(200px,calc(100vw - 136px))!important;min-width:min(200px,calc(100vw - 136px))!important;max-width:min(200px,calc(100vw - 136px))!important;height:48px!important;min-height:48px!important;max-height:48px!important;box-sizing:border-box!important;padding:0 8px!important;font-size:.8rem!important;line-height:1!important;white-space:nowrap!important;overflow:hidden!important}
 header .lang-select-btn .lang-select-label{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
+
+/* Malik 2026-12-28 v77: English/Arabic size Urdu jitna balanced, punctuation seedhi.
+   Root cause: .urdu/.imp par CSS direction:rtl thi, dir=ltr attribute ko override kar deti thi,
+   is liye English full-stop ulta (.Him / .Al-Ikhlas) aata tha. Card content English ho to
+   hamesha LTR, chahe UI Arabic ho. Tartib/settings/scroll same. */
+.urdu,.imp,.sharah,.daily-tr,.grade-line{unicode-bidi:isolate}
+html:not([lang="ur"]) .urdu,html:not([lang="ur"]) .imp,html:not([lang="ur"]) .sharah,
+html:not([lang="ur"]) .daily-tr,html:not([lang="ur"]) .grade-line{
+  direction:ltr!important;text-align:left!important;unicode-bidi:isolate;
+  font-family:'Manrope','Noto Sans KR',system-ui,sans-serif!important;
+  font-size:calc(.95rem*var(--fs))!important;line-height:1.65!important}
+html:not([lang="ur"]) .imp{border-left:4px solid #10b981;border-right:none}
+html:not([lang="ur"]) .sharah{border-inline-start:none;border-left:4px solid #c9a227}
+.card h3>span:first-child{unicode-bidi:plaintext}
+.card h3 .badge{unicode-bidi:isolate;direction:ltr}
+#tagu,.tagu{unicode-bidi:plaintext;text-align:center}
+html:not([lang="ur"]) #tagu{font-size:.95rem;line-height:1.6}
+.read-more{unicode-bidi:isolate}
+html:not([lang="ur"]) .read-more{font-family:'Manrope',system-ui,sans-serif;font-size:.85rem;line-height:1.5;padding:4px 14px}
+/* English / LTR sizes balanced (Urdu jitna visual size, bara nahi) */
+body.ltr h1{font-size:2.35rem;line-height:1.25}
+body.ltr .sec-head h2{font-size:1.45rem;line-height:1.4}
+body.ltr .sec-head p{font-size:.92rem;line-height:1.6}
+body.ltr .group-head h3{font-size:calc(1.18rem*var(--fs));line-height:1.45}
+body.ltr .group-head p{font-size:.9rem;line-height:1.6}
+body.ltr .folder b{font-size:1.02rem;line-height:1.45}
+body.ltr .fdesc{font-size:.88rem;line-height:1.6}
+body.ltr .card h3{font-size:1.05rem;line-height:1.45}
+body.ltr .daily-card h3{font-size:1rem}
+body.ltr .drawer-item{font-size:.98rem}
+body.ltr .drawer-item>span:nth-child(2){line-height:1.55}
+body.ltr .cat,body.ltr .back,body.ltr .act{font-size:.92rem}
+body.ltr .actions .saveimg-btn,body.ltr .actions .shareimg-btn{font-size:.95rem}
+/* Arabic (aur baqi RTL, Urdu ke ilawa) UI: Traditional Arabic, balanced size */
+html[lang="ar"] body,html[lang="ar"] button,html[lang="ar"] input,html[lang="ar"] select{
+  font-family:'Traditional Arabic','Amiri',serif!important}
+html[dir="rtl"]:not([lang="ur"]) .sec-head h2{font-size:1.5rem;line-height:1.7}
+html[dir="rtl"]:not([lang="ur"]) .sec-head p{font-size:.95rem;line-height:1.8}
+html[dir="rtl"]:not([lang="ur"]) .group-head h3{font-size:calc(1.25rem*var(--fs));line-height:1.7}
+html[dir="rtl"]:not([lang="ur"]) .folder b{font-size:1.08rem;line-height:1.7}
+html[dir="rtl"]:not([lang="ur"]) .fdesc{font-size:.92rem;line-height:1.8}
+html[dir="rtl"]:not([lang="ur"]) .card h3{font-size:1.08rem;line-height:1.7}
+html[dir="rtl"]:not([lang="ur"]) .drawer-item{font-size:1rem}
+html[dir="rtl"]:not([lang="ur"]) .drawer-item>span:nth-child(2){line-height:1.7}
+html[dir="rtl"]:not([lang="ur"]) .cat,html[dir="rtl"]:not([lang="ur"]) .back,
+html[dir="rtl"]:not([lang="ur"]) .act{font-size:.95rem;line-height:1.7}
+html[lang="ar"] .folder b,html[lang="ar"] .sec-head h2,html[lang="ar"] .card h3,
+html[lang="ar"] .drawer-item,html[lang="ar"] .cat,html[lang="ar"] .back,html[lang="ar"] .act,
+html[lang="ar"] .group-head h3,html[lang="ar"] .fdesc,html[lang="ar"] .sec-head p{
+  font-family:'Traditional Arabic','Amiri',serif!important}
+/* Select Language box: size Urdu wala 200x48 hi, andar text chota taake pura parha jaye, clip na ho */
+header .lang-select-btn{font-size:.7rem!important;gap:2px!important;padding:0 6px!important;
+  letter-spacing:-.2px;font-family:'Manrope','Traditional Arabic',system-ui,sans-serif!important;line-height:1.35!important}
+header .lang-select-btn .lang-select-label{overflow:visible!important;text-overflow:clip!important}
+.drawer-lang .lang-select-btn{flex:1;width:100%;height:48px;font-size:.78rem;padding:0 8px;white-space:nowrap;overflow:hidden;
+  font-family:'Manrope','Traditional Arabic',system-ui,sans-serif;line-height:1.35}
+.drawer-lang .lang-select-label{white-space:nowrap}
+
+/* Malik 2026-12-28 v78: Arabic select par English words ka jo chota size aata hai,
+   wahi chota size English select par bhi, har language ka word size itna hi.
+   Sab languages (English/Arabic/Urdu UI) aik hi chota size. Tartib/settings/scroll same. */
+h1{font-size:1.95rem!important;line-height:1.3!important}
+.sec-head h2{font-size:1.28rem!important;line-height:1.55!important}
+.sec-head p{font-size:.9rem!important;line-height:1.65!important}
+.group-head h3{font-size:calc(1.08rem*var(--fs))!important;line-height:1.55!important}
+.group-head p{font-size:.88rem!important;line-height:1.65!important}
+.folder b{font-size:.98rem!important;line-height:1.55!important}
+.fdesc{font-size:.86rem!important;line-height:1.65!important}
+.card h3{font-size:1rem!important;line-height:1.55!important}
+.daily-card h3{font-size:.98rem!important}
+.drawer-item{font-size:.94rem!important}
+.cat,.back,.act{font-size:.9rem!important}
+.actions .saveimg-btn,.actions .shareimg-btn{font-size:.92rem!important}
+#tagu,.tagu{font-size:.92rem!important;line-height:1.65!important}
+header .tag{font-size:1.15rem!important}
+.arabic{font-size:calc(1.65rem*var(--fs))!important;line-height:2!important}
