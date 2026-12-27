@@ -148,6 +148,12 @@
       fard: 'فرض', sunnah: 'سنت', quranPages: 'قرآن کے صفحات', azkar: 'صبح و شام کے اذکار',
       istighfar: 'استغفار (مرتبہ)', durood: 'درود شریف (مرتبہ)', sadaqah: 'صدقہ دیا',
       today: 'آج کی تکمیل', last7: 'پچھلے 7 دن', fardOf: 'فرض نمازیں',
+      weekly: 'ہفتے کی رپورٹ (نماز)', weekTotal: 'اس ہفتے کل فرض نمازیں', perPrayer: 'ہر نماز — 7 دن میں کتنی',
+      breakdown: 'حساب کی تفصیل', goldValue: 'سونے کی قیمت', silverValue: 'چاندی کی قیمت', cashValue: 'نقدی اور بینک',
+      tradeValue: 'کاروبار کا مال', otherValue: 'دیگر مال', debtsValue: 'قرض (منہا)', formula: 'حساب: مال × 2.5٪',
+      aboveNisab: 'نصاب سے زیادہ', belowBy: 'نصاب سے کم', tolaNote: 'سونے کا نصاب 87.48 گرام = ساڑھے سات تولہ، چاندی کا 612.36 گرام = ساڑھے باون تولہ۔',
+      dZakat: 'سونا، چاندی، نصاب، نقدی اور کاروبار کا حساب', dTracker: '5 نمازیں، قرآن، اذکار — ہفتے کی رپورٹ',
+      dJamaat: 'اپنی مسجد کے جماعت اوقات', dFocus: 'نماز کے وقت یاددہانی بینر', dAsr: 'حنفی / شافعی عصر کا وقت',
       // jamaat
       jIntro: 'اپنی مسجد کی جماعت کے اوقات خود لکھیں — محفوظ رہیں گے، اگلی جماعت خود نظر آئے گی۔',
       mosque: 'مسجد کا نام', nextJamaat: 'اگلی جماعت', inTime: 'میں', tomorrow: 'کل',
@@ -188,6 +194,12 @@
       fard: 'Fard', sunnah: 'Sunnah', quranPages: 'Quran pages', azkar: 'Morning & evening azkaar',
       istighfar: 'Istighfar (times)', durood: 'Durood (times)', sadaqah: 'Gave sadaqah',
       today: 'Today’s completion', last7: 'Last 7 days', fardOf: 'Fard prayers',
+      weekly: 'Weekly Report (Namaz)', weekTotal: 'Total Fard prayers this week', perPrayer: 'Each prayer — out of 7 days',
+      breakdown: 'Calculation breakdown', goldValue: 'Value of gold', silverValue: 'Value of silver', cashValue: 'Cash and bank',
+      tradeValue: 'Trade goods', otherValue: 'Other wealth', debtsValue: 'Debts (deducted)', formula: 'Formula: wealth × 2.5%',
+      aboveNisab: 'Above nisab by', belowBy: 'Below nisab by', tolaNote: 'Gold nisab 87.48 g = 7.5 tola; silver nisab 612.36 g = 52.5 tola.',
+      dZakat: 'Gold, silver, nisab, cash and trade calculation', dTracker: '5 prayers, Quran, azkaar — weekly report',
+      dJamaat: 'Your mosque Jama‘at times', dFocus: 'Reminder banner at prayer time', dAsr: 'Hanafi / Shafi Asr time',
       jIntro: 'Write your own mosque’s Jama‘at times — they are saved, and the next Jama‘at is shown for you.',
       mosque: 'Mosque name', nextJamaat: 'Next Jama‘at', inTime: 'in', tomorrow: 'tomorrow',
       jNone: 'No times written yet — enter them below and they save automatically.',
@@ -225,6 +237,12 @@
       fard: '파르드', sunnah: '순나', quranPages: '꾸란 페이지', azkar: '아침·저녁 아즈카르',
       istighfar: '이스티그파르 (회)', durood: '두루드 (회)', sadaqah: '자선을 베풂',
       today: '오늘의 완성도', last7: '최근 7일', fardOf: '파르드 예배',
+      weekly: '주간 보고서 (예배)', weekTotal: '이번 주 총 파르드 예배', perPrayer: '각 예배 — 7일 중 몇 번',
+      breakdown: '계산 내역', goldValue: '금의 가치', silverValue: '은의 가치', cashValue: '현금과 은행',
+      tradeValue: '상품', otherValue: '기타 재산', debtsValue: '빚 (차감)', formula: '계산식: 재산 × 2.5%',
+      aboveNisab: '니사브 초과', belowBy: '니사브 미달', tolaNote: '금 니사브 87.48g = 7.5톨라, 은 니사브 612.36g = 52.5톨라.',
+      dZakat: '금, 은, 니사브, 현금, 상품 계산', dTracker: '5번 예배, 꾸란, 아즈카르 — 주간 보고서',
+      dJamaat: '내 모스크 자마트 시간', dFocus: '예배 시간 알림 배너', dAsr: '하나피 / 샤피 아스르 시간',
       jIntro: '내 모스크의 자마트 시간을 입력하세요 — 저장되고 다음 자마트가 표시됩니다.',
       mosque: '모스크 이름', nextJamaat: '다음 자마트', inTime: '후', tomorrow: '내일',
       jNone: '아직 입력된 시간이 없습니다 — 아래에 입력하면 자동 저장됩니다.',
@@ -350,14 +368,29 @@
         b.classList.toggle('active', b.dataset.basis === s.basis);
       });
       var r = zakatCalc(s), cur = s.currency || '';
-      var html =
-        '<div class="swzt-row"><span>' + esc(t.totalAssets) + '</span><b>' + fmtMoney(r.assets, cur) + '</b></div>' +
-        '<div class="swzt-row"><span>' + esc(t.netWealth) + '</span><b>' + fmtMoney(r.net, cur) + '</b></div>' +
+      function line(label, val) {
+        return '<div class="swzt-row"><span>' + esc(label) + '</span><b>' + fmtMoney(val, cur) + '</b></div>';
+      }
+      var html = '<p class="swzt-note" style="text-align:center;font-weight:800">' + esc(t.breakdown) + '</p>' +
+        line('🥇 ' + t.goldValue + ' (' + (num(s.goldG) || 0) + 'g)', r.goldValue) +
+        line('🥈 ' + t.silverValue + ' (' + (num(s.silverG) || 0) + 'g)', r.silverValue) +
+        line('💵 ' + t.cashValue, num(s.cash)) +
+        line('🏪 ' + t.tradeValue, num(s.trade)) +
+        line('📦 ' + t.otherValue, num(s.other)) +
+        line(t.totalAssets, r.assets) +
+        line('➖ ' + t.debtsValue, r.debts) +
+        line(t.netWealth, r.net) +
         '<div class="swzt-row"><span>' + esc(t.goldNisab) + '</span><b>' + (r.goldNisab ? fmtMoney(r.goldNisab, cur) : '—') + '</b></div>' +
-        '<div class="swzt-row"><span>' + esc(t.silverNisab) + '</span><b>' + (r.silverNisab ? fmtMoney(r.silverNisab, cur) : '—') + '</b></div>';
+        '<div class="swzt-row"><span>' + esc(t.silverNisab) + '</span><b>' + (r.silverNisab ? fmtMoney(r.silverNisab, cur) : '—') + '</b></div>' +
+        '<p class="swzt-note">' + esc(t.tolaNote) + '</p>';
       if (r.priceMissing) html += '<p class="swzt-big">' + esc(t.needPrice) + '</p>';
-      else if (r.due) html += '<p class="swzt-big">' + esc(t.zakatDue) + ': ' + fmtMoney(r.zakat, cur) + '</p>';
-      else html += '<p class="swzt-big">' + esc(t.notDue) + '</p>';
+      else if (r.due) html += '<p class="swzt-note" style="text-align:center">' + esc(t.aboveNisab) + ': <b>' +
+        fmtMoney(r.net - r.nisab, cur) + '</b><br>' + esc(t.formula) + ' = ' + fmtMoney(r.net, cur) +
+        ' × 2.5% = <b>' + fmtMoney(r.zakat, cur) + '</b></p>' +
+        '<p class="swzt-big">' + esc(t.zakatDue) + ': ' + fmtMoney(r.zakat, cur) + '</p>';
+      else html += '<p class="swzt-note" style="text-align:center">' + esc(t.belowBy) + ': <b>' +
+        fmtMoney(r.nisab - r.net, cur) + '</b></p>' +
+        '<p class="swzt-big">' + esc(t.notDue) + '</p>';
       out.innerHTML = html;
     }
     mainEl().querySelectorAll('[data-z]').forEach(function (inp) {
@@ -411,12 +444,33 @@
       numRow('istighfar', t.istighfar) + numRow('durood', t.durood) +
       checkRow('sadaqah', t.sadaqah) + '</div>' +
       '<div class="swzt-card"><p class="swzt-note" style="text-align:center;font-weight:800">' + esc(t.last7) +
-      '</p><div class="swzt-strip">' + strip + '</div></div>');
+      '</p><div class="swzt-strip">' + strip + '</div></div>' +
+      '<div class="swzt-card"><p class="swzt-note" style="text-align:center;font-weight:800">🕌 ' + esc(t.weekly) +
+      '</p><div id="swzt-week-report"></div></div>');
 
     function render() {
       var sc = trackerScore(day);
       document.getElementById('swzt-t-score').textContent = t.today + ': ' + sc.pct + '% (' + sc.done + '/' + sc.total + ')';
       document.getElementById('swzt-t-bar').style.width = sc.pct + '%';
+      var box = document.getElementById('swzt-week-report');
+      if (box) {
+        var per = {}, totalFard = 0;
+        PRAYERS.forEach(function (k) { per[k] = 0; });
+        for (var i = 6; i >= 0; i--) {
+          var d = all[dayKey(new Date(Date.now() - i * 864e5))] || {};
+          PRAYERS.forEach(function (k) {
+            if (d.prayers && d.prayers[k] && d.prayers[k].f) { per[k]++; totalFard++; }
+          });
+        }
+        box.innerHTML = '<p class="swzt-big">' + esc(t.weekTotal) + ': ' + totalFard + '/35 (' +
+          Math.round(totalFard / 35 * 100) + '%)</p>' +
+          '<div class="swzt-bar"><i style="width:' + Math.round(totalFard / 35 * 100) + '%"></i></div>' +
+          '<p class="swzt-note" style="text-align:center;font-weight:800">' + esc(t.perPrayer) + '</p>' +
+          PRAYERS.map(function (k) {
+            return '<div class="swzt-row"><span>' + esc(t.prayers[k]) + '</span><span><b>' + per[k] +
+              '/7</b> ' + '🟢'.repeat(per[k]) + '⚪'.repeat(7 - per[k]) + '</span></div>';
+          }).join('');
+      }
     }
     function persist() { all[today] = day; save('swz-tools-ibadah', all); render(); }
     mainEl().querySelectorAll('[data-p]').forEach(function (c) {
@@ -618,9 +672,13 @@
     var t = L(), lang = curLang();
     var wrap = document.createElement('div');
     wrap.id = 'swzt-drawer';
+    var TINT = { zakat: '#fff6da', tracker: '#e9f5ec', jamaat: '#e6f0fd', focus: '#fdecec', asr: '#ffe8d6' };
+    var DESC = { zakat: t.dZakat, tracker: t.dTracker, jamaat: t.dJamaat, focus: t.dFocus, asr: t.dAsr };
     wrap.innerHTML = '<p class="drawer-sec">' + esc(t.section) + '</p>' + TOOLS.map(function (x) {
-      return '<button class="drawer-item" data-swzt="' + x[0] + '"><span class="dicon">' + x[1] +
-        '</span><span>' + esc(t[x[0]]) + '</span><span class="darrow">' + (lang === 'ur' ? '‹' : '›') + '</span></button>';
+      return '<button class="drawer-item" data-swzt="' + x[0] + '" style="--tint:' + (TINT[x[0]] || '#e9f5ec') +
+        '"><span class="dicon">' + x[1] + '</span><span class="dtext"><span class="dlabel">' + esc(t[x[0]]) +
+        '</span><small class="ddesc">' + esc(DESC[x[0]] || '') + '</small></span>' +
+        '<span class="darrow">' + (lang === 'ur' ? '‹' : '›') + '</span></button>';
     }).join('');
     var foot = box.querySelector('.drawer-foot');
     if (foot) box.insertBefore(wrap, foot); else box.appendChild(wrap); // hamesha aakhir mein
@@ -648,4 +706,9 @@
   focusCheck();
 
   window.SWZTools = pure; // test/debug ke liye
+  window.SWZOpenTool = function (name) {
+    var tool = TOOLS.filter(function (x) { return x[0] === name; })[0];
+    if (!tool) return false;
+    closeDrawer(); tool[2](); return true;
+  };
 })();

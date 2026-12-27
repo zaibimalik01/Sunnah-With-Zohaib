@@ -617,3 +617,88 @@ body.dark .drawer-item .ddesc{color:#cdbd8a}
 body.dark .drawer-item.active{background:linear-gradient(150deg,#145c43,#0b3d2e)!important}
 body.dark .drawer-foot b{color:#fdf3d3}
 body.dark .drawer-src,body.dark .drawer-noresult{color:#cdbd8a}
+
+/* ===== v86 (2026-12-28): khoobsurati + naye features ===== */
+/* Roz ki ayat/hadeeth: 7 background, date hisaab se roz badlein.
+   CSS gradient + Islami jaali pattern (offline, koi tasveer nahi) */
+.daily-card{position:relative;overflow:hidden}
+.daily-card>*{position:relative;z-index:1}
+.daily-card::before{content:'';position:absolute;inset:0;opacity:.16;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f6d365' stroke-width='1.4'%3E%3Cpath d='M28 4 L52 28 L28 52 L4 28 Z'/%3E%3Cpath d='M28 14 L42 28 L28 42 L14 28 Z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:56px 56px}
+.daily-card::after{content:'☪';position:absolute;inset-inline-end:10px;top:2px;font-size:4.6rem;line-height:1;color:rgba(246,211,101,.14);pointer-events:none}
+.daily-bg-0{background:radial-gradient(420px 220px at 85% -40px,rgba(246,211,101,.4),transparent 65%),linear-gradient(160deg,#0b3d2e,#0b6b4a)}
+.daily-bg-1{background:radial-gradient(420px 220px at 10% -40px,rgba(125,211,252,.35),transparent 65%),linear-gradient(160deg,#082f3a,#0e5a6d)}
+.daily-bg-2{background:radial-gradient(420px 220px at 85% -40px,rgba(196,181,253,.35),transparent 65%),linear-gradient(160deg,#1e1b4b,#3730a3)}
+.daily-bg-3{background:radial-gradient(420px 220px at 10% -40px,rgba(253,224,171,.4),transparent 65%),linear-gradient(160deg,#451a03,#92400e)}
+.daily-bg-4{background:radial-gradient(420px 220px at 85% -40px,rgba(252,211,77,.35),transparent 65%),linear-gradient(160deg,#3b0764,#6d28d9)}
+.daily-bg-5{background:radial-gradient(420px 220px at 10% -40px,rgba(110,231,183,.35),transparent 65%),linear-gradient(160deg,#052e22,#065f46)}
+.daily-bg-6{background:radial-gradient(420px 220px at 85% -40px,rgba(253,186,116,.4),transparent 65%),linear-gradient(160deg,#431407,#9a3412)}
+/* Har folder apna halka rang + icon, tartib waisi hi */
+.folder{background:linear-gradient(160deg,var(--ftint,#fffdf5),#fffdf5 135%);border-top:4px solid var(--faccent,#b8860b)}
+.folder .ficon{display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;background:var(--ftint,#fff7dd);border:1px solid var(--faccent,#b8860b);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 6px 14px rgba(11,61,46,.12)}
+.folder small{background:var(--ftint,rgba(11,107,74,.12));color:var(--faccent,#0b6b4a);border:1px solid var(--faccent,transparent)}
+body.dark .folder{background:linear-gradient(160deg,#0a2e22,#0d3a2a);border-top:4px solid var(--faccent,#c9a227)}
+body.dark .folder .ficon{background:rgba(255,255,255,.07)}
+body.dark .folder small{background:rgba(255,255,255,.07);color:#f6d365}
+/* Dark mode: sunehri kinari wala theme */
+body.dark .card,body.dark .folder,body.dark .daily-card,body.dark .aaj-card,body.dark .reminder-card,
+body.dark .tasbeeh-box,body.dark .place-box,body.dark .qibla-box,body.dark .settings-box,body.dark .prayer-row,
+body.dark .plan-card,body.dark .ramadan-card,body.dark .quick-card,body.dark .swzt-card,body.dark .drawer{
+ border-color:rgba(212,175,90,.75)!important;
+ box-shadow:0 0 0 1px rgba(212,175,90,.35),inset 0 0 0 1px rgba(246,211,101,.14),0 14px 34px rgba(0,0,0,.4)}
+body.dark .drawer-item{border-color:rgba(212,175,90,.45)}
+body.dark .sec-head h2{color:#f6d365}
+body.dark .back,body.dark .act,body.dark .cat{border-color:rgba(212,175,90,.6)}
+/* Homepage naye hisse */
+.home-feat{margin:16px 0 4px}
+.plan-card{background:linear-gradient(160deg,#fffdf5,#e9f5ec);border:1px solid rgba(184,134,11,.5);border-radius:22px;padding:18px 20px;margin-bottom:14px;box-shadow:0 12px 28px rgba(11,61,46,.13);text-align:center}
+.plan-card h3{color:#0b6b4a;margin-bottom:6px;font-size:1.08rem}
+.plan-card p{line-height:1.95;margin:4px 0}
+.plan-bar{height:12px;border-radius:999px;background:rgba(184,134,11,.25);overflow:hidden;margin:10px auto;max-width:520px}
+.plan-bar i{display:block;height:100%;background:linear-gradient(90deg,#0b6b4a,#c9a227);border-radius:999px;transition:width .3s}
+.plan-btns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.plan-done-btn{background:linear-gradient(160deg,#0b6b4a,#064e36)!important;color:#fdf8ec!important;border-color:#c9a227!important}
+.plan-congrats{font-weight:800;color:#0b6b4a}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px;margin-top:14px}
+.plan-juz{position:relative;border:1px solid rgba(11,107,74,.4);background:#fff;border-radius:14px;padding:12px 4px;font-weight:800;color:#0b3d2e;cursor:pointer;font-family:inherit;font-size:1rem}
+.plan-juz span{position:absolute;top:2px;inset-inline-end:6px;color:#0b6b4a;font-size:.8rem}
+.plan-juz.done{background:linear-gradient(160deg,#0b6b4a,#064e36);color:#fdf8ec;border-color:#c9a227}
+.plan-juz.done span{color:#f6d365}
+.plan-juz.today{outline:3px solid #c9a227;outline-offset:1px}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px;margin-bottom:14px}
+.quick-card{text-align:start;border:1px solid rgba(184,134,11,.45);border-top:4px solid rgba(184,134,11,.65);background:linear-gradient(160deg,var(--ftint,#fffdf5),#fffdf5 135%);border-radius:20px;padding:16px;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(11,61,46,.1);transition:transform .18s}
+.quick-card:hover{transform:translateY(-3px)}
+.quick-card .qicon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:var(--ftint,#fff7dd);border:1px solid rgba(184,134,11,.5);font-size:1.5rem;margin-bottom:8px}
+.quick-card b{display:block;color:#0b3d2e;line-height:1.6}
+.quick-card small{display:block;color:#3d6b58;line-height:1.6;margin-top:2px}
+.home-socials{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin-bottom:8px}
+.home-soc{display:flex;align-items:center;gap:14px;border-radius:20px;padding:16px 18px;text-decoration:none;color:#fff;box-shadow:0 12px 26px rgba(11,61,46,.25);border:1.5px solid rgba(246,211,101,.65);transition:transform .18s}
+.home-soc:hover{transform:translateY(-3px)}
+.home-soc svg{width:40px;height:40px;flex:none}
+.home-soc b{display:block;font-size:1.05rem;line-height:1.5}
+.home-soc small{display:block;opacity:.92;line-height:1.6}
+.home-soc.wa{background:linear-gradient(150deg,#128c4b,#075e33)}
+.home-soc.yt{background:linear-gradient(150deg,#e62117,#a30d05)}
+/* Ramadan mode */
+.ramadan-card{background:radial-gradient(420px 220px at 85% -40px,rgba(246,211,101,.4),transparent 65%),linear-gradient(160deg,#1e1b4b,#0b3d2e);color:#fdf8ec;border:1.5px solid #c9a227;border-radius:24px;padding:22px;margin-bottom:14px;text-align:center;box-shadow:0 16px 36px rgba(11,61,46,.32)}
+.ramadan-count-label{color:#f6d365;font-weight:800;line-height:1.9}
+.ramadan-count{font-size:2.6rem;font-weight:800;letter-spacing:.04em;line-height:1.3;font-family:'Fraunces','Manrope',sans-serif}
+.ramadan-times{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.ramadan-times>div{background:rgba(255,255,255,.1);border:1px solid rgba(246,211,101,.5);border-radius:16px;padding:10px 16px;min-width:120px}
+.ramadan-times small{display:block;color:#f6d365;line-height:1.8}
+.ramadan-times b{font-size:1.15rem}
+.ramadan-card .place-note{color:#e8f3ec}
+.tar-witr{display:inline-flex;align-items:center;gap:8px;font-weight:800;cursor:pointer}
+.tar-witr input{width:24px;height:24px;accent-color:#0b6b4a}
+/* Dark + fonts naye hisso ke liye */
+body.dark .plan-card{background:linear-gradient(160deg,#0a2e22,#0d3a2a);color:#e8f3ec}
+body.dark .plan-card h3,body.dark .plan-congrats{color:#f6d365}
+body.dark .quick-card{background:linear-gradient(160deg,#0a2e22,#0d3a2a)}
+body.dark .quick-card b{color:#fdf3d3}
+body.dark .quick-card small{color:#a8c8b8}
+body.dark .quick-card .qicon{background:rgba(255,255,255,.07)}
+body.dark .plan-juz{background:rgba(255,255,255,.07);color:#fdf3d3;border-color:rgba(212,175,90,.5)}
+html[lang="ur"] .plan-card h3,html[lang="ur"] .quick-card b,html[lang="ur"] .ramadan-count-label{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;line-height:2}
+html[lang="ko"] .plan-card,html[lang="ko"] .quick-card,html[lang="ko"] .home-soc{font-family:'Noto Sans KR','Manrope',sans-serif}
+body.ltr .plan-card h3,body.ltr .quick-card b{font-family:'Fraunces','Manrope','Noto Sans KR',serif}

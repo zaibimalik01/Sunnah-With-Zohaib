@@ -1,12 +1,12 @@
-const C='sunnah-with-zohaib-v85';
-const FILES=['./','./index.html','./fonts.css?v=85','./style.css?v=85','./script.js?v=85','./prayer.js?v=85','./data.js?v=85','./translations.js?v=85','./extra-data.js?v=85','./add-tools.js?v=85','./add-worship.js?v=85','./add-general.js?v=85','./add-hadith.js?v=85','./dedupe.js?v=85','./dedupe2.js?v=85','./islam-expand.js?v=85','./languages.js?v=85','./quran-full-1.js?v=85','./quran-full-2.js?v=85','./quran-full-3.js?v=85','./quran-full-4.js?v=85','./quran-full-5.js?v=85','./quran-full-6.js?v=85','./quran-full-7.js?v=85','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v86';
+const FILES=['./','./index.html','./fonts.css?v=86','./style.css?v=86','./script.js?v=86','./prayer.js?v=86','./data.js?v=86','./translations.js?v=86','./extra-data.js?v=86','./add-tools.js?v=86','./add-worship.js?v=86','./add-content-dec28.js?v=86','./add-general.js?v=86','./add-hadith.js?v=86','./dedupe.js?v=86','./dedupe2.js?v=86','./islam-expand.js?v=86','./languages.js?v=86','./quran-full-1.js?v=86','./quran-full-2.js?v=86','./quran-full-3.js?v=86','./quran-full-4.js?v=86','./quran-full-5.js?v=86','./quran-full-6.js?v=86','./quran-full-7.js?v=86','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=85','./script.js?v=85','./data.js?v=85'];
+const CORE=['./index.html','./style.css?v=86','./script.js?v=86','./data.js?v=86'];
 self.addEventListener('install',e=>{
   self.skipWaiting(); /* v80: naya SW foran activate, precache ka intezar nahi warna slow phone purani Urdu line par atka rehta hai */
   e.waitUntil((async()=>{
@@ -33,7 +33,7 @@ self.addEventListener('fetch',e=>{
   const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
     const curCache=await caches.open(C);
-    /* Version wali file exact match: purani style.css?v=85 nayi v75 ko na roke.
+    /* Version wali file exact match: purani style.css?v=86 nayi v75 ko na roke.
        Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
     let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
     if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
@@ -43,7 +43,7 @@ self.addEventListener('fetch',e=>{
     }).catch(()=>null);
     /* Navigation: online ho to fresh index pehle (2.5s timeout), warna cache.
        Cache-first index ki wajah se phone purane kharab version par atka rehta tha. */
-    const isCore=/\/(index\.html|script\.js|style\.css|fonts\.css|data\.js|translations\.js|extra-data\.js|prayer\.js|add-tools\.js|add-worship\.js|add-general\.js|add-hadith\.js|dedupe\.js|dedupe2\.js|islam-expand\.js|languages\.js|quran-full(-[1-7])?\.js)$/.test(url.pathname);
+    const isCore=/\/(index\.html|script\.js|style\.css|fonts\.css|data\.js|translations\.js|extra-data\.js|prayer\.js|add-tools\.js|add-worship\.js|add-content-dec28\.js|add-general\.js|add-hadith\.js|dedupe\.js|dedupe2\.js|islam-expand\.js|languages\.js|quran-full(-[1-7])?\.js)$/.test(url.pathname);
     if((e.request.mode==='navigate'||isCore)&&cached){
       const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),6000))]);
       if(fresh&&fresh.ok)return fresh;
