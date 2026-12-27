@@ -1010,7 +1010,7 @@ function calendarView(){
 }
 /* ---- share as image card (canvas, offline) ----
    HAR pic mein lazmi: Urdu = Jameel Noori Nastaleeq, Arabic = Traditional Arabic,
-   aur neeche partnership line. Fonts pehle load kar ke phir canvas par likhte hain. */
+   aur neeche source line. Fonts pehle load kar ke phir canvas par likhte hain. */
 async function ensureCardFonts(title,arabic,translation){
   try{
     await Promise.all([
@@ -1048,7 +1048,7 @@ async function makeCardImage(id){
   x.font=lang==='ur'?'46px "Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif':'38px Georgia,serif';
   x.direction=lang==='ur'?'rtl':'ltr';
   wrapText(x,translation,540,1050,900,lang==='ur'?78:52,3);
-  /* Neeche band: link, naam aur partnership line — har pic par lazmi */
+  /* Neeche band: link, naam aur source line — har pic par lazmi */
   x.direction='ltr';
   x.fillStyle='rgba(0,0,0,.28)';x.fillRect(54,1306,972,140);
   x.strokeStyle='rgba(201,162,39,.7)';x.lineWidth=2;x.strokeRect(54,1306,972,140);
@@ -1057,7 +1057,7 @@ async function makeCardImage(id){
   x.font='30px Georgia,serif';x.fillStyle='#fdf8ec';
   x.fillText('by Malik Zada',540,1396);
   x.fillStyle='#f6d365';
-  const partnerLine='🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com';
+  const partnerLine='Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com';
   let pSize=27;x.font='bold '+pSize+'px Georgia,serif';
   while(x.measureText(partnerLine).width>940&&pSize>16){pSize--;x.font='bold '+pSize+'px Georgia,serif';}
   x.fillText(partnerLine,540,1436);
@@ -1131,7 +1131,7 @@ function quranListView(mode){
   <div class="cats"><button class="cat ${mode==='surah'?'active':''}" id="qModeSurah">${q.surah}</button><button class="cat ${mode==='para'?'active':''}" id="qModePara">${q.para}</button></div>
   <div class="folders">${list}</div>
   <p class="place-note">${q.src}</p>
-  <p class="partner">🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com</p>`;
+  <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>`;
   document.getElementById('back').onclick=()=>{if(history.state&&history.state.folder==='quranfull')history.back();else home('quranfull');};
   document.getElementById('qModeSurah').onclick=()=>quranListView('surah');
   document.getElementById('qModePara').onclick=()=>quranListView('para');
@@ -1277,14 +1277,14 @@ document.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{
 function aboutView(){
   view='home';current=null;
   const A={
-   ur:{h:'ہمارے بارے میں',p:['Sunnah With Zohaib ایک مفت اسلامی ایپ ہے جو ملک زادہ نے بنائی ہے، تاکہ ہر مسلمان اور اسلام سیکھنے والا قرآن، صحیح حدیث اور مسنون دعائیں آسانی سے پڑھ سکے۔','اس ایپ میں پورا قرآن مجید زبر زیر پیش اور ترجمے کے ساتھ، حدیث کی کتابیں حوالے کے ساتھ، صبح شام کے اذکار، سیرت، انبیاء کی کہانیاں، بچوں کے لیے مواد اور اسلام کا سادہ تعارف شامل ہے۔ ایپ کئی زبانوں میں ہے اور آف لائن بھی چلتی ہے۔','ہمارا مقصد صرف اللہ کی رضا اور لوگوں تک صحیح دینی علم پہنچانا ہے۔ ہر حدیث اور دعا کے ساتھ اس کا حوالہ دیا گیا ہے تاکہ پڑھنے والا خود بھی تحقیق کر سکے۔','یہ ایپ IslamHouse.com، QuranEnc.com اور HadeethEnc.com کی شراکت سے ان کے مستند مواد سے فائدہ اٹھاتی ہے۔ اللہ اس کوشش کو قبول فرمائے اور پڑھنے والوں کے لیے نفع کا ذریعہ بنائے۔ آمین۔']},
-   en:{h:'About Us',p:['Sunnah With Zohaib is a free Islamic app made by Malik Zada, so every Muslim and every seeker can easily read the Quran, authentic Hadith and Prophetic duas.','The app contains the complete Quran with diacritics and translation, Hadith books with references, morning and evening azkaar, Seerah, stories of the Prophets, content for children and a simple introduction to Islam. It works in many languages and offline.','Our only aim is the pleasure of Allah and spreading authentic knowledge. Every hadith and dua carries its reference so readers can verify it themselves.','This app benefits from the authentic content of IslamHouse.com, QuranEnc.com and HadeethEnc.com, in partnership with them. May Allah accept this effort and make it beneficial for every reader. Ameen.']},
-   ko:{h:'소개',p:['Sunnah With Zohaib는 말릭 자다가 만든 무료 이슬람 앱으로, 모든 무슬림과 배우고자 하는 사람이 꾸란, 정통 하디스, 예언자의 두아를 쉽게 읽을 수 있도록 했습니다.','앱에는 발음 기호와 번역이 있는 꾸란 전체, 출처가 있는 하디스 책, 아침저녁 아즈카르, 시라, 예언자들의 이야기, 어린이 콘텐츠와 이슬람 소개가 들어 있습니다. 여러 언어로 오프라인에서도 사용할 수 있습니다.','우리의 목적은 오직 알라의 기쁨과 정통 지식을 전하는 것입니다. 모든 하디스와 두아에는 출처가 있어 직접 확인할 수 있습니다.','이 앱은 IslamHouse.com, QuranEnc.com, HadeethEnc.com과의 파트너십으로 그 정통 콘텐츠를 활용합니다. 알라께서 이 노력을 받아 주시고 모든 독자에게 유익하게 하시기를 바랍니다. 아민.']}};
+   ur:{h:'ہمارے بارے میں',p:['Sunnah With Zohaib ایک مفت اسلامی ایپ ہے جو ملک زادہ نے بنائی ہے، تاکہ ہر مسلمان اور اسلام سیکھنے والا قرآن، صحیح حدیث اور مسنون دعائیں آسانی سے پڑھ سکے۔','اس ایپ میں پورا قرآن مجید زبر زیر پیش اور ترجمے کے ساتھ، حدیث کی کتابیں حوالے کے ساتھ، صبح شام کے اذکار، سیرت، انبیاء کی کہانیاں، بچوں کے لیے مواد اور اسلام کا سادہ تعارف شامل ہے۔ ایپ کئی زبانوں میں ہے اور آف لائن بھی چلتی ہے۔','ہمارا مقصد صرف اللہ کی رضا اور لوگوں تک صحیح دینی علم پہنچانا ہے۔ ہر حدیث اور دعا کے ساتھ اس کا حوالہ دیا گیا ہے تاکہ پڑھنے والا خود بھی تحقیق کر سکے۔','یہ ایپ IslamHouse.com، QuranEnc.com اور HadeethEnc.com کے مستند مواد سے فائدہ اٹھاتی ہے۔ اللہ اس کوشش کو قبول فرمائے اور پڑھنے والوں کے لیے نفع کا ذریعہ بنائے۔ آمین۔']},
+   en:{h:'About Us',p:['Sunnah With Zohaib is a free Islamic app made by Malik Zada, so every Muslim and every seeker can easily read the Quran, authentic Hadith and Prophetic duas.','The app contains the complete Quran with diacritics and translation, Hadith books with references, morning and evening azkaar, Seerah, stories of the Prophets, content for children and a simple introduction to Islam. It works in many languages and offline.','Our only aim is the pleasure of Allah and spreading authentic knowledge. Every hadith and dua carries its reference so readers can verify it themselves.','Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com is included in this app. May Allah accept this effort and make it beneficial for every reader. Ameen.']},
+   ko:{h:'소개',p:['Sunnah With Zohaib는 말릭 자다가 만든 무료 이슬람 앱으로, 모든 무슬림과 배우고자 하는 사람이 꾸란, 정통 하디스, 예언자의 두아를 쉽게 읽을 수 있도록 했습니다.','앱에는 발음 기호와 번역이 있는 꾸란 전체, 출처가 있는 하디스 책, 아침저녁 아즈카르, 시라, 예언자들의 이야기, 어린이 콘텐츠와 이슬람 소개가 들어 있습니다. 여러 언어로 오프라인에서도 사용할 수 있습니다.','우리의 목적은 오직 알라의 기쁨과 정통 지식을 전하는 것입니다. 모든 하디스와 두아에는 출처가 있어 직접 확인할 수 있습니다.','이 앱은 IslamHouse.com, QuranEnc.com, HadeethEnc.com의 정통 콘텐츠를 활용합니다. 알라께서 이 노력을 받아 주시고 모든 독자에게 유익하게 하시기를 바랍니다. 아민.']}};
   const a=A[lang]||A.en;
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>🕌 ${a.h}</h2><p>Sunnah With Zohaib</p></div>
   <article class="card">${a.p.map(x=>`<p class="${lang==='ur'?'urdu':'daily-tr'}" style="margin-bottom:14px">${esc(x)}</p>`).join('')}
-  <p class="partner">🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com</p>
+  <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>
   <p class="copy" dir="ltr">Made with ❤️ by <b>Malik Zada</b></p></article>`;
   document.getElementById('back').onclick=()=>home();
   window.scrollTo(0,0);
@@ -1300,14 +1300,14 @@ function policyView(kind){
     en:['This app needs no account, and if you join the mailing list, only your name and email are stored, and they are never shown to other subscribers.','Location is used only with your permission and only on your device, to show prayer times and Qibla for your city.','Favorites, language, font size and settings are stored only on your device. Language packs are cached on your device for offline use.','We do not sell your data. External links in the app (IslamHouse.com, QuranEnc.com, HadeethEnc.com and social media) follow those websites’ own policies.','Questions? Email: sunnahwithzaibi@gmail.com'],
     ko:['이 앱은 계정이 필요 없으며 이름, 전화번호 등 개인정보를 수집하지 않습니다.','위치는 허락한 경우에만 기기 안에서 예배 시간과 키블라를 보여 주는 데 사용됩니다.','즐겨찾기, 언어, 글자 크기와 설정은 기기에만 저장됩니다. 언어 팩은 오프라인 사용을 위해 기기에 캐시됩니다.','데이터를 판매하지 않습니다. 외부 링크는 해당 웹사이트의 정책을 따릅니다.','문의: sunnahwithzaibi@gmail.com']},
    copyright:{h:{ur:'کاپی رائٹ پالیسی',en:'Copyright Policy',ko:'저작권 정책'},
-    ur:['Sunnah With Zohaib ایپ کا نام، ڈیزائن، ترتیب اور اس میں لکھا گیا مواد ملک زادہ کا ہے۔ براہ کرم ایپ یا اس کے مواد کو کاپی کر کے اپنے نام سے شائع نہ کریں۔','قرآن مجید، حدیث اور دعاؤں کا مستند مواد IslamHouse.com، QuranEnc.com اور HadeethEnc.com کی شراکت سے شامل ہے۔ جہاں بھی یہ مواد استعمال کریں، ماخذ کا نام واضح لکھنا لازمی ہے۔','ایک دعا یا حدیث کی تصویر source کے ساتھ شیئر کرنا جائز اور صدقہ جاریہ ہے، لیکن پوری ایپ، اس کا ڈیزائن یا بڑا حصہ بغیر اجازت نقل کرنا منع ہے۔','اگر کہیں غلطی نظر آئے یا اجازت چاہیے ہو تو ای میل کریں: sunnahwithzaibi@gmail.com'],
-    en:['The name, design, arrangement and written content of the Sunnah With Zohaib app belong to Malik Zada. Please do not copy the app or its content and publish it under another name.','Authentic Quran, Hadith and dua content is included in partnership with IslamHouse.com, QuranEnc.com and HadeethEnc.com. Wherever you use this content, clearly naming the source is required.','Sharing a single dua or hadith picture with its source is welcome and a continuing charity, but copying the whole app, its design or large parts of it without permission is not allowed.','Found an error, or need permission? Email: sunnahwithzaibi@gmail.com'],
-    ko:['Sunnah With Zohaib 앱의 이름, 디자인, 구성과 작성 콘텐츠는 말릭 자다의 것입니다. 앱이나 콘텐츠를 복사해 다른 이름으로 게시하지 마세요.','꾸란, 하디스, 두아의 정통 콘텐츠는 IslamHouse.com, QuranEnc.com, HadeethEnc.com과의 파트너십으로 포함되어 있습니다. 사용할 때는 출처를 분명히 밝혀야 합니다.','출처와 함께 두아나 하디스 그림 하나를 공유하는 것은 환영하지만, 허락 없이 앱 전체나 디자인을 복사하는 것은 허용되지 않습니다.','오류 발견 또는 허락 요청: sunnahwithzaibi@gmail.com']}};
+    ur:['Sunnah With Zohaib ایپ کا نام، ڈیزائن، ترتیب اور اس میں لکھا گیا مواد ملک زادہ کا ہے۔ براہ کرم ایپ یا اس کے مواد کو کاپی کر کے اپنے نام سے شائع نہ کریں۔','قرآن مجید، حدیث اور دعاؤں کا مستند مواد IslamHouse.com، QuranEnc.com اور HadeethEnc.com سے شامل ہے۔ جہاں بھی یہ مواد استعمال کریں، ماخذ کا نام واضح لکھنا لازمی ہے۔','ایک دعا یا حدیث کی تصویر source کے ساتھ شیئر کرنا جائز اور صدقہ جاریہ ہے، لیکن پوری ایپ، اس کا ڈیزائن یا بڑا حصہ بغیر اجازت نقل کرنا منع ہے۔','اگر کہیں غلطی نظر آئے یا اجازت چاہیے ہو تو ای میل کریں: sunnahwithzaibi@gmail.com'],
+    en:['The name, design, arrangement and written content of the Sunnah With Zohaib app belong to Malik Zada. Please do not copy the app or its content and publish it under another name.','Authentic Quran, Hadith and dua content is from IslamHouse.com, QuranEnc.com and HadeethEnc.com. Wherever you use this content, clearly naming the source is required.','Sharing a single dua or hadith picture with its source is welcome and a continuing charity, but copying the whole app, its design or large parts of it without permission is not allowed.','Found an error, or need permission? Email: sunnahwithzaibi@gmail.com'],
+    ko:['Sunnah With Zohaib 앱의 이름, 디자인, 구성과 작성 콘텐츠는 말릭 자다의 것입니다. 앱이나 콘텐츠를 복사해 다른 이름으로 게시하지 마세요.','꾸란, 하디스, 두아의 정통 콘텐츠는 IslamHouse.com, QuranEnc.com, HadeethEnc.com에서 가져왔습니다. 사용할 때는 출처를 분명히 밝혀야 합니다.','출처와 함께 두아나 하디스 그림 하나를 공유하는 것은 환영하지만, 허락 없이 앱 전체나 디자인을 복사하는 것은 허용되지 않습니다.','오류 발견 또는 허락 요청: sunnahwithzaibi@gmail.com']}};
   const p=P[kind],a=p[lang]||p.en;
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>${kind==='privacy'?'🔒':'©'} ${p.h[lang]||p.h.en}</h2><p>Sunnah With Zohaib</p></div>
   <article class="card">${a.map(x=>`<p class="${lang==='ur'?'urdu':'daily-tr'}" style="margin-bottom:14px">${esc(x)}</p>`).join('')}
-  <p class="partner">🤝 In partnership with IslamHouse.com · QuranEnc.com · HadeethEnc.com</p>
+  <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>
   <p class="copy" dir="ltr">© ${new Date().getFullYear()} Sunnah With Zohaib. All rights reserved.<br>Made with ❤️ by <b>Malik Zada</b></p></article>`;
   document.getElementById('back').onclick=()=>home();
   window.scrollTo(0,0);
@@ -1349,7 +1349,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=75';
+    const sc=document.createElement('script');sc.src=f+'?v=76';
     sc.onload=()=>{if(i<=5)refresh();next();}; /* i=5 dedupe.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
