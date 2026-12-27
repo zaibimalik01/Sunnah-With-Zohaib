@@ -1,13 +1,14 @@
-const C='sunnah-with-zohaib-v79';
-const FILES=['./','./index.html','./fonts.css?v=79','./style.css?v=79','./script.js?v=79','./prayer.js?v=79','./data.js?v=79','./translations.js?v=79','./extra-data.js?v=79','./add-tools.js?v=79','./add-worship.js?v=79','./add-general.js?v=79','./add-hadith.js?v=79','./dedupe.js?v=79','./islam-expand.js?v=79','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v80';
+const FILES=['./','./index.html','./fonts.css?v=80','./style.css?v=80','./script.js?v=80','./prayer.js?v=80','./data.js?v=80','./translations.js?v=80','./extra-data.js?v=80','./add-tools.js?v=80','./add-worship.js?v=80','./add-general.js?v=80','./add-hadith.js?v=80','./dedupe.js?v=80','./islam-expand.js?v=80','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=79','./script.js?v=79','./data.js?v=79'];
+const CORE=['./index.html','./style.css?v=80','./script.js?v=80','./data.js?v=80'];
 self.addEventListener('install',e=>{
+  self.skipWaiting(); /* v80: naya SW foran activate, precache ka intezar nahi warna slow phone purani Urdu line par atka rehta hai */
   e.waitUntil((async()=>{
     const c=await caches.open(C);
     const results=await Promise.allSettled(FILES.map(u=>
@@ -32,7 +33,7 @@ self.addEventListener('fetch',e=>{
   const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
     const curCache=await caches.open(C);
-    /* Version wali file exact match: purani style.css?v=79 nayi v75 ko na roke.
+    /* Version wali file exact match: purani style.css?v=80 nayi v75 ko na roke.
        Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
     let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
     if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
@@ -42,9 +43,9 @@ self.addEventListener('fetch',e=>{
     }).catch(()=>null);
     /* Navigation: online ho to fresh index pehle (2.5s timeout), warna cache.
        Cache-first index ki wajah se phone purane kharab version par atka rehta tha. */
-    const isCore=/\/(index\.html|script\.js|style\.css)$/.test(url.pathname);
+    const isCore=/\/(index\.html|script\.js|style\.css|fonts\.css|data\.js|translations\.js|extra-data\.js|prayer\.js|add-tools\.js|add-worship\.js|add-general\.js|add-hadith\.js|dedupe\.js|islam-expand\.js|languages\.js|quran-full(-[1-7])?\.js)$/.test(url.pathname);
     if((e.request.mode==='navigate'||isCore)&&cached){
-      const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),3000))]);
+      const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),6000))]);
       if(fresh&&fresh.ok)return fresh;
       return cached;
     }

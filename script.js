@@ -107,8 +107,8 @@ quran:['سور من القرآن','سور ذات فضل كاملة — اضغط 
 quranfull:['القرآن الكريم كاملًا','١١٤ سورة، ٦٢٣٦ آية — بالتشكيل والترجمة، يعمل دون إنترنت']};
 const GROUP_AR={quranG:['القرآن','سور ذات فضل كاملة مع التلاوة والتعريف']};
 const COUNT_AR={quranfull:'سورة',quran:'سورة'};
-function fTitle(k){if(selLang==='ar'&&F_AR[k])return F_AR[k][0];const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];if(!DATA[k])return k;if(lang==='ur')return TITLE_UR[k]||DATA[k].title;const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);return f?(f[lang]||f.en)[0]:k}
-function fDesc(k){if(selLang==='ar'&&F_AR[k])return F_AR[k][1];if(!DATA[k])return '';if(lang==='ur')return DATA[k].desc;const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);return f?(f[lang]||f.en)[1]:''}
+function fTitle(k){if(selLang==='ur')return TITLE_UR[k]||(DATA[k]?DATA[k].title:k);if(selLang==='ar'&&F_AR[k])return F_AR[k][0];const u=uiPack();if(!isBaseLang()&&u['f_'+k])return u['f_'+k];const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);if(f)return (f[lang]||f.en)[0];return DATA[k]?DATA[k].title:k}
+function fDesc(k){if(selLang==='ur')return DATA[k]?DATA[k].desc:'';if(selLang==='ar'&&F_AR[k])return F_AR[k][1];const f=F[k]||(typeof EXTRA_F!=='undefined'?EXTRA_F[k]:null);if(f)return (f[lang]||f.en)[1];return ''}
 /* Malik 2026-12-27: har folder ka count label usi ki type ka ho —
    Quran par Suraten, hadeeth par Hadeeth, Islam kya hai par Mazameen,
    99 Naam par Naam, Sawal par Sawal, Seerat/Tareekh par Waqiat, duaon par Duayein */
@@ -1358,7 +1358,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=79';
+    const sc=document.createElement('script');sc.src=f+'?v=80';
     sc.onload=()=>{if(i<=5)refresh();next();}; /* i=5 dedupe.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
