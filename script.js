@@ -1079,25 +1079,48 @@ function wrapCardLines(x,text,maxW){
 async function makeCardImage(id){
   const it=itemOf(id);if(!it)return null;
   const [k,idx]=id.split(':');
-  const ur=lang==='ur';
-  const title=cleanCardText(locTitle(id,it));
+  /* Malik 2026-12-28: pic mein SIRF select ki hui language aaye, teeno
+     languages aik saath kabhi na aayein. Arabic hamesha mukammal.
+     Select language mein is item ka tarjuma na ho to poori pic English
+     mein banti hai. Urdu sirf tab jab Urdu select ho; kisi field ki
+     kami par doosri language ghusana mana hai — English fallback, warna
+     woh field chhor do. */
+  const tr=trOf(id);
+  const xSel=(!isBaseLang()&&tr.x&&tr.x[selLang])?tr.x[selLang]:null;
+  let picLang='en';
+  if(selLang==='ur')picLang='ur';
+  else if(selLang==='ko'&&tr.uk)picLang='ko';
+  else if(xSel&&xSel[1])picLang=selLang;
+  const ur=picLang==='ur';
+  const rtl=ur||(picLang===selLang&&langInfo()[3]==='rtl');
+  const pick=(urV,enV,koV,xV)=>{
+    if(picLang==='ur')return urV||'';
+    if(picLang==='ko')return koV||enV||'';
+    if(picLang===selLang&&xV)return xV;
+    return enV||'';
+  };
+  const title=cleanCardText(pick(it.n,tr.ne,tr.nk,xSel&&xSel[0]));
   const arabic=cleanCardText(it.full||it.a||'');           /* mukammal Arabic, kata nahi */
-  const translation=cleanCardText(locText(id,it)||'');    /* poora tarjuma */
-  const imp=cleanCardText(locImp(id,it)||'');              /* tafseel/fazeelat + source */
+  const translation=cleanCardText(pick(it.u,tr.ue,tr.uk,xSel&&xSel[1])); /* poora tarjuma, aik hi language */
+  const imp=cleanCardText(pick(it.i,tr.ie,tr.ik,null));    /* tafseel/fazeelat + source, usi language ya English */
+  const ui=picLang==='ur'?UI.ur:picLang==='ko'?UI.ko:picLang===selLang?t():UI.en;
+  const ui2=picLang==='ur'?LX2.ur:picLang==='ko'?LX2.ko:picLang===selLang?L2():LX2.en;
+  const base3=['ur','en','ko'].includes(picLang)?picLang:'en';
   await ensureCardFonts(title,arabic,translation);
   const nast='"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif';
-  const geo=lang==='ko'?'"Noto Sans KR","Manrope",sans-serif':'"Manrope","Noto Sans KR",sans-serif';const headFont=lang==='ko'?'"Noto Sans KR",sans-serif':'"Fraunces","Manrope",serif';
+  const geo=picLang==='ko'?'"Noto Sans KR","Manrope",sans-serif':rtl?'"Traditional Arabic","Jameel Noori Nastaleeq",serif':'"Manrope","Noto Sans KR",sans-serif';const headFont=picLang==='ko'?'"Noto Sans KR",sans-serif':rtl?'"Traditional Arabic","Jameel Noori Nastaleeq",serif':'"Fraunces","Manrope",serif';
+  const dir=rtl?'rtl':'ltr';
   const secs=[];
-  if(title)secs.push({text:title,font:ur?'48px '+nast:'700 42px '+headFont,lh:ur?84:54,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:34});
+  if(title)secs.push({text:title,font:ur?'48px '+nast:'700 42px '+headFont,lh:ur?84:54,color:'#fdf8ec',dir,gap:34});
   if(arabic)secs.push({text:arabic,font:'52px "Traditional Arabic","Amiri",serif',lh:88,color:'#f6d365',dir:'rtl',gap:40,divider:true});
-  if(translation)secs.push({label:cleanCardText(t().tarjuma),text:translation,font:ur?'40px '+nast:'34px '+geo,lh:ur?70:48,color:'#fdf8ec',dir:ur?'rtl':'ltr',gap:36,divider:true});
-  if(imp)secs.push({label:cleanCardText(t().fazeelat),text:imp,font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:32,divider:true});
+  if(translation)secs.push({label:cleanCardText(ui.tarjuma),text:translation,font:ur?'40px '+nast:'34px '+geo,lh:ur?70:48,color:'#fdf8ec',dir,gap:36,divider:true});
+  if(imp)secs.push({label:cleanCardText(ui.fazeelat),text:imp,font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir,gap:32,divider:true});
   if(typeof GRADE!=='undefined'&&GRADE[k]){
-    secs.push({text:cleanCardText(L2().grade+' '+(GRADE[k][lang]||GRADE[k].en)),font:ur?'36px '+nast:'bold 29px '+geo,lh:ur?64:42,color:'#f6d365',dir:ur?'rtl':'ltr',gap:26,divider:true});
-    secs.push({text:cleanCardText((SHARAH[lang]||SHARAH.en)+'\n'+L2().amal+' '+(AMAL[(+idx)%AMAL.length][lang]||AMAL[(+idx)%AMAL.length].en)),font:ur?'36px '+nast:'29px '+geo,lh:ur?64:42,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:30});
+    secs.push({text:cleanCardText(ui2.grade+' '+(GRADE[k][base3]||GRADE[k].en)),font:ur?'36px '+nast:'bold 29px '+geo,lh:ur?64:42,color:'#f6d365',dir,gap:26,divider:true});
+    secs.push({text:cleanCardText((SHARAH[base3]||SHARAH.en)+'\n'+ui2.amal+' '+(AMAL[(+idx)%AMAL.length][base3]||AMAL[(+idx)%AMAL.length].en)),font:ur?'36px '+nast:'29px '+geo,lh:ur?64:42,color:'#e9f5ec',dir,gap:30});
   }
   if(k==='quran'&&typeof SURAH_INTRO!=='undefined'&&SURAH_INTRO[idx])
-    secs.push({label:cleanCardText(L2().surahIntro),text:cleanCardText(SURAH_INTRO[idx][lang]||SURAH_INTRO[idx].en),font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir:ur?'rtl':'ltr',gap:30,divider:true});
+    secs.push({label:cleanCardText(ui2.surahIntro),text:cleanCardText(SURAH_INTRO[idx][base3]||SURAH_INTRO[idx].en),font:ur?'38px '+nast:'31px '+geo,lh:ur?68:45,color:'#e9f5ec',dir,gap:30,divider:true});
   /* Pehle naapo, phir lambai tay karo — khaali jagah nahi, kata text nahi */
   const meas=document.createElement('canvas').getContext('2d');
   const W=1080,TEXTW=900,HEADER=190,FOOTER=196,TOP=54;
@@ -1146,7 +1169,7 @@ async function makeCardImage(id){
         x.beginPath();x.moveTo(240,y-6);x.lineTo(840,y-6);x.stroke();y+=22;
       }
       if(chunk.label){
-        x.direction=ur?'rtl':'ltr';x.fillStyle='#c9a227';
+        x.direction=dir;x.fillStyle='#c9a227';
         x.font=ur?'40px '+nast:'bold 29px '+geo;
         y+=ur?52:38;x.fillText(chunk.label,540,y);y+=12;
       }
@@ -1456,7 +1479,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=83';
+    const sc=document.createElement('script');sc.src=f+'?v=84';
     sc.onload=()=>{if(i<=6)refresh();next();}; /* i=6 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
