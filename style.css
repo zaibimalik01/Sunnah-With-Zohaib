@@ -755,16 +755,3 @@ body.dark .folder .fdesc{color:#a8c8b8}
 body.dark .group-head p{color:#a8c8b8;opacity:1}
 .group-head p{opacity:1;color:#2c4a3d}
 
-/* Homepage top tree animation — gulabi sakura + green/sunehra (Malik 2026-12-28) */
-.sakura-wrap{margin:2px 0 16px;border-radius:22px;overflow:hidden;
-  border:1px solid rgba(201,162,39,.55);
-  background:radial-gradient(520px 240px at 50% 0%,rgba(244,143,177,.20),transparent 65%),
-             radial-gradient(520px 260px at 50% 110%,rgba(74,222,128,.20),transparent 65%),
-             linear-gradient(170deg,#fffdf5,#fdf8ec 42%,#e6f4ea);
-  box-shadow:0 10px 26px rgba(11,61,46,.14)}
-.sakura-canvas{display:block;width:100%}
-body.dark .sakura-wrap{
-  background:radial-gradient(520px 240px at 50% 0%,rgba(244,143,177,.22),transparent 65%),
-             radial-gradient(520px 260px at 50% 110%,rgba(246,211,101,.16),transparent 65%),
-             linear-gradient(170deg,#0a2e22,#06231a 60%,#071f17);
-  border-color:rgba(246,211,101,.5)}
