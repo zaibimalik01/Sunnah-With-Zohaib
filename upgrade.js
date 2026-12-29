@@ -7,7 +7,7 @@
    only content already in the app (QuranEnc/HadeethEnc sourced). */
 (function(){
 'use strict';
-var VERSION='v103';
+var VERSION='v104';
 var T={
 ur:{deep:'🔎 گہری تلاش',deepD:'قرآن کی آیت، حدیث، دعا، سیرت — سب میں تلاش کریں',lib:'📚 میری لائبریری',libD:'پسندیدہ، نوٹس اور بیک اپ',quiz:'❓ اسلامی کوئز',quizD:'حوالے کے ساتھ سوال جواب',adv:'⚙️ مزید ترتیبات',advD:'تھیم، عربی حرف کا سائز، ذخیرہ',all:'سب',quran:'قرآن',hadith:'حدیث',duas:'دعائیں',seerat:'سیرت/تاریخ',topics:'موضوع',searchPh:'سورت، آیت، حدیث یا دعا لکھیں…',clear:'صاف کریں',history:'پچھلی تلاش',noRes:'کوئی نتیجہ نہیں ملا۔ دوسرا لفظ آزمائیں۔',results:'نتائج',back:'← واپس',notes:'میرا نوٹ',saveNote:'نوٹ محفوظ کریں',saved:'محفوظ ہو گیا ✓',export:'بیک اپ ڈاؤن لوڈ کریں',import:'بیک اپ واپس لائیں',clearData:'میرا ڈیٹا صاف کریں',clearSure:'پسندیدہ، نوٹس اور تاریخ صاف کر دیں؟',favEmpty:'ابھی کوئی پسندیدہ نہیں۔ کسی دعا/حدیث پر ❤️ دبائیں۔',recent:'حال ہی میں دیکھا',lastRead:'آخری پڑھی ہوئی جگہ',score:'اسکور',next:'اگلا سوال',restart:'دوبارہ شروع کریں',correct:'درست! ✓',wrong:'غلط۔ درست جواب: ',ref:'حوالہ',theme:'تھیم',light:'روشن',dark:'تاریک',system:'سسٹم',arSize:'عربی حرف کا سائز',trSize:'ترجمے کا سائز',storage:'آف لائن ذخیرہ',version:'ورژن',offline:'📴 انٹرنیٹ بند ہے — ایپ آف لائن چل رہی ہے',online:'✓ انٹرنیٹ واپس آ گیا',libSearch:'لائبریری میں تلاش…',quizDone:'کوئز مکمل!',of:'میں سے',question:'سوال'},
 en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a surah, verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
@@ -129,7 +129,7 @@ function injectHomeSearch(){
   var box=document.getElementById('searchResults');if(!box)return;
   inp.dataset.deepSearch='1';
   var l=L();inp.placeholder=l.searchPh;inp.setAttribute('aria-label',l.deep);
-  var tools=document.createElement('div');tools.className='home-search-tools';
+  var tools=document.createElement('div');tools.className='home-search-tools';tools.style.display='none';
   tools.innerHTML='<div class="upg-chips" id="homeCats">'+['all','quran','hadith','duas','seerat','topics'].map(function(c,i){return '<button type="button" class="upg-chip'+(i===0?' active':'')+'" data-c="'+c+'">'+esc2(l[c])+'</button>';}).join('')+
     '<button type="button" class="upg-chip" id="homeClear">'+esc2(l.clear)+'</button></div><div class="upg-chips" id="homeHist"></div>';
   box.parentNode.insertBefore(tools,box);
@@ -142,16 +142,15 @@ function injectHomeSearch(){
   }
   function run(){
     var q=inp.value.trim();
-    if(q.length<2){box.innerHTML='';showHist();return;}
-    renderHits(box,searchAll(q,cat),q);
+    if(q.length<2){box.innerHTML='';tools.style.display='none';return;}
+    tools.style.display='';renderHits(box,searchAll(q,cat),q);
   }
   inp.oninput=function(){clearTimeout(timer);timer=setTimeout(run,250);};
-  inp.addEventListener('focus',showHist);
+  inp.addEventListener('focus',function(){if(inp.value.trim().length>=2){tools.style.display='';showHist();}});
   tools.querySelectorAll('#homeCats [data-c]').forEach(function(b){b.onclick=function(){
     tools.querySelectorAll('#homeCats [data-c]').forEach(function(x){x.classList.remove('active');});
     b.classList.add('active');cat=b.dataset.c;run();};});
-  tools.querySelector('#homeClear').onclick=function(){inp.value='';box.innerHTML='';showHist();inp.focus();};
-  showHist();
+  tools.querySelector('#homeClear').onclick=function(){inp.value='';box.innerHTML='';tools.style.display='none';inp.focus();};
 }
 
 /* ---------- personal library: favorites + notes + backup ---------- */

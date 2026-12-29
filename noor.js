@@ -355,12 +355,8 @@ function inject(){
     fab.innerHTML='<span aria-hidden="true">🌙</span>';
     fab.onclick=noorView;document.body.appendChild(fab);
   }
-  var row=document.querySelector('.upg-row');
-  if(row&&!row.querySelector('[data-noor]')){
-    var b=document.createElement('button');b.className='upg-tile noor-tile';b.setAttribute('data-noor','1');
-    b.innerHTML='<span>🌙</span>Noor Assistant';
-    b.onclick=noorView;row.appendChild(b);
-  }
+  /* Sir 2026-12-29: homepage ki bari Noor tile hata di, sirf floating icon + menu */
+  document.querySelectorAll('.noor-tile').forEach(function(b){b.remove();});
   var box=document.getElementById('drawerItems');
   if(box&&!box.querySelector('[data-noor]')){
     var sec=document.createElement('div');sec.className='drawer-upg';
@@ -374,5 +370,5 @@ function init(){
   new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.NoorAssistant={open:noorView,answer:answer,version:'v103'};
+window.NoorAssistant={open:noorView,answer:answer,version:'v104'};
 })();
