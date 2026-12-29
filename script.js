@@ -279,7 +279,8 @@ function home(restoreFolder){
      Agar folder maujooda category filter mein nazar na aaye to 'all' kar do. */
   if(restoreFolder && cat!=='all' && !GROUPS.some(g=>g.id===cat && g.folders.includes(restoreFolder))) cat='all';
   const groups = cat==='all' ? GROUPS : GROUPS.filter(g=>g.id===cat);
-  main.innerHTML = aajKaDinHTML() + `
+  dashHeader(true);
+  main.innerHTML = dashboardHTML() + `
   <section id="daily" class="daily"></section>
   <section id="reminder"></section>
   ${homeFeaturesHTML()}
@@ -301,6 +302,7 @@ function home(restoreFolder){
   main.querySelectorAll('.folder').forEach(f=>f.onclick=()=>{returnFolder=f.dataset.k;returnScrollY=window.scrollY;render(f.dataset.k);});
   main.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{cat=b.dataset.c;home();});
   bindGoButtons(main);
+  bindDashboard(main);
   bindHomeFeatures(main);
   bindSearch();
   dailyReminder();
@@ -315,7 +317,7 @@ function home(restoreFolder){
     window.scrollTo({top:0,behavior:'smooth'});
   }
 }
-function render(k,opts){
+function render(k,opts){dashHeader(false);
   cancelRestore();
   view='home';
   current=k;
@@ -500,7 +502,7 @@ function bindSearch(){
   };
 }
 /* ---- favorites view ---- */
-function favView(){
+function favView(){dashHeader(false);
   view='fav';current=null;
   const ids=[...favSet()].filter(id=>itemOf(id));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
@@ -512,7 +514,7 @@ function favView(){
 }
 /* ---- tasbeeh ---- */
 const DHIKR=[['سُبْحَانَ اللّٰه','SubhanAllah'],['اَلْحَمْدُ لِلّٰه','Alhamdulillah'],['اَللّٰهُ أَكْبَر','Allahu Akbar'],['لَا إِلٰهَ إِلَّا اللّٰه','La ilaha illallah'],['أَسْتَغْفِرُ اللّٰه','Astaghfirullah'],['اَللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ','Allahumma salli ala Muhammad']];
-function tasbeehView(){
+function tasbeehView(){dashHeader(false);
   view='tasbeeh';current=null;
   let idx=+localStorage.getItem('swz-tasbeeh-idx')||0;
   let target=+localStorage.getItem('swz-tasbeeh-target')||33;
@@ -619,7 +621,7 @@ function bindPlaceControls(rerender){
     },()=>{msg.textContent=L().locDenied;},{timeout:12000,maximumAge:600000});
   };
 }
-function prayerView(){
+function prayerView(){dashHeader(false);
   view='prayer';current=null;
   const p=getPlace(),now=new Date();
   const method=localStorage.getItem('swz-method')||'Karachi';
@@ -644,7 +646,7 @@ function prayerView(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 let compassHandler=null;
-function qiblaView(){
+function qiblaView(){dashHeader(false);
   view='qibla';current=null;
   const p=getPlace();
   const bearing=SWZ.qiblaBearing(p.lat,p.lng);
@@ -685,7 +687,7 @@ function qiblaView(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 /* ---- settings ---- */
-function settingsView(){
+function settingsView(){dashHeader(false);
   view='settings';current=null;
   const dark=localStorage.getItem('swz-dark')==='1';
   const fs=parseFloat(localStorage.getItem('swz-font')||'1');
@@ -1116,6 +1118,169 @@ function isRamadan(){
   if(localStorage.getItem('swz-ramadan')==='1')return true;
   return hijriParts(new Date()).month===9;
 }
+
+/* ===== Sir 2026-12-29: homepage dashboard (screenshot jaisa, apne
+   cream/sabz/sunehray rangon mein) — naam top par waisa hi, ayat
+   namaz card ke neeche apne card mein, har language mein labels.
+   Jo language select ho dashboard usi mein; tarjuma na ho to
+   English fallback saaf. ===== */
+const DASH_T={
+ ur:{next:'اگلی نماز',in:'باقی',features:'خصوصیات',continue:'تلاوت جاری رکھیں',resume:'جاری رکھیں',beautiful:'خوبصورت دعا',surah:'سورۃ',ayah:'آیت',juz:'پارہ',
+   prayers:{fajr:'فجر',dhuhr:'ظہر',asr:'عصر',maghrib:'مغرب',isha:'عشاء'},
+   feat:{qibla:'قبلہ',duas:'دعائیں',tasbeeh:'تسبیح',hadith:'حدیث',ramadan:'رمضان',quran:'قرآن',zakat:'زکوٰۃ',calendar:'کیلنڈر'}},
+ en:{next:'Next',in:'in',features:'Your Features',continue:'Continue Reading',resume:'Resume',beautiful:'A Beautiful Dua',surah:'Surah',ayah:'Ayah',juz:'Juz',
+   prayers:{fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha'},
+   feat:{qibla:'Qibla',duas:'Duas',tasbeeh:'Tasbeeh',hadith:'Hadith',ramadan:'Ramadan',quran:'Quran',zakat:'Zakat',calendar:'Calendar'}},
+ ko:{next:'다음 예배',in:'후',features:'내 기능',continue:'이어서 읽기',resume:'계속하기',beautiful:'아름다운 두아',surah:'수라',ayah:'아야',juz:'주즈',
+   prayers:{fajr:'파즈르',dhuhr:'주흐르',asr:'아스르',maghrib:'마그립',isha:'이샤'},
+   feat:{qibla:'키블라',duas:'두아',tasbeeh:'타스비',hadith:'하디스',ramadan:'라마단',quran:'꾸란',zakat:'자카트',calendar:'달력'}},
+ ar:{next:'الصلاة القادمة',in:'متبقٍ',features:'الميزات',continue:'متابعة القراءة',resume:'استئناف',beautiful:'دعاء جميل',surah:'سورة',ayah:'الآية',juz:'الجزء',
+   prayers:{fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'},
+   feat:{qibla:'القبلة',duas:'الأدعية',tasbeeh:'التسبيح',hadith:'الحديث',ramadan:'رمضان',quran:'القرآن',zakat:'الزكاة',calendar:'التقويم'}}
+};
+function dashT(){
+  if(DASH_T[selLang])return DASH_T[selLang];
+  const u=uiPack();
+  return {next:u.nextPrayer||'Next',in:'in',features:u.tools||'Your Features',
+    continue:u.continueReading||'Continue Reading',resume:'Resume',
+    beautiful:'A Beautiful Dua',surah:'Surah',ayah:u.ayat||'Ayah',juz:u.para||'Juz',
+    prayers:DASH_T.en.prayers,
+    feat:{qibla:u.qibla||'Qibla',duas:u.duas||'Duas',tasbeeh:u.tasbeeh||'Tasbeeh',
+      hadith:u.hadith||'Hadith',ramadan:u.ramadanCalendar||'Ramadan',
+      quran:u.quran||'Quran',zakat:'Zakat',calendar:u.calendar||'Calendar'}};
+}
+function dashHeader(on){try{document.body.classList.toggle('dash-home',!!on);}catch(e){}}
+function dashHijriHTML(now){
+  if(isBaseLang())return hijriHTML(now);
+  try{
+    const pn=placeNowParts(now);
+    const off=+localStorage.getItem('swz-hijri-offset')||0;
+    const extra=off+(maghribPassed(now)?1:0);
+    const d=new Date(Date.UTC(pn.year,pn.month-1,pn.day,12)+extra*864e5);
+    return '<span>'+esc(new Intl.DateTimeFormat(selLang+'-u-ca-islamic-civil',{day:'numeric',month:'long',year:'numeric'}).format(d))+'</span>';
+  }catch(e){return hijriHTML(now);}
+}
+function dashGregHTML(now){
+  if(isBaseLang())return gregHTML(now);
+  try{return '<span>'+esc(new Intl.DateTimeFormat(selLang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now))+'</span>';}
+  catch(e){return gregHTML(now);}
+}
+const DASH_MOSQUE=`<svg viewBox="0 0 200 170" aria-hidden="true" focusable="false">
+<path d="M100 6 C126 34 164 52 164 96 L164 164 L36 164 L36 96 C36 52 74 34 100 6Z" fill="rgba(253,248,236,.14)" stroke="rgba(246,211,101,.75)" stroke-width="2"/>
+<circle cx="62" cy="46" r="2.4" fill="#f6d365"/><circle cx="140" cy="38" r="2" fill="#f6d365"/><circle cx="152" cy="66" r="1.7" fill="#fdf8ec"/>
+<path d="M118 30a10 10 0 1 0 6 18 12 12 0 1 1-6-18Z" fill="#f6d365"/>
+<rect x="44" y="82" width="10" height="72" rx="3" fill="#fdf8ec"/><path d="M49 58l8 24H41Z" fill="#c9a227"/><circle cx="49" cy="54" r="3.4" fill="#f6d365"/>
+<rect x="146" y="82" width="10" height="72" rx="3" fill="#fdf8ec"/><path d="M151 58l8 24h-16Z" fill="#c9a227"/><circle cx="151" cy="54" r="3.4" fill="#f6d365"/>
+<path d="M100 62c20 14 30 24 30 40H70c0-16 10-26 30-40Z" fill="#fdf8ec"/><rect x="98.6" y="48" width="2.8" height="16" fill="#c9a227"/><circle cx="100" cy="45" r="4" fill="#f6d365"/>
+<rect x="64" y="102" width="72" height="52" rx="4" fill="#fffdf5"/>
+<path d="M100 112c9 8 13 13 13 22v20H87v-20c0-9 4-14 13-22Z" fill="#0b6b4a"/>
+<path d="M74 116c5 5 7 8 7 14v24H67v-24c0-6 2-9 7-14Z" fill="rgba(11,107,74,.28)"/>
+<path d="M126 116c5 5 7 8 7 14v24h-14v-24c0-6 2-9 7-14Z" fill="rgba(11,107,74,.28)"/>
+<rect x="30" y="154" width="140" height="5" rx="2.5" fill="#c9a227"/></svg>`;
+function dashboardHTML(){
+  const now=new Date(),np=nextPrayerInfo(),d=dashT(),h=now.getHours();
+  const azkaar=h<12?['subah',L2().readMorning]:h<19?['sham',L2().readEvening]:['rozmarra',L2().readNight];
+  const done=JSON.parse(localStorage.getItem('swz-done')||'[]').length;
+  let ram='';
+  if(isRamadan()){
+    ram=`<div class="ramadan-banner">🌙 <b>${L2().ramadanMode}</b> · ${L2().sehri}: <b><bdi dir="ltr">${SWZ.formatTime(np.times.fajr)}</bdi></b> · ${L2().iftar}: <b><bdi dir="ltr">${SWZ.formatTime(np.times.maghrib)}</bdi></b>
+    <button class="act" data-go="ramadan">${esc(fTitle('ramadan'))}</button></div>`;
+  }
+  const order=['fajr','dhuhr','asr','maghrib','isha'];
+  const remain=selLang==='ur'
+    ? `<bdi dir="ltr">${np.dh}h ${np.dm}m</bdi> ${d.in}`
+    : `${d.in} <bdi dir="ltr">${np.dh}h ${np.dm}m</bdi>`;
+  /* Continue Reading: jahan Quran chhora tha */
+  let last=null;try{last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');}catch(e){}
+  const ls=last&&isFinite(last.s)?Math.min(113,Math.max(0,last.s)):0;
+  const la=last&&isFinite(last.a)?Math.max(0,last.a):0;
+  let surahName=d.surah+' '+(ls+1),pct=0;
+  if(typeof SURAH_NAMES!=='undefined'&&SURAH_NAMES[ls]){
+    const sn=SURAH_NAMES[ls];
+    surahName=(selLang==='ur'||selLang==='ar')?d.surah+' '+sn[0]:(selLang==='ko'?sn[2]:sn[1]);
+    let before=0;for(let i=0;i<ls;i++)before+=SURAH_NAMES[i][3];
+    pct=Math.min(100,Math.round((before+la+1)/6236*100));
+  }
+  let juz=1;
+  if(typeof PARA_START!=='undefined')PARA_START.forEach((st,i)=>{if(ls+1>st[0]||(ls+1===st[0]&&la+1>=st[1]))juz=i+1;});
+  const circ=2*Math.PI*30;
+  /* Beautiful Dua: roz ki dua munajaat se, hawala folder mein */
+  let duaTitle='',duaAr='',duaTr='';
+  try{
+    const items=(DATA.munajat&&DATA.munajat.items)||[];
+    if(items.length){
+      const idx=islamicDayIndex()%items.length,it=items[idx];
+      duaTitle=locTitle('munajat:'+idx,it)||'';
+      duaAr=(it.a||'').slice(0,140);
+      duaTr=(locText('munajat:'+idx,it)||'').slice(0,160);
+    }
+  }catch(e){}
+  const feats=[
+    ['qibla','🧭',d.feat.qibla],['duas','🤲',d.feat.duas],['tasbeeh','📿',d.feat.tasbeeh],
+    ['hadith','📜',d.feat.hadith],['ramadan','🌙',d.feat.ramadan],['quran','📖',d.feat.quran],
+    ['zakat','🧮',d.feat.zakat],['calendar','📅',d.feat.calendar]];
+  return `<section class="dash">
+  <div class="dash-prayer" data-dash="prayer" role="button" tabindex="0">
+    <div class="dash-prayer-main">
+      <p class="dash-salaam">${esc(L2().salaam)}</p>
+      <p class="dash-hijri">📅 ${dashHijriHTML(now)}</p>
+      <p class="dash-next-label">${esc(d.next)}</p>
+      <p class="dash-next-name">${esc(d.prayers[np.next])}</p>
+      <p class="dash-next-time"><bdi dir="ltr">${SWZ.formatTime(np.time)}</bdi></p>
+      <p class="dash-remain">🕐 ${remain}</p>
+      <p class="dash-place">${dashGregHTML(now)} · 📍 <bdi dir="ltr">${esc(np.place.name)}</bdi></p>
+    </div>
+    <div class="dash-mosque">${DASH_MOSQUE}</div>
+    <div class="dash-times">${order.map(k=>`<div class="dash-time ${k===np.next?'next':''}"><span>${esc(d.prayers[k])}</span><b><bdi dir="ltr">${SWZ.formatTime(np.times[k])}</bdi></b></div>`).join('')}</div>
+  </div>
+  ${ram}
+  <div class="dash-ayat">
+    <p class="dash-ayat-ar" dir="rtl" lang="ar">اَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوْبُ</p>
+    <p class="dash-ayat-tr">${esc(t().tag)}</p>
+  </div>
+  <div class="dash-azkaar"><button class="aaj-main" data-go="${azkaar[0]}">${azkaar[1]}</button>
+  ${done?`<p class="progress-line">📈 ${L2().progress}: <b><bdi dir="ltr">${done}</bdi></b> ${L2().doneItems}</p>`:''}</div>
+  <div class="dash-feat-head"><h3>${esc(d.features)}</h3></div>
+  <div class="dash-feats">${feats.map(f=>`<button class="dash-feat" data-dash="${f[0]}"><span class="dash-feat-icon">${f[1]}</span><span class="dash-feat-label">${esc(f[2])}</span></button>`).join('')}</div>
+  <button class="dash-continue" data-dash="continue">
+    <span class="dash-ring"><svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" class="dash-ring-bg"/><circle cx="36" cy="36" r="30" class="dash-ring-fg" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ*(1-pct/100)).toFixed(1)}"/></svg><b><bdi dir="ltr">${pct}%</bdi></b></span>
+    <span class="dash-continue-text"><small>${esc(d.continue)}</small><b>${esc(surahName)}</b><span>${esc(d.ayah)} <bdi dir="ltr">${la+1}</bdi> · ${esc(d.juz)} <bdi dir="ltr">${juz}</bdi></span><span class="dash-resume">📖 ${esc(d.resume)}</span></span>
+    <span class="dash-quran-icon" aria-hidden="true">📖</span>
+  </button>
+  <button class="dash-dua" data-dash="beautiful">
+    <span class="dash-dua-icon" aria-hidden="true">🤲</span>
+    <span class="dash-dua-text"><b>${esc(d.beautiful)}</b>${duaTitle?`<span class="dash-dua-title">${esc(duaTitle)}</span>`:''}${duaAr?`<span class="dash-dua-ar" dir="rtl" lang="ar">${esc(duaAr)}</span>`:''}${duaTr?`<span class="dash-dua-tr">${esc(duaTr)}</span>`:''}</span>
+    <span class="dash-dua-heart" aria-hidden="true">♡</span>
+  </button>
+  </section>`;
+}
+function bindDashboard(root){
+  root.querySelectorAll('[data-dash]').forEach(el=>{
+    const go=()=>{
+      const v=el.dataset.dash;
+      if(v==='prayer')prayerView();
+      else if(v==='qibla')qiblaView();
+      else if(v==='duas'){view='home';render('munajat');}
+      else if(v==='tasbeeh')tasbeehView();
+      else if(v==='hadith'){view='home';cat='booksG';home();const sh=main.querySelector('.sec-head');if(sh)sh.scrollIntoView({behavior:'smooth'});}
+      else if(v==='ramadan')ramadanView();
+      else if(v==='quran'){view='home';render('quranfull');}
+      else if(v==='zakat')openToolSafe('zakat');
+      else if(v==='calendar')calendarView();
+      else if(v==='continue'){
+        let last=null;try{last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');}catch(e){}
+        if(typeof QURAN_FULL!=='undefined'&&typeof quranSurahView==='function'){
+          view='home';current='quranfull';
+          quranSurahView(last&&isFinite(last.s)?last.s:0,last&&isFinite(last.a)?last.a:0,'tafsir');
+        }else{view='home';render('quranfull');}
+      }
+      else if(v==='beautiful'){view='home';render('munajat');}
+    };
+    el.onclick=go;
+    el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}};
+  });
+}
+
 function aajKaDinHTML(){
   const now=new Date(),np=nextPrayerInfo(),h=now.getHours();
   const azkaar=h<12?['subah',L2().readMorning]:h<19?['sham',L2().readEvening]:['rozmarra',L2().readNight];
@@ -1162,7 +1327,7 @@ function daysUntilHijri(m,d){
   }
   return -1;
 }
-function calendarView(){
+function calendarView(){dashHeader(false);
   view='calendar';current=null;
   const now=new Date(),h=hijriParts(now);
   const rows=IMPORTANT_DATES.map(ev=>{
@@ -1404,7 +1569,7 @@ const QTXT={
  en:{surah:'By Surah',para:'By Para (Juz)',tafsir:'Translation & Tafsir',tafsirWord:'Tafsir',onlyTr:'Translation only',onlyAr:'Arabic only',ayat:'ayat',paraWord:'Para',search:'Search surah…',src:'Source: QuranEnc.com — English Rowwad v1.0.22, with footnotes. Aasan Tarjuma (Mufti Taqi Usmani) will be added when publication permission is received.',last:'Last read',ramadanCal:'🌙 Ramadan Calendar — Sehri & Iftar',sehriEnd:'Sehri ends (Fajr)',iftar:'Iftar (Maghrib)',day:'Ramadan',note:'Times are for your location. Finish sehri before Fajr; iftar is at Maghrib. Moon sighting may shift dates by a day; Hijri adjustment is in Settings.'},
  ko:{surah:'수라별',para:'파라(주즈)별',tafsir:'번역과 해설',tafsirWord:'해설',onlyTr:'번역만',onlyAr:'아랍어만',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11 (수라 14–35는 Hamed Choi 번역), 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
 function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',tafsir:(u.translation||'Translation')+' & Tafsir',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
-function quranListView(mode){
+function quranListView(mode){dashHeader(false);
   if(!isBaseLang()&&langInfo()[4])downloadQuranPack();
   view='home';current='quranfull';mode=mode||'surah';
   const q=qtxt(),last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');
@@ -1458,7 +1623,7 @@ function ayahHTML(s,a,mode){
   <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p>${taf?`
   <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${q.tafsirWord||'Tafsir'}${fb}:</b> ${esc(taf)}</p>`:''}</article>`;
 }
-function quranSurahView(s,focusA,mode){mode=mode||'tafsir';if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA,mode);});
+function quranSurahView(s,focusA,mode){dashHeader(false);mode=mode||'tafsir';if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA,mode);});
   current='quranfull';const q=qtxt(),name=SURAH_NAMES[s];
   localStorage.setItem('swz-quran-last',JSON.stringify({s,a:focusA||0}));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
@@ -1473,7 +1638,7 @@ function quranSurahView(s,focusA,mode){mode=mode||'tafsir';if(!isBaseLang()&&lan
   if(focusA){const el=document.getElementById('ayah-'+s+'-'+focusA);if(el)el.scrollIntoView();}
   else window.scrollTo(0,0);
 }
-function quranParaView(p){
+function quranParaView(p){dashHeader(false);
   current='quranfull';const q=qtxt();
   const [ss,sa]=PARA_START[p];const end=p<29?PARA_START[p+1]:[115,1];
   let html='',count=0;
@@ -1622,7 +1787,7 @@ function bindHomeFeatures(root){
   });
 }
 /* ---- Quran 30-din plan view ---- */
-function quranPlanView(){
+function quranPlanView(){dashHeader(false);
   view='quranplan';current=null;
   const f=ft(),s=planState(),juz=planTodayJuz(s),done=planDoneCount(s);
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
@@ -1654,7 +1819,7 @@ function quranPlanView(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 /* ---- Ramadan mode: countdown + roz ka juz + taraweeh tracker ---- */
-function ramadanView(){
+function ramadanView(){dashHeader(false);
   view='ramadan';current=null;
   const f=ft(),p=getPlace(),now=new Date(),pn=placeNowParts(now);
   const method=localStorage.getItem('swz-method')||'Karachi',asr=+localStorage.getItem('swz-asr')||2;
@@ -1810,7 +1975,7 @@ document.querySelectorAll('[data-foot]').forEach(b=>b.onclick=()=>{
 });
 
 /* About Us page (Malik 2026-12-26) */
-function aboutView(){
+function aboutView(){dashHeader(false);
   view='home';current=null;
   const A={
    ur:{h:'ہمارے بارے میں',p:['Sunnah With Zohaib ایک مفت اسلامی ایپ ہے جو ملک زادہ نے بنائی ہے، تاکہ ہر مسلمان اور اسلام سیکھنے والا قرآن، صحیح حدیث اور مسنون دعائیں آسانی سے پڑھ سکے۔','اس ایپ میں پورا قرآن مجید زبر زیر پیش اور ترجمے کے ساتھ، حدیث کی کتابیں حوالے کے ساتھ، صبح شام کے اذکار، سیرت، انبیاء کی کہانیاں، بچوں کے لیے مواد اور اسلام کا سادہ تعارف شامل ہے۔ ایپ کئی زبانوں میں ہے اور آف لائن بھی چلتی ہے۔','ہمارا مقصد صرف اللہ کی رضا اور لوگوں تک صحیح دینی علم پہنچانا ہے۔ ہر حدیث اور دعا کے ساتھ اس کا حوالہ دیا گیا ہے تاکہ پڑھنے والا خود بھی تحقیق کر سکے۔','یہ ایپ IslamHouse.com، QuranEnc.com اور HadeethEnc.com کے مستند مواد سے فائدہ اٹھاتی ہے۔ اللہ اس کوشش کو قبول فرمائے اور پڑھنے والوں کے لیے نفع کا ذریعہ بنائے۔ آمین۔']},
@@ -1828,7 +1993,7 @@ function aboutView(){
 document.querySelectorAll('[data-foot="about"]').forEach(b=>b.onclick=aboutView);
 
 /* Privacy + Copyright policy pages (Malik 2026-12-26) */
-function policyView(kind){
+function policyView(kind){dashHeader(false);
   view='home';current=null;
   const P={
    privacy:{h:{ur:'پرائیویسی پالیسی',en:'Privacy Policy',ko:'개인정보 처리방침'},

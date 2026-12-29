@@ -1,12 +1,12 @@
-const C='sunnah-with-zohaib-v94';
-const FILES=['./','./index.html','./fonts.css?v=94','./style.css?v=94','./script.js?v=94','./prayer.js?v=94','./data.js?v=94','./translations.js?v=94','./extra-data.js?v=94','./add-tools.js?v=94','./add-worship.js?v=94','./add-content-dec28.js?v=94','./add-general.js?v=94','./add-hadith.js?v=94','./dedupe.js?v=94','./dedupe2.js?v=94','./islam-expand.js?v=94','./languages.js?v=94','./quran-full-1.js?v=94','./quran-full-2.js?v=94','./quran-full-3.js?v=94','./quran-full-4.js?v=94','./quran-full-5.js?v=94','./quran-full-6.js?v=94','./quran-full-7.js?v=94','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
+const C='sunnah-with-zohaib-v95';
+const FILES=['./','./index.html','./fonts.css?v=95','./style.css?v=95','./script.js?v=95','./prayer.js?v=95','./data.js?v=95','./translations.js?v=95','./extra-data.js?v=95','./add-tools.js?v=95','./add-worship.js?v=95','./add-content-dec28.js?v=95','./add-general.js?v=95','./add-hadith.js?v=95','./dedupe.js?v=95','./dedupe2.js?v=95','./islam-expand.js?v=95','./languages.js?v=95','./quran-full-1.js?v=95','./quran-full-2.js?v=95','./quran-full-3.js?v=95','./quran-full-4.js?v=95','./quran-full-5.js?v=95','./quran-full-6.js?v=95','./quran-full-7.js?v=95','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
    - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
    - Naya version tab hi activate ho jab core files precache ho jayein,
      warna purana version chalta rahe. Purani cache foran delete nahi:
      update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=94','./script.js?v=94','./data.js?v=94'];
+const CORE=['./index.html','./style.css?v=95','./script.js?v=95','./data.js?v=95'];
 self.addEventListener('install',e=>{
   self.skipWaiting(); /* v80: naya SW foran activate, precache ka intezar nahi warna slow phone purani Urdu line par atka rehta hai */
   e.waitUntil((async()=>{
@@ -33,7 +33,7 @@ self.addEventListener('fetch',e=>{
   const sameOrigin=url.origin===self.location.origin;
   e.respondWith((async()=>{
     const curCache=await caches.open(C);
-    /* Version wali file exact match: purani style.css?v=94 nayi v75 ko na roke.
+    /* Version wali file exact match: purani style.css?v=95 nayi v75 ko na roke.
        Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
     let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
     if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
