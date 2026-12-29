@@ -770,7 +770,7 @@ body.dash-home header .logo{font-size:2.2rem}
 .dash-next-time{font-family:'Fraunces','Manrope',serif;font-size:2.5rem;font-weight:700;line-height:1.15;margin:0}
 .dash-remain{display:inline-block;margin:8px 0 0;padding:3px 14px;border:1px solid rgba(246,211,101,.65);border-radius:999px;font-size:.85rem;background:rgba(253,248,236,.1)}
 .dash-place{font-size:.8rem;opacity:.88;margin:10px 0 0;line-height:1.7}
-.dash-mosque{position:absolute;inset-inline-end:10px;top:14px;width:min(190px,42%);z-index:1;opacity:.96}
+.dash-mosque{position:absolute;inset-inline-end:16px;top:18px;width:min(168px,38%);z-index:1;opacity:.98;pointer-events:none}
 .dash-mosque svg{width:100%;height:auto;display:block}
 .dash-times{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
 .dash-time{text-align:center;padding:8px 2px;border-radius:14px;background:rgba(253,248,236,.1)}
@@ -801,12 +801,14 @@ body.dash-home header .logo{font-size:2.2rem}
 .dash-continue-text span{font-size:.85rem!important;color:#3d6b58}
 .dash-resume{display:inline-block;align-self:flex-start;margin-top:6px;padding:4px 16px;border-radius:999px;background:linear-gradient(160deg,#0b6b4a,#064e36);color:#fff!important;font-weight:700}
 .dash-quran-icon{font-size:2.6rem;flex:0 0 auto}
+.dash-dua{align-items:flex-start;background:linear-gradient(160deg,#fffdf5,#fdf3d3);border:1.5px solid rgba(184,134,11,.6)}
 .dash-dua-icon{flex:0 0 58px;width:58px;height:58px;border-radius:19px;display:grid;place-items:center;font-size:1.65rem;background:linear-gradient(160deg,#e9f5ec,#d8efdf);border:1px solid rgba(11,107,74,.25)}
 .dash-dua-text{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
 .dash-dua-text b{font-size:1.05rem;color:#0b3d2e}
 .dash-dua-title{font-size:.85rem!important;color:#6b5a2a}
-.dash-dua-ar{font-family:'Traditional Arabic','Amiri',serif;font-size:1.15rem;line-height:1.9;color:#0b6b4a;text-align:right}
-.dash-dua-tr{font-size:.85rem!important;color:#3d6b58;line-height:1.7}
+.dash-dua-ar{font-family:'Traditional Arabic','Amiri',serif;font-size:1.35rem;line-height:2.1;color:#0b6b4a;text-align:right;overflow:visible;white-space:normal;word-break:break-word}
+.dash-dua-tr{font-size:.92rem!important;color:#2f5c48;line-height:2;overflow:visible;white-space:normal;word-break:break-word}
+.dash-dua-src{font-size:.82rem!important;color:#8a6d1f;line-height:1.9;border-top:1px dashed rgba(184,134,11,.45);padding-top:6px;margin-top:6px;overflow:visible;white-space:normal}
 .dash-dua-heart{font-size:1.7rem;color:#b8860b;flex:0 0 auto}
 /* fonts: Urdu Nastaleeq, Arabic Traditional Arabic, English Fraunces/Manrope */
 body:not(.ltr) .dash-salaam,body:not(.ltr) .dash-hijri,body:not(.ltr) .dash-next-label,body:not(.ltr) .dash-next-name,body:not(.ltr) .dash-remain,body:not(.ltr) .dash-place,body:not(.ltr) .dash-time span,body:not(.ltr) .dash-ayat-tr,body:not(.ltr) .dash-feat-head h3,body:not(.ltr) .dash-feat-label,body:not(.ltr) .dash-continue-text,body:not(.ltr) .dash-dua-text{font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',system-ui,sans-serif;line-height:2}
@@ -816,4 +818,4 @@ body.dark .dash-ayat,body.dark .dash-continue,body.dark .dash-dua{background:lin
 body.dark .dash-ayat-tr,body.dark .dash-continue-text span,body.dark .dash-dua-tr{color:#cfe8d8}
 body.dark .dash-feat{color:#e8f3ec}
 body.dark .dash-feat-head h3,body.dark .dash-continue-text b,body.dark .dash-dua-text b{color:#fdf3d3}
-@media(max-width:480px){.dash-prayer-main{max-width:60%}.dash-next-name{font-size:1.65rem}.dash-next-time{font-size:2.05rem}.dash-mosque{width:40%}.dash-quran-icon{display:none}}
+@media(max-width:480px){.dash-prayer-main{max-width:60%}.dash-next-name{font-size:1.65rem}.dash-next-time{font-size:2.05rem}.dash-mosque{width:36%;inset-inline-end:12px;top:16px}.dash-quran-icon{display:none}}

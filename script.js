@@ -1165,18 +1165,21 @@ function dashGregHTML(now){
   try{return '<span>'+esc(new Intl.DateTimeFormat(selLang,{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now))+'</span>';}
   catch(e){return gregHTML(now);}
 }
-const DASH_MOSQUE=`<svg viewBox="0 0 200 170" aria-hidden="true" focusable="false">
-<path d="M100 6 C126 34 164 52 164 96 L164 164 L36 164 L36 96 C36 52 74 34 100 6Z" fill="rgba(253,248,236,.14)" stroke="rgba(246,211,101,.75)" stroke-width="2"/>
-<circle cx="62" cy="46" r="2.4" fill="#f6d365"/><circle cx="140" cy="38" r="2" fill="#f6d365"/><circle cx="152" cy="66" r="1.7" fill="#fdf8ec"/>
-<path d="M118 30a10 10 0 1 0 6 18 12 12 0 1 1-6-18Z" fill="#f6d365"/>
-<rect x="44" y="82" width="10" height="72" rx="3" fill="#fdf8ec"/><path d="M49 58l8 24H41Z" fill="#c9a227"/><circle cx="49" cy="54" r="3.4" fill="#f6d365"/>
-<rect x="146" y="82" width="10" height="72" rx="3" fill="#fdf8ec"/><path d="M151 58l8 24h-16Z" fill="#c9a227"/><circle cx="151" cy="54" r="3.4" fill="#f6d365"/>
-<path d="M100 62c20 14 30 24 30 40H70c0-16 10-26 30-40Z" fill="#fdf8ec"/><rect x="98.6" y="48" width="2.8" height="16" fill="#c9a227"/><circle cx="100" cy="45" r="4" fill="#f6d365"/>
-<rect x="64" y="102" width="72" height="52" rx="4" fill="#fffdf5"/>
-<path d="M100 112c9 8 13 13 13 22v20H87v-20c0-9 4-14 13-22Z" fill="#0b6b4a"/>
-<path d="M74 116c5 5 7 8 7 14v24H67v-24c0-6 2-9 7-14Z" fill="rgba(11,107,74,.28)"/>
-<path d="M126 116c5 5 7 8 7 14v24h-14v-24c0-6 2-9 7-14Z" fill="rgba(11,107,74,.28)"/>
-<rect x="30" y="154" width="140" height="5" rx="2.5" fill="#c9a227"/></svg>`;
+const DASH_MOSQUE=`<svg viewBox="0 0 220 190" aria-hidden="true" focusable="false">
+<defs><mask id="dashCrescent"><rect width="220" height="190" fill="#fff"/><circle cx="121" cy="27" r="11" fill="#000"/></mask></defs>
+<path d="M110 8 C138 38 178 58 178 104 L178 176 L42 176 L42 104 C42 58 82 38 110 8Z" fill="rgba(253,248,236,.13)" stroke="rgba(246,211,101,.8)" stroke-width="2.5"/>
+<circle cx="66" cy="52" r="2.2" fill="#f6d365"/><circle cx="154" cy="46" r="2" fill="#fdf8ec"/><circle cx="164" cy="78" r="1.7" fill="#f6d365"/>
+<circle cx="110" cy="30" r="13" fill="#f6d365" mask="url(#dashCrescent)"/>
+<path d="M128 18l2.2 5.4 5.8.5-4.4 3.8 1.4 5.7-5-3.1-5 3.1 1.4-5.7-4.4-3.8 5.8-.5Z" fill="#fdf8ec"/>
+<rect x="52" y="92" width="11" height="74" rx="3" fill="#fdf8ec"/><path d="M57.5 64l9 28h-18Z" fill="#c9a227"/><circle cx="57.5" cy="60" r="3.6" fill="#f6d365"/>
+<rect x="157" y="92" width="11" height="74" rx="3" fill="#fdf8ec"/><path d="M162.5 64l9 28h-18Z" fill="#c9a227"/><circle cx="162.5" cy="60" r="3.6" fill="#f6d365"/>
+<path d="M110 66c22 15 34 27 34 45H76c0-18 12-30 34-45Z" fill="#fdf8ec"/>
+<rect x="108.6" y="50" width="2.8" height="18" fill="#c9a227"/><circle cx="110" cy="47" r="4" fill="#f6d365"/>
+<rect x="70" y="111" width="80" height="55" rx="5" fill="#fffdf5"/>
+<path d="M110 120c10 9 15 15 15 25v21h-30v-21c0-10 5-16 15-25Z" fill="#0b6b4a"/>
+<path d="M82 124c6 6 8 10 8 17v25H74v-25c0-7 2-11 8-17Z" fill="rgba(11,107,74,.3)"/>
+<path d="M138 124c6 6 8 10 8 17v25h-16v-25c0-7 2-11 8-17Z" fill="rgba(11,107,74,.3)"/>
+<rect x="48" y="166" width="124" height="6" rx="3" fill="#c9a227"/></svg>`;
 function dashboardHTML(){
   const now=new Date(),np=nextPrayerInfo(),d=dashT(),h=now.getHours();
   const azkaar=h<12?['subah',L2().readMorning]:h<19?['sham',L2().readEvening]:['rozmarra',L2().readNight];
@@ -1205,14 +1208,15 @@ function dashboardHTML(){
   if(typeof PARA_START!=='undefined')PARA_START.forEach((st,i)=>{if(ls+1>st[0]||(ls+1===st[0]&&la+1>=st[1]))juz=i+1;});
   const circ=2*Math.PI*30;
   /* Beautiful Dua: roz ki dua munajaat se, hawala folder mein */
-  let duaTitle='',duaAr='',duaTr='';
+  let duaTitle='',duaAr='',duaTr='',duaSrc='';
   try{
     const items=(DATA.munajat&&DATA.munajat.items)||[];
     if(items.length){
       const idx=islamicDayIndex()%items.length,it=items[idx];
       duaTitle=locTitle('munajat:'+idx,it)||'';
-      duaAr=(it.a||'').slice(0,140);
-      duaTr=(locText('munajat:'+idx,it)||'').slice(0,160);
+      duaAr=it.full||it.a||'';
+      duaTr=locText('munajat:'+idx,it)||'';
+      duaSrc=locImp('munajat:'+idx,it)||'';
     }
   }catch(e){}
   const feats=[
@@ -1247,11 +1251,11 @@ function dashboardHTML(){
     <span class="dash-continue-text"><small>${esc(d.continue)}</small><b>${esc(surahName)}</b><span>${esc(d.ayah)} <bdi dir="ltr">${la+1}</bdi> · ${esc(d.juz)} <bdi dir="ltr">${juz}</bdi></span><span class="dash-resume">📖 ${esc(d.resume)}</span></span>
     <span class="dash-quran-icon" aria-hidden="true">📖</span>
   </button>
-  <button class="dash-dua" data-dash="beautiful">
+  <article class="dash-dua" data-dash="beautiful" role="button" tabindex="0">
     <span class="dash-dua-icon" aria-hidden="true">🤲</span>
-    <span class="dash-dua-text"><b>${esc(d.beautiful)}</b>${duaTitle?`<span class="dash-dua-title">${esc(duaTitle)}</span>`:''}${duaAr?`<span class="dash-dua-ar" dir="rtl" lang="ar">${esc(duaAr)}</span>`:''}${duaTr?`<span class="dash-dua-tr">${esc(duaTr)}</span>`:''}</span>
+    <span class="dash-dua-text"><b>${esc(d.beautiful)}</b>${duaTitle?`<span class="dash-dua-title">${esc(duaTitle)}</span>`:''}${duaAr?`<span class="dash-dua-ar" dir="rtl" lang="ar">${esc(duaAr)}</span>`:''}${duaTr?`<span class="dash-dua-tr">${esc(duaTr)}</span>`:''}${duaSrc?`<span class="dash-dua-src">${esc(duaSrc)}</span>`:''}</span>
     <span class="dash-dua-heart" aria-hidden="true">♡</span>
-  </button>
+  </article>
   </section>`;
 }
 function bindDashboard(root){
