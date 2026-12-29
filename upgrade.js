@@ -7,9 +7,9 @@
    only content already in the app (QuranEnc/HadeethEnc sourced). */
 (function(){
 'use strict';
-var VERSION='v102';
+var VERSION='v103';
 var T={
-ur:{deep:'🔎 Gehri Talash',deepD:'Quran ki ayat, hadees, dua, seerat — sab mein talash karein',lib:'📚 Meri Library',libD:'Pasandeeda, notes aur backup',quiz:'❓ Islamic Quiz',quizD:'Hawale ke saath sawal jawab',adv:'⚙️ Mazeed Settings',advD:'Theme, Arabic size, storage',all:'Sab',quran:'Quran',hadith:'Hadees',duas:'Duayein',seerat:'Seerat/Tareekh',topics:'Mozu',searchPh:'Surah, ayat, hadees ya dua likhein…',clear:'Saaf karein',history:'Pichli talash',noRes:'Koi natija nahi mila. Dusra lafz aazmayein.',results:'nataij',back:'← Wapis',notes:'Mera note',saveNote:'Note save karein',saved:'Save ho gaya ✓',export:'Backup download karein',import:'Backup wapis layein',clearData:'Mera data saaf karein',clearSure:'Pasandeeda, notes aur history saaf kar dein?',favEmpty:'Abhi koi pasandeeda nahi. Kisi dua/hadees par ❤️ dabayein.',recent:'Haal hi mein dekha',lastRead:'Aakhri parhi hui jagah',score:'Score',next:'Agla sawal',restart:'Dobara shuru karein',correct:'Durust! ✓',wrong:'Ghalat. Durust jawab: ',ref:'Hawala',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic harf ka size',trSize:'Tarjumay ka size',storage:'Offline storage',version:'Version',offline:'📴 Internet band hai — app offline chal rahi hai',online:'✓ Internet wapis aa gaya',libSearch:'Library mein talash…',quizDone:'Quiz mukammal!',of:'mein se',question:'Sawal'},
+ur:{deep:'🔎 گہری تلاش',deepD:'قرآن کی آیت، حدیث، دعا، سیرت — سب میں تلاش کریں',lib:'📚 میری لائبریری',libD:'پسندیدہ، نوٹس اور بیک اپ',quiz:'❓ اسلامی کوئز',quizD:'حوالے کے ساتھ سوال جواب',adv:'⚙️ مزید ترتیبات',advD:'تھیم، عربی حرف کا سائز، ذخیرہ',all:'سب',quran:'قرآن',hadith:'حدیث',duas:'دعائیں',seerat:'سیرت/تاریخ',topics:'موضوع',searchPh:'سورت، آیت، حدیث یا دعا لکھیں…',clear:'صاف کریں',history:'پچھلی تلاش',noRes:'کوئی نتیجہ نہیں ملا۔ دوسرا لفظ آزمائیں۔',results:'نتائج',back:'← واپس',notes:'میرا نوٹ',saveNote:'نوٹ محفوظ کریں',saved:'محفوظ ہو گیا ✓',export:'بیک اپ ڈاؤن لوڈ کریں',import:'بیک اپ واپس لائیں',clearData:'میرا ڈیٹا صاف کریں',clearSure:'پسندیدہ، نوٹس اور تاریخ صاف کر دیں؟',favEmpty:'ابھی کوئی پسندیدہ نہیں۔ کسی دعا/حدیث پر ❤️ دبائیں۔',recent:'حال ہی میں دیکھا',lastRead:'آخری پڑھی ہوئی جگہ',score:'اسکور',next:'اگلا سوال',restart:'دوبارہ شروع کریں',correct:'درست! ✓',wrong:'غلط۔ درست جواب: ',ref:'حوالہ',theme:'تھیم',light:'روشن',dark:'تاریک',system:'سسٹم',arSize:'عربی حرف کا سائز',trSize:'ترجمے کا سائز',storage:'آف لائن ذخیرہ',version:'ورژن',offline:'📴 انٹرنیٹ بند ہے — ایپ آف لائن چل رہی ہے',online:'✓ انٹرنیٹ واپس آ گیا',libSearch:'لائبریری میں تلاش…',quizDone:'کوئز مکمل!',of:'میں سے',question:'سوال'},
 en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a surah, verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
 ko:{deep:'🔎 깊은 검색',deepD:'꾸란 구절, 하디스, 두아, 시라 검색',lib:'📚 내 라이브러리',libD:'즐겨찾기, 메모, 백업',quiz:'❓ 이슬람 퀴즈',quizD:'출처가 있는 질문',adv:'⚙️ 추가 설정',advD:'테마, 아랍어 크기, 저장공간',all:'전체',quran:'꾸란',hadith:'하디스',duas:'두아',seerat:'시라/역사',topics:'주제',searchPh:'구절, 하디스 또는 두아 입력…',clear:'지우기',history:'최근 검색',noRes:'결과가 없습니다.',results:'개 결과',back:'← 뒤로',notes:'내 메모',saveNote:'메모 저장',saved:'저장됨 ✓',export:'백업 다운로드',import:'백업 복원',clearData:'내 데이터 지우기',clearSure:'즐겨찾기, 메모, 기록을 지울까요?',favEmpty:'즐겨찾기가 없습니다.',recent:'최근 본 항목',lastRead:'마지막 읽은 곳',score:'점수',next:'다음 질문',restart:'다시 시작',correct:'정답! ✓',wrong:'오답. 정답: ',ref:'출처',theme:'테마',light:'라이트',dark:'다크',system:'시스템',arSize:'아랍어 글자 크기',trSize:'번역 글자 크기',storage:'오프라인 저장공간',version:'버전',offline:'📴 오프라인입니다 — 앱은 계속 작동합니다',online:'✓ 온라인으로 돌아왔습니다',libSearch:'라이브러리 검색…',quizDone:'퀴즈 완료!',of:'/',question:'질문'}};
 function L(){try{return T[lang]||T.en;}catch(e){return T.en;}}
@@ -68,7 +68,7 @@ function searchAll(q,cat){
       }
       if(typeof SURAH_NAMES!=='undefined')SURAH_NAMES.forEach(function(sn,i){
         if(normSearch(sn[0]+' '+sn[1]+' '+sn[2]+' surah '+(i+1)+' سورة '+(i+1)).indexOf(ql)>=0)
-          hits.push({cat:'quran',title:(i+1)+'. '+sn[1]+' — '+sn[0],sub:sn[3]+' ayat',go:function(){quranSurahView(i,0,'tafsir');}});
+          hits.push({cat:'quran',title:(i+1)+'. '+sn[1]+' — '+sn[0],sub:sn[3]+(lang==='ur'?' آیات':lang==='ko'?' 구절':' ayat'),go:function(){quranSurahView(i,0,'tafsir');}});
       });
       if(typeof QURAN_FULL!=='undefined'&&ql.length>=3){
         outer:for(var s2=0;s2<114;s2++){var sura=QURAN_FULL[s2];if(!sura)continue;
@@ -232,7 +232,7 @@ QUIZ.push(
 {cat:'Quran',lvl:'intermediate',ur:{q:'"Allah ke zikr se dilon ko sukoon milta hai" kis surat ki ayat hai?',o:['Ar-Ra\'d','Ya-Sin','Al-Mulk','Al-Kahf'],e:'Ye Surah Ar-Ra\'d 13:28 hai.'},en:{q:'"In the remembrance of Allah hearts find rest" is in which surah?',o:['Ar-Ra\'d','Ya-Sin','Al-Mulk','Al-Kahf'],e:'It is Surah Ar-Ra\'d 13:28.'},a:0,ref:"Quran 13:28"},
 {cat:'Hadith',lvl:'advanced',ur:{q:'Sahih Muslim ki pehli hadees ka mauzu kya hai?',o:['Niyyat','Iman, Islam aur Ihsan (Hadees-e-Jibreel)','Namaz ke auqat','Zakat'],e:'Sahih Muslim ki pehli hadees Hadees-e-Jibreel hai.'},en:{q:'What is the subject of the first hadith of Sahih Muslim?',o:['Intention','Iman, Islam and Ihsan (Hadith of Jibreel)','Prayer times','Zakat'],e:'The first hadith of Sahih Muslim is the Hadith of Jibreel.'},a:1,ref:'Sahih Muslim 8'},
 {cat:'Quran',lvl:'advanced',ur:{q:'Quran mein sab se zyada zikr kis nabi ka aaya hai?',o:['Ibrahim (AS)','Musa (AS)','Isa (AS)','Nuh (AS)'],e:'Quran mein Musa (AS) ka zikr sab se zyada aaya hai.'},en:{q:'Which prophet is mentioned most in the Quran?',o:['Ibrahim (AS)','Musa (AS)','Isa (AS)','Nuh (AS)'],e:'Musa (AS) is mentioned most in the Quran.'},a:1,ref:'Quran (Musa AS mentioned 136 times)'});
-var LVL={ur:{beginner:'🌱 Beginner (Asaan)',intermediate:'📗 Intermediate (Darmiyana)',advanced:'🎓 Advanced (Mushkil)',choose:'Apna darja chunein'},en:{beginner:'🌱 Beginner',intermediate:'📗 Intermediate',advanced:'🎓 Advanced',choose:'Choose your level'},ko:{beginner:'🌱 초급',intermediate:'📗 중급',advanced:'🎓 고급',choose:'단계를 선택하세요'}};
+var LVL={ur:{beginner:'🌱 ابتدائی (آسان)',intermediate:'📗 درمیانہ',advanced:'🎓 اعلیٰ (مشکل)',choose:'اپنا درجہ چنیں'},en:{beginner:'🌱 Beginner',intermediate:'📗 Intermediate',advanced:'🎓 Advanced',choose:'Choose your level'},ko:{beginner:'🌱 초급',intermediate:'📗 중급',advanced:'🎓 고급',choose:'단계를 선택하세요'}};
 function quizView(){
   var l=L(),m=mainEl();try{view='quiz';current=null;}catch(e){}
   var lv=LVL[lang]||LVL.en;
@@ -322,7 +322,7 @@ function injectAyatButtons(){
     var ar=(box.querySelector('.dash-ayat-ar')||{}).textContent||'';
     var tr=(box.querySelector('.dash-ayat-tr')||{}).textContent||'';
     var wrap=document.createElement('div');wrap.className='ayat-actions';
-    var labels={ur:['📋 Copy karein','↗ Share karein','Copy ho gaya ✓'],en:['📋 Copy','↗ Share','Copied ✓'],ko:['📋 복사','↗ 공유','복사됨 ✓']};
+    var labels={ur:['📋 نقل کریں','↗ شیئر کریں','نقل ہو گیا ✓'],en:['📋 Copy','↗ Share','Copied ✓'],ko:['📋 복사','↗ 공유','복사됨 ✓']};
     var lb=labels[lang]||labels.en;
     wrap.innerHTML='<button type="button" class="ayat-btn" data-ayat="copy">'+esc2(lb[0])+'</button><button type="button" class="ayat-btn" data-ayat="share">'+esc2(lb[1])+'</button><small class="ayat-src">Content from QuranEnc.com</small>';
     box.appendChild(wrap);
@@ -339,10 +339,26 @@ function injectAyatButtons(){
     };
   });
 }
+
+/* Footer selected zaban mein (Sir 2026-12-29): Urdu ho to Urdu script */
+function localizeFooter(){
+  var F={
+  ur:{imp:'اہم روابط',islamkya:'اسلام کیا ہے؟',quran:'قرآن مجید',hadith:'حدیث کی کتابیں',duas:'روزانہ کی دعائیں',history:'سیرت اور اسلامی تاریخ',kids:'بچوں کے لیے',sawal:'اسلامی سوال و جواب',prayer:'نماز کے اوقات',qibla:'قبلے کی سمت',calendar:'ہجری کیلنڈر',settings:'ترتیبات',about:'ہمارے بارے میں',privacy:'پرائیویسی پالیسی',copyright:'کاپی رائٹ پالیسی',copy:'تمام حقوق محفوظ ہیں۔',made:'محبت سے بنایا ❤️ از',content:'مواد از'},
+  en:{imp:'Important links',islamkya:'What is Islam?',quran:'The Holy Quran',hadith:'Hadith Books',duas:'Daily Duas',history:'Seerah & Islamic History',kids:'For Children',sawal:'Islam Q&A',prayer:'Prayer Times',qibla:'Qibla Direction',calendar:'Hijri Calendar',settings:'Settings',about:'About Us',privacy:'Privacy Policy',copyright:'Copyright Policy',copy:'All rights reserved.',made:'Made with ❤️ by',content:'Content from'},
+  ko:{imp:'중요한 링크',islamkya:'이슬람이란?',quran:'성 꾸란',hadith:'하디스 책',duas:'일일 두아',history:'시라와 이슬람 역사',kids:'어린이를 위해',sawal:'이슬람 Q&A',prayer:'예배 시간',qibla:'키블라 방향',calendar:'히즈리 달력',settings:'설정',about:'소개',privacy:'개인정보 정책',copyright:'저작권 정책',copy:'모든 권리 보유.',made:'❤️ 제작',content:'콘텐츠 출처'},
+  ar:{imp:'روابط مهمة',islamkya:'ما هو الإسلام؟',quran:'القرآن الكريم',hadith:'كتب الحديث',duas:'أدعية يومية',history:'السيرة والتاريخ الإسلامي',kids:'للأطفال',sawal:'أسئلة وأجوبة إسلامية',prayer:'أوقات الصلاة',qibla:'اتجاه القبلة',calendar:'التقويم الهجري',settings:'الإعدادات',about:'من نحن',privacy:'سياسة الخصوصية',copyright:'سياسة حقوق النشر',copy:'جميع الحقوق محفوظة.',made:'صُنع بـ ❤️ بواسطة',content:'المحتوى من'}};
+  var f=F[lang]||F.en;
+  document.querySelectorAll('.fcol h3').forEach(function(h){if(h.textContent!==f.imp)h.textContent=f.imp;});
+  document.querySelectorAll('[data-foot]').forEach(function(b){var v=f[b.getAttribute('data-foot')];if(v&&b.textContent!==v)b.textContent=v;});
+  var cl=document.getElementById('copyLine');
+  if(cl){var yr=new Date().getFullYear();var want='© '+yr+' Sunnah With Zohaib. '+f.copy+'<br>'+f.made+' <b>Malik Zada</b>';if(cl.innerHTML!==want)cl.innerHTML=want;}
+  var par=document.querySelector('footer .partner');
+  if(par){var links=par.querySelectorAll('a');if(links.length===3){var and=lang==='ur'?' اور ':lang==='ar'?' و ':lang==='ko'?' 및 ':' and ';var want2=f.content+' <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a>، <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a>'+and+'<a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a>';if(par.innerHTML!==want2)par.innerHTML=want2;}}
+}
 function injectUnsubscribe(){
   var note=document.getElementById('mailNote');
   if(!note||document.getElementById('mailUnsub'))return;
-  var labels={ur:'Unsubscribe karna ho to is email par "Unsubscribe" likh kar bhej dein, aap ka naam list se hata diya jayega. Aap ka naam aur email kisi dusre subscriber ko kabhi nazar nahi aata.',
+  var labels={ur:'ان سبسکرائب کرنا ہو تو اس ای میل پر "Unsubscribe" لکھ کر بھیج دیں، آپ کا نام فہرست سے ہٹا دیا جائے گا۔ آپ کا نام اور ای میل کسی دوسرے سبسکرائبر کو کبھی نظر نہیں آتا۔',
   en:'To unsubscribe, email us with the word "Unsubscribe" and you will be removed from the list. Your name and email are never shown to other subscribers.',
   ko:'구독을 취소하려면 "Unsubscribe"라고 이메일로 보내주세요. 이름과 이메일은 다른 구독자에게 표시되지 않습니다.'};
   var p=document.createElement('p');p.id='mailUnsub';p.className='mail-unsub';
@@ -354,8 +370,8 @@ document.addEventListener('keydown',function(e){
 });
 
 function init(){
-  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();
-  var mo=new MutationObserver(function(){injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();});
+  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();localizeFooter();
+  var mo=new MutationObserver(function(){injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();localizeFooter();});
   mo.observe(document.body,{childList:true,subtree:true});
   /* skip link for keyboard/screen-reader users */
   if(!document.querySelector('.skip-link')){

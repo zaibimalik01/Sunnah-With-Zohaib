@@ -69,3 +69,7 @@ body.dark .noor-ex-label{color:#f6d365}
 .noor-send{background:#0b6b4a;color:#fff}
 .noor-msg{min-height:1.4em;font-weight:700;color:#b3261e}
 .noor-clear{background:transparent;border:0;color:inherit;opacity:.75;font-weight:700;cursor:pointer;padding:6px 0;font-family:inherit}
+
+/* Noor Assistant floating button — neeche right bottom, bottom nav ke upar */
+#noorFab{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:70;width:60px;height:60px;border-radius:50%;border:2px solid #c9a227;background:#0b6b4a;color:#fdf8ec;font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(11,61,46,.4);display:flex;align-items:center;justify-content:center}
+#noorFab:active{transform:scale(.96)}

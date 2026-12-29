@@ -21,23 +21,23 @@ function norm(s){return String(s||'').toLowerCase()
   .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
 
 var T={
-ur:{name:'🌙 Noor Assistant',desc:'App ke andar ki har cheez poochain — Quran, hadees, dua, namaz, zakat. Offline, muft, hawale ke saath.',
- salaam:'وعلیکم السلام ورحمۃ اللہ! Main Noor Assistant hoon, Sunnah With Zohaib ka offline madadgar. App mein jo kuch hai woh sab mujhe pata hai, hawale ke saath bataunga.',
- hello:'السلام علیکم! Main Noor Assistant hoon. Quran ki ayat, hadees, dua, namaz ke auqat, qibla, zakat — app ki koi bhi cheez poochain, main app ke apne khazanay se hawale ke saath jawab dunga.',
- ph:'Apna sawal likhein… masalan: Surah Al-Kahf, 13:28, Bukhari 1, sonay ki dua, namaz ka waqt',
- send:'Bhejain',voice:'🎤 Bol kar poochain',listening:'Sun raha hoon… bolain',voiceNo:'Is phone/browser mein voice pehchan available nahi hai. Text mein sawal likh dein, main jawab dunga.',
- voiceErr:'Awaz samajh nahi aayi. Dobara bolain ya text mein likh dein.',
- notInApp:'Ye cheez is app mein nahi hai, is liye main is ka jawab nahi dunga — khud se kuch banana mere usool ke khilaf hai. App ke andar Quran, hadees, duayein, seerat, namaz, qibla, zakat aur quiz maujood hai, in mein se kuch poochain.',
- mufti:'Main mufti nahi hoon aur fatwa nahi de sakta. Main sirf app mein maujood Quran, hadees aur duayein hawale ke saath dikha sakta hoon. Deeni maslay ke liye kisi mustanad aalim se poochain.',
- found:'App mein ye mila hai, hawale ke saath. Tap karein to wohi jagah khul jayegi:',
- open:'Kholain',ref:'Hawala',fallback:'(English fallback — is zaban mein tarjuma app mein maujood nahi)',
- clear:'Baat cheet saaf karein',examples:'Misaal ke sawal:',
- ex:['Surah Al-Kahf dikhao','13:28 wali ayat','Niyyat wali hadees','Sonay ki dua','Namaz ka waqt kya hai','Qibla kis taraf hai','Zakat kaise nikaaloon','Aaj ki Hijri tareekh'],
- nextPrayer:'Agli namaz',inTime:'mein baqi',place:'Jagah',qiblaIs:'Qibla is simt mein hai',fromNorth:'shumal se',dist:'Makkah se faasla',km:'kilometer',
- zakat:'Zakat ke liye app mein calculator maujood hai: currency chunein, sona, chandi aur naqdi likhein, hisaab khud ho jayega. Neeche tap karke kholain.',
- tasbeeh:'Tasbeeh counter app mein maujood hai, hadaf ke saath. Neeche tap karke kholain.',
- quiz:'Islamic Quiz app mein hai, Beginner, Intermediate aur Advanced darjon mein, har jawab hawale ke saath.',
- today:'Aaj',folders:'folders',items:'cheezein',help:'Main ye sab bata sakta hoon:',loading:'Quran ka data load ho raha hai, aik lamha ruk kar dobara poochain.'},
+ur:{name:'🌙 Noor Assistant',desc:'ایپ کے اندر کی ہر چیز پوچھیں — قرآن، حدیث، دعا، نماز، زکوٰۃ۔ آف لائن، مفت، حوالے کے ساتھ۔',
+ salaam:'وعلیکم السلام ورحمۃ اللہ! میں Noor Assistant ہوں، Sunnah With Zohaib کا آف لائن مددگار۔ ایپ میں جو کچھ ہے وہ سب مجھے معلوم ہے، حوالے کے ساتھ بتاؤں گا۔',
+ hello:'السلام علیکم! میں Noor Assistant ہوں۔ قرآن کی آیت، حدیث، دعا، نماز کے اوقات، قبلہ، زکوٰۃ — ایپ کی کوئی بھی چیز پوچھیں، میں ایپ کے اپنے خزانے سے حوالے کے ساتھ جواب دوں گا۔',
+ ph:'اپنا سوال لکھیں… مثال: سورۃ الکہف، 13:28، بخاری 1، سونے کی دعا، نماز کا وقت',
+ send:'بھیجیں',voice:'🎤 بول کر پوچھیں',listening:'سن رہا ہوں… بولیں',voiceNo:'اس فون/براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔ لکھ کر سوال بھیج دیں، میں جواب دوں گا۔',
+ voiceErr:'آواز سمجھ نہیں آئی۔ دوبارہ بولیں یا لکھ کر بھیج دیں۔',
+ notInApp:'یہ چیز اس ایپ میں نہیں ہے، اس لیے میں اس کا جواب نہیں دوں گا — خود سے کچھ بنانا میرے اصول کے خلاف ہے۔ ایپ کے اندر قرآن، حدیث، دعائیں، سیرت، نماز، قبلہ، زکوٰۃ اور کوئز موجود ہے، ان میں سے کچھ پوچھیں۔',
+ mufti:'میں مفتی نہیں ہوں اور فتویٰ نہیں دے سکتا۔ میں صرف ایپ میں موجود قرآن، حدیث اور دعائیں حوالے کے ساتھ دکھا سکتا ہوں۔ دینی مسئلے کے لیے کسی مستند عالم سے پوچھیں۔',
+ found:'ایپ میں یہ ملا ہے، حوالے کے ساتھ۔ دبائیں تو وہی جگہ کھل جائے گی:',
+ open:'کھولیں',ref:'حوالہ',fallback:'(انگریزی متبادل — اس زبان میں ترجمہ ایپ میں موجود نہیں)',
+ clear:'بات چیت صاف کریں',examples:'مثال کے سوال:',
+ ex:['سورۃ الکہف دکھاؤ','13:28 والی آیت','نیت والی حدیث','سونے کی دعا','نماز کا وقت کیا ہے','قبلہ کس طرف ہے','زکوٰۃ کیسے نکالوں','آج کی ہجری تاریخ'],
+ nextPrayer:'اگلی نماز',inTime:'میں باقی',place:'جگہ',qiblaIs:'قبلہ اس سمت میں ہے',fromNorth:'شمال سے',dist:'مکہ سے فاصلہ',km:'کلومیٹر',
+ zakat:'زکوٰۃ کے لیے ایپ میں کیلکولیٹر موجود ہے: کرنسی چنیں، سونا، چاندی اور نقدی لکھیں، حساب خود ہو جائے گا۔ نیچے دبا کر کھولیں۔',
+ tasbeeh:'تسبیح کاؤنٹر ایپ میں موجود ہے، ہدف کے ساتھ۔ نیچے دبا کر کھولیں۔',
+ quiz:'اسلامی کوئز ایپ میں ہے، ابتدائی، درمیانے اور اعلیٰ درجوں میں، ہر جواب حوالے کے ساتھ۔',
+ today:'آج',folders:'فولڈر',items:'چیزیں',help:'میں یہ سب بتا سکتا ہوں:',loading:'قرآن کا ڈیٹا لوڈ ہو رہا ہے، ایک لمحہ رک کر دوبارہ پوچھیں۔'},
 en:{name:'🌙 Noor Assistant',desc:'Ask about anything inside the app — Quran, hadith, duas, prayer, zakat. Offline, free, with references.',
  salaam:'Wa alaikum assalam wa rahmatullah! I am Noor Assistant, the offline helper of Sunnah With Zohaib. I know everything inside this app and answer with references.',
  hello:'Assalamu alaikum! I am Noor Assistant. Ask me for a Quran verse, a hadith, a dua, prayer times, qibla or zakat — I answer only from this app, with references.',
@@ -227,7 +227,7 @@ function answer(q){
         if(names.some(function(x){return x.length>=3&&nq.indexOf(x)>=0;})){
           if(typeof QURAN_FULL==='undefined'||!QURAN_FULL[i])return {text:l.loading,cards:[]};
           return {text:l.found,cards:[verseCard(i,0),
-            {title:(i+1)+'. '+sn[1]+' — '+sn[3]+' ayat',tr:'',ref:'Quran '+(i+1)+' · Content from QuranEnc.com',go:{type:'verse',s:i,a:0}}]};
+            {title:(i+1)+'. '+sn[1]+' — '+sn[3]+(sel()==='ur'?' آیات':sel()==='ko'?' 구절':' ayat'),tr:'',ref:'Quran '+(i+1)+' · Content from QuranEnc.com',go:{type:'verse',s:i,a:0}}]};
         }}
     }
   }catch(e){}
@@ -349,6 +349,12 @@ function noorView(){
 /* ---------- entry points: homepage tile + drawer (tartib waisi ki waisi) ---------- */
 function inject(){
   var l=L();
+  if(!document.getElementById('noorFab')){
+    var fab=document.createElement('button');fab.id='noorFab';fab.type='button';
+    fab.setAttribute('aria-label','Noor Assistant');fab.title='Noor Assistant';
+    fab.innerHTML='<span aria-hidden="true">🌙</span>';
+    fab.onclick=noorView;document.body.appendChild(fab);
+  }
   var row=document.querySelector('.upg-row');
   if(row&&!row.querySelector('[data-noor]')){
     var b=document.createElement('button');b.className='upg-tile noor-tile';b.setAttribute('data-noor','1');
@@ -368,5 +374,5 @@ function init(){
   new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.NoorAssistant={open:noorView,answer:answer,version:'v102'};
+window.NoorAssistant={open:noorView,answer:answer,version:'v103'};
 })();
