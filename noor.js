@@ -1,4 +1,4 @@
-/* Noor Assistant — Sunnah With Zohaib ka offline assistant (v105).
+/* Noor Assistant — Sunnah With Zohaib ka offline assistant (v106).
    Koi API key, koi backend, koi paisa nahi. Jawab app ke apne live data
    (DATA folders, QURAN_FULL, prayer calculation) se banta hai, is liye
    nayi cheez add ho to assistant ko khud pata chal jata hai — alag
@@ -24,7 +24,7 @@ var T={
 ur:{name:'🌙 Noor Assistant',desc:'ایپ کے اندر کی ہر چیز پوچھیں — قرآن، حدیث، دعا، نماز، زکوٰۃ۔ آف لائن، مفت، حوالے کے ساتھ۔',
  salaam:'وعلیکم السلام ورحمۃ اللہ! میں Noor Assistant ہوں، Sunnah With Zohaib کا آف لائن مددگار۔ ایپ میں جو کچھ ہے وہ سب مجھے معلوم ہے، حوالے کے ساتھ بتاؤں گا۔',
  hello:'السلام علیکم! میں Noor Assistant ہوں۔ قرآن کی آیت، حدیث، دعا، نماز کے اوقات، قبلہ، زکوٰۃ — ایپ کی کوئی بھی چیز پوچھیں، میں ایپ کے اپنے خزانے سے حوالے کے ساتھ جواب دوں گا۔',
- ph:'اپنا سوال لکھیں… مثال: سورۃ الکہف، 13:28، بخاری 1، سونے کی دعا، نماز کا وقت',
+ ph:'اپنا سوال لکھیں یا بول کر پوچھیں…',
  send:'بھیجیں',voice:'🎤 بول کر پوچھیں',listening:'سن رہا ہوں… بولیں',voiceNo:'اس فون/براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔ لکھ کر سوال بھیج دیں، میں جواب دوں گا۔',
  voiceErr:'آواز سمجھ نہیں آئی۔ دوبارہ بولیں یا لکھ کر بھیج دیں۔',
  notInApp:'یہ چیز اس ایپ میں نہیں ہے، اس لیے میں اس کا جواب نہیں دوں گا — خود سے کچھ بنانا میرے اصول کے خلاف ہے۔ ایپ کے اندر قرآن، حدیث، دعائیں، سیرت، نماز، قبلہ، زکوٰۃ اور کوئز موجود ہے، ان میں سے کچھ پوچھیں۔',
@@ -41,7 +41,7 @@ ur:{name:'🌙 Noor Assistant',desc:'ایپ کے اندر کی ہر چیز پو�
 en:{name:'🌙 Noor Assistant',desc:'Ask about anything inside the app — Quran, hadith, duas, prayer, zakat. Offline, free, with references.',
  salaam:'Wa alaikum assalam wa rahmatullah! I am Noor Assistant, the offline helper of Sunnah With Zohaib. I know everything inside this app and answer with references.',
  hello:'Assalamu alaikum! I am Noor Assistant. Ask me for a Quran verse, a hadith, a dua, prayer times, qibla or zakat — I answer only from this app, with references.',
- ph:'Type your question… e.g. Surah Al-Kahf, 13:28, Bukhari 1, dua for sleeping, prayer time',
+ ph:'Type your question or tap the mic…',
  send:'Send',voice:'🎤 Ask by voice',listening:'Listening… speak now',voiceNo:'Voice recognition is not available on this phone/browser. Please type your question and I will answer.',
  voiceErr:'I could not hear that clearly. Please speak again or type it.',
  notInApp:'That is not inside this app, so I will not answer it — I never make things up. Inside the app you will find Quran, hadith, duas, seerah, prayer times, qibla, zakat and a quiz; ask me about any of those.',
@@ -58,7 +58,7 @@ en:{name:'🌙 Noor Assistant',desc:'Ask about anything inside the app — Quran
 ko:{name:'🌙 Noor Assistant',desc:'앱 안의 모든 것을 물어보세요 — 꾸란, 하디스, 두아, 예배, 자카트. 오프라인, 무료, 출처 포함.',
  salaam:'와 알라이쿰 앗살람 와 라흐마툴라! 저는 Sunnah With Zohaib의 오프라인 도우미 Noor Assistant입니다. 앱 안의 모든 것을 알고 출처와 함께 답합니다.',
  hello:'앗살라무 알라이쿰! 저는 Noor Assistant입니다. 꾸란 구절, 하디스, 두아, 예배 시간, 키블라, 자카트를 물어보세요. 이 앱 안에서만 출처와 함께 답합니다.',
- ph:'질문을 입력하세요… 예: Surah Al-Kahf, 13:28, Bukhari 1, 잠자는 두아, 예배 시간',
+ ph:'질문을 입력하거나 마이크를 누르세요…',
  send:'보내기',voice:'🎤 음성으로 질문',listening:'듣고 있습니다… 말씀하세요',voiceNo:'이 휴대폰/브라우저에서는 음성 인식이 없습니다. 글로 질문해 주세요.',
  voiceErr:'잘 듣지 못했습니다. 다시 말씀하시거나 글로 써 주세요.',
  notInApp:'그것은 이 앱 안에 없어서 답하지 않겠습니다. 저는 지어내지 않습니다. 앱 안에는 꾸란, 하디스, 두아, 시라, 예배 시간, 키블라, 자카트, 퀴즈가 있습니다.',
@@ -75,7 +75,7 @@ ko:{name:'🌙 Noor Assistant',desc:'앱 안의 모든 것을 물어보세요 �
 ar:{name:'🌙 Noor Assistant',desc:'اسأل عن كل ما داخل التطبيق — القرآن والحديث والأدعية والصلاة والزكاة. دون إنترنت، مجانًا، مع المراجع.',
  salaam:'وعليكم السلام ورحمة الله! أنا Noor Assistant، مساعد Sunnah With Zohaib دون إنترنت. أعرف كل ما داخل هذا التطبيق وأجيب مع المراجع.',
  hello:'السلام عليكم! أنا Noor Assistant. اسألني عن آية أو حديث أو دعاء أو أوقات الصلاة أو القبلة أو الزكاة، وأجيب من هذا التطبيق فقط مع المراجع.',
- ph:'اكتب سؤالك… مثال: سورة الكهف، 13:28، البخاري 1، دعاء النوم، وقت الصلاة',
+ ph:'اكتب سؤالك أو اضغط الميكروفون…',
  send:'إرسال',voice:'🎤 اسأل بصوتك',listening:'أستمع… تكلّم الآن',voiceNo:'التعرف على الصوت غير متاح في هذا الهاتف/المتصفح. اكتب سؤالك وسأجيب.',
  voiceErr:'لم أسمع بوضوح. تكلّم مرة أخرى أو اكتب السؤال.',
  notInApp:'هذا غير موجود داخل التطبيق، فلن أجيب عنه — لا أختلق شيئًا أبدًا. داخل التطبيق تجد القرآن والحديث والأدعية والسيرة وأوقات الصلاة والقبلة والزكاة والاختبار.',
@@ -389,9 +389,9 @@ function noorView(){
   '<div class="noor-chat" id="noorChat" aria-live="polite"></div>'+
   '<p class="noor-ex-label">'+esc(l.examples)+'</p><div class="noor-ex">'+
     l.ex.map(function(x){return '<button type="button" class="noor-chip">'+esc(x)+'</button>';}).join('')+'</div>'+
-  '<div class="noor-row"><input class="noor-input" id="noorQ" type="text" placeholder="'+esc(l.ph)+'" aria-label="Noor Assistant">'+
-  '<button type="button" class="noor-mic" id="noorMic" aria-label="'+esc(l.voice)+'">🎤</button>'+
-  '<button type="button" class="noor-send" id="noorSend">'+esc(l.send)+'</button></div>'+
+  '<div class="noor-composer"><input class="noor-input" id="noorQ" type="text" placeholder="'+esc(l.ph)+'" aria-label="Noor Assistant" autocomplete="off">'+
+  '<button type="button" class="noor-mic" id="noorMic" aria-label="'+esc(l.voice)+'" aria-pressed="false" title="'+esc(l.voice)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span class="noor-rec-dot" aria-hidden="true"></span></button>'+
+  '<button type="button" class="noor-send" id="noorSend" aria-label="'+esc(l.send)+'" title="'+esc(l.send)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 10.2 13.8M21 3l-6.8 18-3.4-7.2L3.6 10.4 21 3Z"/></svg></button></div>'+
   '<p class="noor-msg" id="noorMsg"></p>'+
   '<button type="button" class="noor-clear" id="noorClear">'+esc(l.clear)+'</button>'+
   '<p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p></div>';
@@ -427,18 +427,21 @@ function noorView(){
   m.querySelectorAll('.noor-chip').forEach(function(b){b.onclick=function(){ask(b.textContent);};});
   document.getElementById('noorClear').onclick=function(){saveHist([]);noorView();};
   document.getElementById('noorBack').onclick=function(){try{view='home';home();}catch(e){}};
-  document.getElementById('noorMic').onclick=function(){
+  var micBtn=document.getElementById('noorMic'),rec=null;
+  function micState(on){micBtn.classList.toggle('recording',!!on);micBtn.setAttribute('aria-pressed',on?'true':'false');}
+  micBtn.onclick=function(){
+    if(rec){try{rec.stop();}catch(e){}return;}
     var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!SR){msg.textContent=l.voiceNo;return;}
     try{
-      var rec=new SR();
+      rec=new SR();
       rec.lang={ur:'ur-PK',en:'en-US',ko:'ko-KR',ar:'ar-SA'}[sel()]||sel();
-      rec.interimResults=false;msg.textContent=l.listening;
+      rec.interimResults=false;msg.textContent=l.listening;micState(true);
       rec.onresult=function(e){msg.textContent='';ask(e.results[0][0].transcript);};
       rec.onerror=function(){msg.textContent=l.voiceErr;};
-      rec.onend=function(){if(msg.textContent===l.listening)msg.textContent='';};
+      rec.onend=function(){rec=null;micState(false);if(msg.textContent===l.listening)msg.textContent='';};
       rec.start();
-    }catch(e){msg.textContent=l.voiceNo;}
+    }catch(e){rec=null;micState(false);msg.textContent=l.voiceNo;}
   };
   inp.focus();
 }
@@ -467,5 +470,5 @@ function init(){
   new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.NoorAssistant={open:noorView,answer:answer,version:'v105'};
+window.NoorAssistant={open:noorView,answer:answer,version:'v106'};
 })();
