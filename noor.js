@@ -1,4 +1,4 @@
-/* Noor Assistant — Sunnah With Zohaib ka offline assistant (v102).
+/* Noor Assistant — Sunnah With Zohaib ka offline assistant (v105).
    Koi API key, koi backend, koi paisa nahi. Jawab app ke apne live data
    (DATA folders, QURAN_FULL, prayer calculation) se banta hai, is liye
    nayi cheez add ho to assistant ko khud pata chal jata hai — alag
@@ -32,7 +32,7 @@ ur:{name:'🌙 Noor Assistant',desc:'ایپ کے اندر کی ہر چیز پو�
  found:'ایپ میں یہ ملا ہے، حوالے کے ساتھ۔ دبائیں تو وہی جگہ کھل جائے گی:',
  open:'کھولیں',ref:'حوالہ',fallback:'(انگریزی متبادل — اس زبان میں ترجمہ ایپ میں موجود نہیں)',
  clear:'بات چیت صاف کریں',examples:'مثال کے سوال:',
- ex:['سورۃ الکہف دکھاؤ','13:28 والی آیت','نیت والی حدیث','سونے کی دعا','نماز کا وقت کیا ہے','قبلہ کس طرف ہے','زکوٰۃ کیسے نکالوں','آج کی ہجری تاریخ'],
+ ex:['سورۃ الکہف دکھاؤ','13:28 والی آیت','نیت والی حدیث','سونے کی دعا','نماز کا وقت کیا ہے','قبلہ کس طرف ہے','500000 روپے پر زکوٰۃ کتنی ہوگی','آج کی ہجری تاریخ'],
  nextPrayer:'اگلی نماز',inTime:'میں باقی',place:'جگہ',qiblaIs:'قبلہ اس سمت میں ہے',fromNorth:'شمال سے',dist:'مکہ سے فاصلہ',km:'کلومیٹر',
  zakat:'زکوٰۃ کے لیے ایپ میں کیلکولیٹر موجود ہے: کرنسی چنیں، سونا، چاندی اور نقدی لکھیں، حساب خود ہو جائے گا۔ نیچے دبا کر کھولیں۔',
  tasbeeh:'تسبیح کاؤنٹر ایپ میں موجود ہے، ہدف کے ساتھ۔ نیچے دبا کر کھولیں۔',
@@ -49,7 +49,7 @@ en:{name:'🌙 Noor Assistant',desc:'Ask about anything inside the app — Quran
  found:'Here is what I found inside the app, with references. Tap to open that exact place:',
  open:'Open',ref:'Reference',fallback:'(English fallback — translation in this language is not in the app)',
  clear:'Clear conversation',examples:'Example questions:',
- ex:['Show Surah Al-Kahf','Verse 13:28','Hadith about intentions','Dua for sleeping','What is the prayer time','Which way is the qibla','How do I calculate zakat','Today\'s Hijri date'],
+ ex:['Show Surah Al-Kahf','Verse 13:28','Hadith about intentions','Dua for sleeping','What is the prayer time','Which way is the qibla','Zakat on 500000 rupees','Today\'s Hijri date'],
  nextPrayer:'Next prayer',inTime:'remaining',place:'Place',qiblaIs:'The qibla is in this direction',fromNorth:'from North',dist:'Distance to Makkah',km:'km',
  zakat:'The app has a zakat calculator: choose your currency, enter gold, silver and cash, and it works out the amount. Tap below to open it.',
  tasbeeh:'The app has a tasbeeh counter with a target. Tap below to open it.',
@@ -176,6 +176,99 @@ function searchCards(q){
   });
   return cards;
 }
+
+/* ---------- guftagu + hisaab (v105, Sir 2026-12-29) ---------- */
+function ctxGet(){try{return JSON.parse(localStorage.getItem('swz-noor-ctx')||'{}');}catch(e){return{};}}
+function ctxSet(c){try{localStorage.setItem('swz-noor-ctx',JSON.stringify(c));}catch(e){}}
+function fmt(n){return Math.round(n).toLocaleString('en-IN');}
+function parseAmounts(q){
+  var nq=norm(q).replace(/,/g,''),out=[];
+  var re=/(\d+(?:\.\d+)?)\s*(کروڑ|لاکھ|ہزار|crore|lakh|lac|thousand|million|k)?/g,m;
+  while((m=re.exec(nq))){
+    var v=parseFloat(m[1]),u=m[2]||'';
+    if(u==='کروڑ'||u==='crore')v*=1e7;
+    else if(u==='لاکھ'||u==='lakh'||u==='lac')v*=1e5;
+    else if(u==='ہزار'||u==='thousand'||u==='k')v*=1e3;
+    else if(u==='million')v*=1e6;
+    if(v>0)out.push(v);
+  }
+  return out;
+}
+function zakatAnswer(q){
+  var l=L(),nq=norm(q),b=base();
+  var amounts=parseAmounts(q);
+  var goldG=0,silverG=0;
+  var gm=nq.match(/(\d+(?:\.\d+)?)\s*(tola|تولہ|تولے|gram|grams|گرام)?\s*(sona|gold|سونے|سونا)/)||nq.match(/(sona|gold|سونے|سونا)\s*(\d+(?:\.\d+)?)\s*(tola|تولہ|تولے|gram|grams|گرام)?/);
+  var sm=nq.match(/(\d+(?:\.\d+)?)\s*(tola|تولہ|تولے|gram|grams|گرام)?\s*(chandi|silver|چاندی)/)||nq.match(/(chandi|silver|چاندی)\s*(\d+(?:\.\d+)?)\s*(tola|تولہ|تولے|gram|grams|گرام)?/);
+  function grams(m){if(!m)return 0;var num=parseFloat(m[1])||parseFloat(m[2])||0;var unit=(m[2]||m[3]||'');
+    if(/tola|تول/.test(unit)||(!unit&&num<=100))return num*11.664;return num;}
+  goldG=grams(gm);silverG=grams(sm);
+  var ctx=ctxGet();
+  var follow=/aur|اور|mila|ملا|plus|add|بھی/.test(nq)&&ctx.topic==='zakat'&&amounts.length;
+  var cash=0;
+  if(!goldG&&!silverG)cash=amounts.reduce(function(a,v){return a+v;},0);
+  else cash=amounts.filter(function(v){return v>1000;}).reduce(function(a,v){return a+v;},0);
+  if(follow&&ctx.cash)cash+=ctx.cash;
+  if(!cash&&!goldG&&!silverG){
+    if(ctx.topic==='zakat'&&ctx.cash)cash=ctx.cash;
+    else return null;
+  }
+  ctxSet({topic:'zakat',cash:cash,goldG:goldG,silverG:silverG});
+  var lines=[];
+  if(b==='ur'){
+    lines.push('حساب کر کے بتاتا ہوں، سر۔ زکوٰۃ کی شرح ڈھائی فیصد (2.5٪) ہے۔');
+    if(cash)lines.push('نقدی/مال: '+fmt(cash)+' روپے\nزکوٰۃ: '+fmt(cash)+' × 2.5٪ = '+fmt(cash*0.025)+' روپے');
+    if(goldG)lines.push('سونا: '+goldG.toFixed(2)+' گرام ('+(goldG/11.664).toFixed(2)+' تولہ)۔ سونے کا نصاب 87.48 گرام (ساڑھے سات تولہ) ہے۔ '+(goldG>=87.48?'نصاب پورا ہے، زکوٰۃ: '+(goldG*0.025).toFixed(2)+' گرام سونا یا اس کی قیمت۔':'نصاب سے کم ہے، صرف اس سونے پر زکوٰۃ فرض نہیں، البتہ دوسرے مال کے ساتھ مل کر نصاب پورا ہو تو حساب لگے گا۔'));
+    if(silverG)lines.push('چاندی: '+silverG.toFixed(2)+' گرام ('+(silverG/11.664).toFixed(2)+' تولہ)۔ چاندی کا نصاب 612.36 گرام (ساڑھے باون تولہ) ہے۔ '+(silverG>=612.36?'نصاب پورا ہے، زکوٰۃ: '+(silverG*0.025).toFixed(2)+' گرام چاندی یا اس کی قیمت۔':'نصاب سے کم ہے، صرف اس چاندی پر زکوٰۃ فرض نہیں۔'));
+    lines.push('نصاب کی یاد دہانی: سونا 87.48 گرام، چاندی 612.36 گرام۔ نقدی کا نصاب چاندی کی قیمت سے بنتا ہے، اس لیے ایپ کے زکوٰۃ کیلکولیٹر میں آج کی قیمت لکھ کر حتمی حساب بھی دیکھ لیں۔ قرض ہو تو پہلے گھٹا کر حساب ہوتا ہے۔');
+  }else if(b==='ko'){
+    lines.push('계산해 드립니다. 자카트 비율은 2.5%입니다.');
+    if(cash)lines.push('금액: '+fmt(cash)+'\n자카트: '+fmt(cash)+' × 2.5% = '+fmt(cash*0.025));
+    if(goldG)lines.push('금: '+goldG.toFixed(2)+'g. 니사브는 87.48g입니다. '+(goldG>=87.48?'니사브를 넘었습니다. 자카트: '+(goldG*0.025).toFixed(2)+'g.':'니사브보다 적습니다.'));
+    if(silverG)lines.push('은: '+silverG.toFixed(2)+'g. 니사브는 612.36g입니다. '+(silverG>=612.36?'니사브를 넘었습니다. 자카트: '+(silverG*0.025).toFixed(2)+'g.':'니사브보다 적습니다.'));
+    lines.push('현금 니사브는 은 가격으로 정해지니 앱 계산기에서 오늘 가격으로 확인하세요.');
+  }else if(b==='ar'){
+    lines.push('أحسب لك. نسبة الزكاة 2.5٪.');
+    if(cash)lines.push('المال: '+fmt(cash)+'\nالزكاة: '+fmt(cash)+' × 2.5٪ = '+fmt(cash*0.025));
+    if(goldG)lines.push('الذهب: '+goldG.toFixed(2)+' غرام، والنصاب 87.48 غرام. '+(goldG>=87.48?'بلغ النصاب، الزكاة '+(goldG*0.025).toFixed(2)+' غرام.':'أقل من النصاب.'));
+    if(silverG)lines.push('الفضة: '+silverG.toFixed(2)+' غرام، والنصاب 612.36 غرام. '+(silverG>=612.36?'بلغ النصاب، الزكاة '+(silverG*0.025).toFixed(2)+' غرام.':'أقل من النصاب.'));
+    lines.push('نصاب النقد يُحسب بسعر الفضة، فتحقق في حاسبة التطبيق بسعر اليوم.');
+  }else{
+    lines.push('Here is the calculation. Zakat is 2.5%.');
+    if(cash)lines.push('Wealth: '+fmt(cash)+'\nZakat: '+fmt(cash)+' × 2.5% = '+fmt(cash*0.025));
+    if(goldG)lines.push('Gold: '+goldG.toFixed(2)+' g ('+(goldG/11.664).toFixed(2)+' tola). Gold nisab is 87.48 g (7.5 tola). '+(goldG>=87.48?'Nisab reached, zakat: '+(goldG*0.025).toFixed(2)+' g of gold or its value.':'Below nisab on its own.'));
+    if(silverG)lines.push('Silver: '+silverG.toFixed(2)+' g ('+(silverG/11.664).toFixed(2)+' tola). Silver nisab is 612.36 g (52.5 tola). '+(silverG>=612.36?'Nisab reached, zakat: '+(silverG*0.025).toFixed(2)+' g of silver or its value.':'Below nisab on its own.'));
+    lines.push('Cash nisab depends on the silver price, so confirm the final amount in the app zakat calculator with today\'s price. Debts are deducted first.');
+  }
+  return {text:lines.join('\n'),cards:[{title:'🧮 Zakat',tr:'',ref:'Sunnah With Zohaib',go:{type:'tool',v:'zakat'}}]};
+}
+function chatAnswer(q){
+  var l=L(),nq=norm(q),b=base();
+  var totalAyat=0;try{totalAyat=SURAH_NAMES.reduce(function(n,x){return n+x[3];},0);}catch(e){}
+  if(/kaise ho|kese ho|how are you|کیسے ہو|حال کیسا|잘 지내|كيف حالك/.test(nq))
+    return {text:b==='ur'?'الحمد للہ، میں ٹھیک ہوں سر۔ آپ سنائیں، آج ایپ میں کیا دیکھنا چاہیں گے؟ قرآن، حدیث، دعا یا نماز کا وقت؟':b==='ko'?'알함두릴라, 잘 지냅니다. 오늘 앱에서 무엇을 보시겠어요?':b==='ar'?'الحمد لله، أنا بخير. ماذا تريد أن ترى في التطبيق اليوم؟':'Alhamdulillah, I am well. What would you like to see in the app today — Quran, hadith, a dua, or prayer times?',cards:[]};
+  if(/shukriya|thank|جزاک|شکریہ|감사|شكرا/.test(nq))
+    return {text:b==='ur'?'جزاک اللہ خیراً سر۔ جب چاہیں پوچھ لیجیے گا، میں یہیں ہوں۔':b==='ko'?'자자칼라후 카이란. 언제든 물어보세요.':b==='ar'?'جزاك الله خيرًا. اسألني متى شئت.':'JazakAllahu khayran. Ask me any time, I am here.',cards:[]};
+  if(/allah hafiz|خدا حافظ|اللہ حافظ|goodbye|bye|안녕히|مع السلامة/.test(nq))
+    return {text:b==='ur'?'اللہ حافظ سر۔ اللہ آپ کی حفاظت فرمائے۔':b==='ko'?'알라 하피즈.':b==='ar'?'في أمان الله.':'Allah Hafiz. May Allah protect you.',cards:[]};
+  if(/app mein kya|app me kya|is app|ایپ میں کیا|اس ایپ|what is in.*app|what.*app.*have|앱에 뭐|ماذا في التطبيق|features|خصوصیات/.test(nq))
+    return {text:(b==='ur'?'اس ایپ Sunnah With Zohaib میں یہ سب ہے سر:\n• پورا قرآن مجید، 114 سورتیں'+(totalAyat?', '+fmt(totalAyat)+' آیات':'')+'، ترجمہ اور تفسیر\n• حدیث کی کتابیں، دعائیں اور اذکار\n• سیرت، تاریخ اور اسلام کیا ہے\n• نماز کے اوقات، قبلہ، ہجری کیلنڈر\n• زکوٰۃ کیلکولیٹر، تسبیح، اسلامی کوئز\n• میری لائبریری اور گہری تلاش\nکل '+folders().length+' فولڈر اور '+fmt(totalItems())+' چیزیں ہیں۔ جس چیز کا نام لیں، میں وہیں لے جاؤں گا۔':
+      b==='ko'?'이 앱에는 꾸란 114수라, 하디스, 두아, 시라, 예배 시간, 키블라, 자카트 계산기, 타스비, 퀴즈가 있습니다. 폴더 '+folders().length+'개, 항목 '+fmt(totalItems())+'개입니다.':
+      b==='ar'?'في هذا التطبيق القرآن كاملًا 114 سورة، والحديث والأدعية والسيرة وأوقات الصلاة والقبلة وحاسبة الزكاة والتسبيح والاختبار. '+folders().length+' مجلدًا و'+fmt(totalItems())+' عنصرًا.':
+      'Inside Sunnah With Zohaib you will find:\n• The complete Quran, 114 surahs'+(totalAyat?', '+fmt(totalAyat)+' ayat':'')+', translation and tafsir\n• Hadith books, duas and adhkar\n• Seerah, history and What is Islam\n• Prayer times, qibla, Hijri calendar\n• Zakat calculator, tasbeeh, Islamic Quiz\n• My Library and deep search\nIn total '+folders().length+' folders and '+fmt(totalItems())+' items. Name anything and I will take you there.'),cards:[]};
+  if(/kis ne banayi|kis ne banaya|who made|who created|کس نے بنائی|누가 만들|من صنع|developer|malik zada|ملک زادہ/.test(nq))
+    return {text:b==='ur'?'یہ ایپ Sunnah With Zohaib سر ملک زادہ نے بنائی ہے۔ نیچے بھی لکھا ہے: Made with ❤️ by Malik Zada۔':b==='ko'?'이 앱은 Malik Zada가 만들었습니다.':b==='ar'?'صنع هذا التطبيق Malik Zada.':'This app, Sunnah With Zohaib, was made by Malik Zada.',cards:[]};
+  if(/offline|internet|انٹرنیٹ|آف لائن|오프라인|دون إنترنت/.test(nq))
+    return {text:b==='ur'?'جی سر، یہ ایپ اور میں دونوں آف لائن چلتے ہیں۔ ایک بار کھل جائے تو قرآن، حدیث، دعائیں اور حساب سب بغیر انٹرنیٹ کے ملتے ہیں۔':b==='ko'?'네, 앱과 저는 오프라인으로 작동합니다.':b==='ar'?'نعم، التطبيق وأنا نعمل دون إنترنت.':'Yes, the app and I both work offline once it has opened once.',cards:[]};
+  if(/kitni surah|kitni surat|how many surah|کتنی سور|몇 수라|كم سورة/.test(nq))
+    return {text:b==='ur'?'قرآن مجید میں 114 سورتیں ہیں'+(totalAyat?' اور کل '+fmt(totalAyat)+' آیات ہیں':'')+'۔ ایپ میں ساری موجود ہیں، سورت کے حساب سے، پارے کے حساب سے اور ترجمہ و تفسیر کے ساتھ۔':'The Quran has 114 surahs'+(totalAyat?' and '+fmt(totalAyat)+' ayat in total':'')+', all inside the app.',cards:[]};
+  if(/kahan hai|kahan milega|where is|کہاں ہے|어디|أين/.test(nq)){
+    var cards=searchCards(q);
+    if(cards.length)return {text:b==='ur'?'یہ یہاں ہے سر، دبائیں تو وہی جگہ کھل جائے گی:':'Here it is, tap to open that exact place:',cards:cards};
+  }
+  return null;
+}
+
 function prayerAnswer(){
   var l=L(),p=getPlace(),now=new Date();
   var method=localStorage.getItem('swz-method')||'Karachi';
@@ -203,6 +296,10 @@ function answer(q){
   var l=L(),nq=norm(q),raw=q.trim();
   if(/^(salam|assalam|السلام|وعلیکم|وعليكم|안녕)/.test(nq))return {text:l.salaam,cards:[]};
   if(/mufti|fatwa|فتوی|مفتی|파트와/.test(nq))return {text:l.mufti,cards:[]};
+  var chat=chatAnswer(raw);if(chat)return chat;
+  if(/zakat|زکو|زكا|자카트/.test(nq)){var za=zakatAnswer(raw);if(za)return za;}
+  var ctxF=ctxGet();
+  if(ctxF.topic==='zakat'&&parseAmounts(raw).length&&/aur|اور|mila|ملا|plus|add|بھی|to phir|تو پھر/.test(nq)){var zf=zakatAnswer('zakat '+raw);if(zf)return zf;}
   if(/tum kaun|who are you|aap kaun|تم کون|آپ کون|누구|من أنت|help|madad|مدد|도움|kya kar sakte|what can you/.test(nq))
     return {text:l.hello+'\n'+l.help+' Quran (114), '+folders().length+' '+l.folders+', '+totalItems()+' '+l.items+'.',cards:[]};
   /* ayat reference 13:28 */
@@ -233,7 +330,7 @@ function answer(q){
   }catch(e){}
   if(/namaz|prayer|salah|صلاة|نماز|예배|fajr|maghrib|isha|asr|dhuhr|فجر|مغرب|عشاء/.test(nq)&&!/dua|دعا|azkaar|اذکار/.test(nq))return prayerAnswer();
   if(/qibla|قبلہ|قبلة|키블라/.test(nq))return qiblaAnswer();
-  if(/zakat|زکوٰۃ|زكاة|자카트/.test(nq))return {text:l.zakat,cards:[{title:'🧮 Zakat',tr:'',ref:'Sunnah With Zohaib',go:{type:'tool',v:'zakat'}}]};
+  if(/zakat|زکو|زكا|자카트/.test(nq))return {text:l.zakat,cards:[{title:'🧮 Zakat',tr:'',ref:'Sunnah With Zohaib',go:{type:'tool',v:'zakat'}}]};
   if(/tasbeeh|تسبیح|تسبيح|타스비|counter/.test(nq))return {text:l.tasbeeh,cards:[{title:'📿 '+(ui().tasbeeh||'Tasbeeh'),tr:'',ref:'Sunnah With Zohaib',go:{type:'view',v:'tasbeeh'}}]};
   if(/quiz|کوئز|퀴즈|اختبار/.test(nq))return {text:l.quiz,cards:[{title:'❓ Islamic Quiz',tr:'',ref:'Sunnah With Zohaib',go:{type:'view',v:'quiz'}}]};
   /* hadees kitab + number, masalan Bukhari 1 */
@@ -370,5 +467,5 @@ function init(){
   new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.NoorAssistant={open:noorView,answer:answer,version:'v104'};
+window.NoorAssistant={open:noorView,answer:answer,version:'v105'};
 })();

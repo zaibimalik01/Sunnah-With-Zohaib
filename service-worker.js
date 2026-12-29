@@ -1,4 +1,4 @@
-const C='sunnah-with-zohaib-v104';
+const C='sunnah-with-zohaib-v105';
 const FILES=['./','./index.html','./fonts.css?v=104','./style.css?v=104','./script.js?v=104','./prayer.js?v=104','./data.js?v=104','./translations.js?v=104','./extra-data.js?v=104','./add-tools.js?v=104','./upgrade.js?v=104','./noor.js?v=104','./upgrade.css?v=104','./add-worship.js?v=104','./add-content-dec28.js?v=104','./add-general.js?v=104','./add-hadith.js?v=104','./dedupe.js?v=104','./dedupe2.js?v=104','./islam-expand.js?v=104','./languages.js?v=104','./quran-full-1.js?v=104','./quran-full-2.js?v=104','./quran-full-3.js?v=104','./quran-full-4.js?v=104','./quran-full-5.js?v=104','./quran-full-6.js?v=104','./quran-full-7.js?v=104','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
 /* Malik 2026-12-26 blank fix:
    - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
