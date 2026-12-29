@@ -1,4 +1,4 @@
-/* Noor Assistant — Sunnah With Zohaib ka offline assistant (v106).
+/* Noor Assistant — Sunnah With Zohaib ka offline assistant.
    Koi API key, koi backend, koi paisa nahi. Jawab app ke apne live data
    (DATA folders, QURAN_FULL, prayer calculation) se banta hai, is liye
    nayi cheez add ho to assistant ko khud pata chal jata hai — alag
@@ -399,12 +399,17 @@ function noorView(){
   var chat=document.getElementById('noorChat'),inp=document.getElementById('noorQ'),msg=document.getElementById('noorMsg');
   var allCards=[];
   function bubble(role,text,cards){
+    var row=document.createElement('div');row.className='noor-row '+role;
     var d=document.createElement('div');d.className='noor-bubble '+role;
-    d.innerHTML='<p>'+esc(text).replace(/\n/g,'<br>')+'</p>'+(cards||[]).map(function(c){
-      allCards.push(c);return cardHTML(c,allCards.length-1);}).join('');
-    chat.appendChild(d);
-    d.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){goOpen(allCards[+b.dataset.go].go);};});
-    d.scrollIntoView({block:'end'});
+    d.innerHTML='<p>'+esc(text)+'</p>';row.appendChild(d);
+    if(cards&&cards.length){
+      var cc=document.createElement('div');cc.className='noor-cards';
+      cc.innerHTML=cards.map(function(c){allCards.push(c);return cardHTML(c,allCards.length-1);}).join('');
+      row.appendChild(cc);
+    }
+    chat.appendChild(row);
+    row.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){goOpen(allCards[+b.dataset.go].go);};});
+    row.scrollIntoView({block:'end'});
   }
   var h=hist();
   if(h.length)h.forEach(function(x){bubble(x.r,x.t,x.c||[]);});
@@ -470,5 +475,5 @@ function init(){
   new MutationObserver(function(){inject();}).observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-window.NoorAssistant={open:noorView,answer:answer,version:'v106'};
+window.NoorAssistant={open:noorView,answer:answer};
 })();
