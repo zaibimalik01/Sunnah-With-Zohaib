@@ -333,7 +333,7 @@ function injectAyatButtons(){
   });
 }
 
-/* Footer selected zaban mein (Sir 2026-12-29): Urdu ho to Urdu script */
+/* Footer selected zaban mein (Sir 2026-12-29), lekin icons ke neeche wali teen linein hamesha English (Sir 2026-12-29 21:32) */
 function localizeFooter(){
   var F={
   ur:{imp:'اہم روابط',islamkya:'اسلام کیا ہے؟',quran:'قرآن مجید',hadith:'حدیث کی کتابیں',duas:'روزانہ کی دعائیں',history:'سیرت اور اسلامی تاریخ',kids:'بچوں کے لیے',sawal:'اسلامی سوال و جواب',prayer:'نماز کے اوقات',qibla:'قبلے کی سمت',calendar:'ہجری کیلنڈر',settings:'ترتیبات',about:'ہمارے بارے میں',privacy:'پرائیویسی پالیسی',copyright:'کاپی رائٹ پالیسی',copy:'تمام حقوق محفوظ ہیں۔',made:'محبت سے بنایا ❤️ از',content:'مواد از'},
@@ -344,9 +344,9 @@ function localizeFooter(){
   document.querySelectorAll('.fcol h3').forEach(function(h){if(h.textContent!==f.imp)h.textContent=f.imp;});
   document.querySelectorAll('[data-foot]').forEach(function(b){var v=f[b.getAttribute('data-foot')];if(v&&b.textContent!==v)b.textContent=v;});
   var cl=document.getElementById('copyLine');
-  if(cl){var yr=new Date().getFullYear();var want='© '+yr+' Sunnah With Zohaib. '+f.copy+'<br>'+f.made+' <b>Malik Zada</b>';if(cl.innerHTML!==want)cl.innerHTML=want;}
+  if(cl){var yr=new Date().getFullYear();var want='© '+yr+' Sunnah With Zohaib. All rights reserved.<br>Made with ❤️ by <b>Malik Zada</b>';cl.setAttribute('dir','ltr');if(cl.innerHTML!==want)cl.innerHTML=want;}
   var par=document.querySelector('footer .partner');
-  if(par){var links=par.querySelectorAll('a');if(links.length===3){var and=lang==='ur'?' اور ':lang==='ar'?' و ':lang==='ko'?' 및 ':' and ';var want2=f.content+' <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a>، <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a>'+and+'<a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a>';if(par.innerHTML!==want2)par.innerHTML=want2;}}
+  if(par){var links=par.querySelectorAll('a');if(links.length===3){var want2='Content from <a href="https://islamhouse.com" target="_blank" rel="noopener">IslamHouse.com</a>, <a href="https://quranenc.com" target="_blank" rel="noopener">QuranEnc.com</a> and <a href="https://hadeethenc.com" target="_blank" rel="noopener">HadeethEnc.com</a>';par.setAttribute('dir','ltr');if(par.innerHTML!==want2)par.innerHTML=want2;}}
 }
 function injectUnsubscribe(){
   var note=document.getElementById('mailNote');
