@@ -7,7 +7,7 @@
    only content already in the app (QuranEnc/HadeethEnc sourced). */
 (function(){
 'use strict';
-var VERSION='v96';
+var VERSION='v99';
 var T={
 ur:{deep:'🔎 Gehri Talash',deepD:'Quran ki ayat, hadees, dua, seerat — sab mein talash karein',lib:'📚 Meri Library',libD:'Pasandeeda, notes aur backup',quiz:'❓ Islamic Quiz',quizD:'Hawale ke saath sawal jawab',adv:'⚙️ Mazeed Settings',advD:'Theme, Arabic size, storage',all:'Sab',quran:'Quran',hadith:'Hadees',duas:'Duayein',seerat:'Seerat/Tareekh',topics:'Mozu',searchPh:'Ayat, hadees ya dua likhein…',clear:'Saaf karein',history:'Pichli talash',noRes:'Koi natija nahi mila. Dusra lafz aazmayein.',results:'nataij',back:'← Wapis',notes:'Mera note',saveNote:'Note save karein',saved:'Save ho gaya ✓',export:'Backup download karein',import:'Backup wapis layein',clearData:'Mera data saaf karein',clearSure:'Pasandeeda, notes aur history saaf kar dein?',favEmpty:'Abhi koi pasandeeda nahi. Kisi dua/hadees par ❤️ dabayein.',recent:'Haal hi mein dekha',lastRead:'Aakhri parhi hui jagah',score:'Score',next:'Agla sawal',restart:'Dobara shuru karein',correct:'Durust! ✓',wrong:'Ghalat. Durust jawab: ',ref:'Hawala',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic harf ka size',trSize:'Tarjumay ka size',storage:'Offline storage',version:'Version',offline:'📴 Internet band hai — app offline chal rahi hai',online:'✓ Internet wapis aa gaya',libSearch:'Library mein talash…',quizDone:'Quiz mukammal!',of:'mein se',question:'Sawal'},
 en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
@@ -173,9 +173,24 @@ var QUIZ=[
 {cat:'Seerah',ur:{q:'Ghazwa-e-Badr kis Hijri saal mein hua?',o:['1 Hijri','2 Hijri','3 Hijri','5 Hijri'],e:'Badr Ramadan 2 Hijri mein hua.'},en:{q:'In which Hijri year was the Battle of Badr?',o:['1 AH','2 AH','3 AH','5 AH'],e:'Badr took place in Ramadan, 2 AH.'},a:1,ref:'Quran 3:123 · Seerah (Ibn Hisham)'},
 {cat:'Quran',ur:{q:'Ayat al-Kursi kis surat mein hai?',o:['Surah Al-Baqarah','Surah Al-Mulk','Surah Al-Kahf','Surah Ar-Rahman'],e:'Ayat al-Kursi 2:255 hai.'},en:{q:'In which surah is Ayat al-Kursi?',o:['Surah Al-Baqarah','Surah Al-Mulk','Surah Al-Kahf','Surah Ar-Rahman'],e:'Ayat al-Kursi is verse 2:255.'},a:0,ref:'Quran 2:255'},
 {cat:'Hadith',ur:{q:'Qibla Makkah ki taraf badalne ka hukm kis surat mein aaya?',o:['Surah Al-Baqarah','Surah Al-Anfal','Surah At-Tawbah','Surah Al-Hajj'],e:'"Apna rukh Masjid al-Haram ki taraf pher lo" — 2:144.'},en:{q:'Which surah contains the command to face Makkah in prayer?',o:['Surah Al-Baqarah','Surah Al-Anfal','Surah At-Tawbah','Surah Al-Hajj'],e:'"Turn your face toward al-Masjid al-Haram" — 2:144.'},a:0,ref:'Quran 2:144'}];
+QUIZ.forEach(function(q,i){q.lvl=i<4?'beginner':(i<7?'intermediate':'advanced');});
+QUIZ.push(
+{cat:'Quran',lvl:'beginner',ur:{q:'Surah Al-Ikhlas mein kitni ayat hain?',o:['3','4','5','6'],e:'Al-Ikhlas 4 ayat ki surat hai.'},en:{q:'How many verses are in Surah Al-Ikhlas?',o:['3','4','5','6'],e:'Al-Ikhlas has 4 verses.'},a:1,ref:'Quran 112:1-4'},
+{cat:'Hadith',lvl:'beginner',ur:{q:'"Tum mein se koi momin nahi jab tak apne bhai ke liye wohi pasand na kare jo apne liye pasand karta hai" — ye hadees kis kitab mein hai?',o:['Sahih al-Bukhari','Muwatta','Musnad Ahmad','Sunan an-Nasa\'i'],e:'Ye Sahih al-Bukhari 13 hai.'},en:{q:'"None of you truly believes until he loves for his brother what he loves for himself" is in which book?',o:['Sahih al-Bukhari','Muwatta','Musnad Ahmad','Sunan an-Nasa\'i'],e:'It is Sahih al-Bukhari 13.'},a:0,ref:'Sahih al-Bukhari 13'},
+{cat:'Seerah',lvl:'intermediate',ur:{q:'Sulh-e-Hudaibiyah kis Hijri saal mein hui?',o:['5 Hijri','6 Hijri','7 Hijri','8 Hijri'],e:'Sulh-e-Hudaibiyah 6 Hijri mein hui.'},en:{q:'In which Hijri year was the Treaty of Hudaybiyyah?',o:['5 AH','6 AH','7 AH','8 AH'],e:'The Treaty of Hudaybiyyah was in 6 AH.'},a:1,ref:'Quran 48:1 · Seerah (Ibn Hisham)'},
+{cat:'Quran',lvl:'intermediate',ur:{q:'"Allah ke zikr se dilon ko sukoon milta hai" kis surat ki ayat hai?',o:['Ar-Ra\'d','Ya-Sin','Al-Mulk','Al-Kahf'],e:'Ye Surah Ar-Ra\'d 13:28 hai.'},en:{q:'"In the remembrance of Allah hearts find rest" is in which surah?',o:['Ar-Ra\'d','Ya-Sin','Al-Mulk','Al-Kahf'],e:'It is Surah Ar-Ra\'d 13:28.'},a:0,ref:"Quran 13:28"},
+{cat:'Hadith',lvl:'advanced',ur:{q:'Sahih Muslim ki pehli hadees ka mauzu kya hai?',o:['Niyyat','Iman, Islam aur Ihsan (Hadees-e-Jibreel)','Namaz ke auqat','Zakat'],e:'Sahih Muslim ki pehli hadees Hadees-e-Jibreel hai.'},en:{q:'What is the subject of the first hadith of Sahih Muslim?',o:['Intention','Iman, Islam and Ihsan (Hadith of Jibreel)','Prayer times','Zakat'],e:'The first hadith of Sahih Muslim is the Hadith of Jibreel.'},a:1,ref:'Sahih Muslim 8'},
+{cat:'Quran',lvl:'advanced',ur:{q:'Quran mein sab se zyada zikr kis nabi ka aaya hai?',o:['Ibrahim (AS)','Musa (AS)','Isa (AS)','Nuh (AS)'],e:'Quran mein Musa (AS) ka zikr sab se zyada aaya hai.'},en:{q:'Which prophet is mentioned most in the Quran?',o:['Ibrahim (AS)','Musa (AS)','Isa (AS)','Nuh (AS)'],e:'Musa (AS) is mentioned most in the Quran.'},a:1,ref:'Quran (Musa AS mentioned 136 times)'});
+var LVL={ur:{beginner:'🌱 Beginner (Asaan)',intermediate:'📗 Intermediate (Darmiyana)',advanced:'🎓 Advanced (Mushkil)',choose:'Apna darja chunein'},en:{beginner:'🌱 Beginner',intermediate:'📗 Intermediate',advanced:'🎓 Advanced',choose:'Choose your level'},ko:{beginner:'🌱 초급',intermediate:'📗 중급',advanced:'🎓 고급',choose:'단계를 선택하세요'}};
 function quizView(){
   var l=L(),m=mainEl();try{view='quiz';current=null;}catch(e){}
-  var order=QUIZ.map(function(_,i){return i;}).sort(function(){return Math.random()-0.5;});
+  var lv=LVL[lang]||LVL.en;
+  m.innerHTML=head(l.quiz,l.quizD)+'<div class="upg-box"><h3>'+esc2(lv.choose)+'</h3>'+['beginner','intermediate','advanced'].map(function(k){var n=QUIZ.filter(function(q){return q.lvl===k;}).length;return '<button class="upg-opt" data-lvl="'+k+'">'+esc2(lv[k])+' · '+n+'</button>';}).join('')+'</div>';
+  bindBack();
+  m.querySelectorAll('[data-lvl]').forEach(function(b){b.onclick=function(){startQuiz(b.dataset.lvl);};});
+  return;
+  function startQuiz(level){
+  var order=QUIZ.map(function(q,i){return i;}).filter(function(i){return QUIZ[i].lvl===level;}).sort(function(){return Math.random()-0.5;});
   var pos=0,score=0,answered=false;
   function show(){
     if(pos>=order.length){
@@ -197,6 +212,7 @@ function quizView(){
       document.getElementById('quizNext').onclick=function(){pos++;show();};};});
   }
   show();
+  }
 }
 
 /* ---------- advanced settings ---------- */
@@ -208,6 +224,7 @@ function advSettingsView(){
     return '<button class="upg-chip'+(theme===x?' active':'')+'" data-theme="'+x+'">'+esc2(l[x])+'</button>';}).join(' ')+'</span></div>'+
   '<div class="upg-set"><span>'+esc2(l.arSize)+'</span><input type="range" id="arScale" min="0.8" max="1.6" step="0.1" value="'+(localStorage.getItem('swz-ar-scale')||'1')+'" aria-label="'+esc2(l.arSize)+'"></div>'+
   '<div class="upg-set"><span>'+esc2(l.trSize)+'</span><input type="range" id="trScale" min="0.8" max="1.5" step="0.1" value="'+(localStorage.getItem('swz-tr-scale')||'1')+'" aria-label="'+esc2(l.trSize)+'"></div>'+
+  '<div class="upg-set"><span>'+esc2({ur:'Namaz ke hisaab ka tareeqa',en:'Prayer calculation method',ko:'예배 계산 방법'}[lang]||'Prayer calculation method')+'</span><select id="upgMethod" aria-label="Prayer calculation method">'+((window.SWZ&&SWZ.METHODS)?Object.keys(SWZ.METHODS).map(function(x){return '<option'+(x===(localStorage.getItem('swz-method')||'Karachi')?' selected':'')+'>'+esc2(x)+'</option>';}).join(''):'')+'</select></div>'+
   '<div class="upg-set"><span>'+esc2(l.storage)+'</span><b id="upgStorage">…</b></div>'+
   '<div class="upg-set"><span>'+esc2(l.version)+'</span><b>Sunnah With Zohaib '+VERSION+' · Malik Zada</b></div>'+
   '<p><button class="upg-btn" id="advLib">'+esc2(l.lib)+'</button></p></div>';
@@ -219,6 +236,7 @@ function advSettingsView(){
     applyUpgradePrefs();advSettingsView();};});
   document.getElementById('arScale').addEventListener('input',function(e){localStorage.setItem('swz-ar-scale',e.target.value);applyUpgradePrefs();});
   document.getElementById('trScale').addEventListener('input',function(e){localStorage.setItem('swz-tr-scale',e.target.value);applyUpgradePrefs();});
+  var mm=document.getElementById('upgMethod');if(mm)mm.onchange=function(){localStorage.setItem('swz-method',mm.value);};
   document.getElementById('advLib').onclick=libraryView;
   var st=document.getElementById('upgStorage');
   if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){
@@ -245,9 +263,48 @@ function injectHome(){
   bar.parentNode.insertBefore(row,bar.nextSibling);
   row.querySelectorAll('[data-upg]').forEach(function(b){b.onclick=function(){VIEWS[b.dataset.upg]();};});
 }
+
+/* ---------- v99: homepage ayat copy/share, unsubscribe, lang panel keys ---------- */
+function injectAyatButtons(){
+  document.querySelectorAll('.dash-ayat').forEach(function(box){
+    if(box.querySelector('.ayat-actions'))return;
+    var ar=(box.querySelector('.dash-ayat-ar')||{}).textContent||'';
+    var tr=(box.querySelector('.dash-ayat-tr')||{}).textContent||'';
+    var wrap=document.createElement('div');wrap.className='ayat-actions';
+    var labels={ur:['📋 Copy karein','↗ Share karein','Copy ho gaya ✓'],en:['📋 Copy','↗ Share','Copied ✓'],ko:['📋 복사','↗ 공유','복사됨 ✓']};
+    var lb=labels[lang]||labels.en;
+    wrap.innerHTML='<button type="button" class="ayat-btn" data-ayat="copy">'+esc2(lb[0])+'</button><button type="button" class="ayat-btn" data-ayat="share">'+esc2(lb[1])+'</button><small class="ayat-src">Content from QuranEnc.com</small>';
+    box.appendChild(wrap);
+    var text=ar.trim()+'\n'+tr.trim()+'\n— Sunnah With Zohaib\nhttps://zaibimalik01.github.io/Sunnah-With-Zohaib/';
+    wrap.querySelector('[data-ayat="copy"]').onclick=function(ev){
+      var btn=ev.currentTarget;
+      function done(){btn.textContent=lb[2];setTimeout(function(){btn.textContent=lb[0];},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done).catch(done);
+      else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+    };
+    wrap.querySelector('[data-ayat="share"]').onclick=function(){
+      if(navigator.share)navigator.share({title:'Sunnah With Zohaib',text:text}).catch(function(){});
+      else if(navigator.clipboard)navigator.clipboard.writeText(text).catch(function(){});
+    };
+  });
+}
+function injectUnsubscribe(){
+  var note=document.getElementById('mailNote');
+  if(!note||document.getElementById('mailUnsub'))return;
+  var labels={ur:'Unsubscribe karna ho to is email par "Unsubscribe" likh kar bhej dein, aap ka naam list se hata diya jayega. Aap ka naam aur email kisi dusre subscriber ko kabhi nazar nahi aata.',
+  en:'To unsubscribe, email us with the word "Unsubscribe" and you will be removed from the list. Your name and email are never shown to other subscribers.',
+  ko:'구독을 취소하려면 "Unsubscribe"라고 이메일로 보내주세요. 이름과 이메일은 다른 구독자에게 표시되지 않습니다.'};
+  var p=document.createElement('p');p.id='mailUnsub';p.className='mail-unsub';
+  p.innerHTML=esc2(labels[lang]||labels.en)+' <a href="mailto:sunnahwithzaibi@gmail.com?subject=Unsubscribe">sunnahwithzaibi@gmail.com</a>';
+  note.parentNode.insertBefore(p,note.nextSibling);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){var sh=document.getElementById('langSheet');if(sh&&!sh.hidden){sh.hidden=true;var b=document.querySelector('.lang-select-btn');if(b)b.focus();}}
+});
+
 function init(){
-  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();
-  var mo=new MutationObserver(function(){injectDrawer();injectHome();});
+  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();injectAyatButtons();injectUnsubscribe();
+  var mo=new MutationObserver(function(){injectDrawer();injectHome();injectAyatButtons();injectUnsubscribe();});
   mo.observe(document.body,{childList:true,subtree:true});
   /* skip link for keyboard/screen-reader users */
   if(!document.querySelector('.skip-link')){
