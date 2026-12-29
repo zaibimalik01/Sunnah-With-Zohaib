@@ -1567,7 +1567,7 @@ function quranListView(mode){dashHeader(false);
   if(mode==='para'){
     list=PARA_NAMES.map((n,i)=>{const st=PARA_START[i];return `<button class="folder" data-para="${i}"><span class="ficon">📗</span><b>${q.paraWord} ${i+1} — ${esc(n)}</b><small>${esc(SURAH_NAMES[st[0]-1][lang==='ur'?0:lang==='en'?1:2])} ${st[1]} · ${q.onlyAr||'Arabic only'}</small></button>`}).join('');
   }else{
-    list=SURAH_NAMES.map((sn,i)=>`<button class="folder" data-surah="${i}"><span class="ficon">${mode==='tafsir'?'📚':'📖'}</span><b>${i+1}. ${esc(lang==='ur'?'سورۃ '+sn[0]:sn[lang==='en'?1:2])}</b><small>${sn[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyTr||'Translation only')}</small></button>`).join('');
+    list=SURAH_NAMES.map((sn,i)=>`<button class="folder" data-surah="${i}"><span class="ficon">${mode==='tafsir'?'📚':'📖'}</span><b>${i+1}. ${esc(lang==='ur'?'سورۃ '+sn[0]:sn[lang==='en'?1:2])}</b><small>${sn[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyAr||'Arabic only')}</small></button>`).join('');
   }
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>📖 ${esc(fTitle('quranfull'))}</h2><p>${esc(fDesc('quranfull'))}</p></div>
@@ -1590,34 +1590,41 @@ function quranListView(mode){dashHeader(false);
       English label ke saath), tafsir nahi.
    2) Para ke hisaab se: sirf Arabic zabar/zer/pesh, na tarjuma na tafsir.
    3) Tarjuma aur Tafsir: ayat, phir tarjuma, phir tafsir (footnotes). */
+const BISMILLAH='بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ';
+function bismillahHTML(s){ /* Sir 2026-12-29: surah ka naam, phir Bismillah, phir surah.
+   Surah At-Tawbah (9) se pehle Bismillah nahi hoti; Al-Fatiha ki pehli ayat
+   khud Bismillah hai, is liye wahan dohra nahi likhte. */
+  if(s===0||s===8)return '';
+  return `<p class="arabic" style="text-align:center;font-size:1.9rem;margin:10px 0 18px">${BISMILLAH}</p>`;
+}
 function ayahHTML(s,a,mode){
   mode=mode||'tafsir';
-  const x=QURAN_FULL[s][a],pack=QPACK[selLang+':'+s];
-  if(mode==='para'){
+  const x=QURAN_FULL[s][a];
+  if(mode==='para'||mode==='surah'){
+    /* Para aur alag suraton wala folder: sirf Arabic, tarjuma/tafsir nahi */
     return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
   <p class="arabic">${esc(x[0])}</p></article>`;
   }
-  const own=pack&&pack[a]?pack[a]:null;
-  const full=own||x[lang==='ur'?1:lang==='ko'?3:2];
-  const fb=(!isBaseLang()&&!own)?' <small>(English)</small>':'';
-  const cut=full.indexOf('\n');
-  const tr=cut>=0?full.slice(0,cut):full;
-  const taf=cut>=0?full.slice(cut+1).trim():'';
-  const q=qtxt();
-  if(mode==='surah'){
-    return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
-  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p></article>`;
-  }
+  /* Tarjuma aur Tafsir folder (Sir 2026-12-29): har ayat ke saath Arabic,
+     Urdu tarjuma, English tarjuma, phir Urdu tafsir — yehi tartib (Sir 2026-12-29). */
+  const urFull=x[1]||'',enFull=x[2]||'';
+  const uc=urFull.indexOf('\n'),ec=enFull.indexOf('\n');
+  const urTr=uc>=0?urFull.slice(0,uc):urFull;
+  const urTaf=uc>=0?urFull.slice(uc+1).trim():'';
+  const enTr=ec>=0?enFull.slice(0,ec):enFull;
+  const nast="font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;direction:rtl;text-align:right";
   return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
   <p class="arabic">${esc(x[0])}</p>
-  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p>${taf?`
-  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${q.tafsirWord||'Tafsir'}${fb}:</b> ${esc(taf)}</p>`:''}</article>`;
+  <p class="urdu" dir="rtl" style="${nast}"><b>اردو ترجمہ:</b> ${esc(urTr)}</p>
+  <p dir="ltr" style="font-family:'Manrope',system-ui,sans-serif;text-align:left;line-height:1.8;color:#2c4a3d"><b>English Translation:</b> ${esc(enTr)}</p>${urTaf?`
+  <p class="urdu" dir="rtl" style="${nast}"><b>تفسیر:</b> ${esc(urTaf)}</p>`:''}</article>`;
 }
 function quranSurahView(s,focusA,mode){dashHeader(false);mode=mode||'tafsir';if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA,mode);});
   current='quranfull';const q=qtxt(),name=SURAH_NAMES[s];
   localStorage.setItem('swz-quran-last',JSON.stringify({s,a:focusA||0}));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${mode==='tafsir'?'📚':'📖'} ${s+1}. ${esc(lang==='ur'?'سورۃ '+name[0]:name[lang==='en'?1:2])}</h2><p>${name[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyTr||'Translation only')}</p></div>
+  <div class="sec-head"><h2>${mode==='tafsir'?'📚':'📖'} ${s+1}. ${esc(lang==='ur'?'سورۃ '+name[0]:name[lang==='en'?1:2])}</h2><p>${name[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyAr||'Arabic only')}</p></div>
+  ${bismillahHTML(s)}
   ${QURAN_FULL[s].map((_,a)=>ayahHTML(s,a,mode)).join('')}
   <div class="cats">${s>0?`<button class="cat" id="qPrev">← ${s}. ${esc(SURAH_NAMES[s-1][lang==='ur'?0:lang==='en'?1:2])}</button>`:''}${s<113?`<button class="cat" id="qNext">${s+2}. ${esc(SURAH_NAMES[s+1][lang==='ur'?0:lang==='en'?1:2])} →</button>`:''}</div>
   <p class="place-note">${q.src}</p>
@@ -1637,6 +1644,7 @@ function quranParaView(p){dashHeader(false);
     const to=(end[0]===115||s<end[0]-1)?QURAN_FULL[s].length:end[1]-1;
     if(to<=from)continue;
     html+=`<div class="sec-head"><h2>${s+1}. ${esc(lang==='ur'?'سورۃ '+SURAH_NAMES[s][0]:SURAH_NAMES[s][lang==='en'?1:2])}</h2></div>`;
+    if(from===0)html+=bismillahHTML(s); /* surah yahin se shuru ho to naam ke baad Bismillah; darmiyan se shuru honay par nahi */
     for(let a=from;a<to;a++){html+=ayahHTML(s,a,'para');count++;}
   }
   localStorage.setItem('swz-quran-last',JSON.stringify({s:ss-1,a:sa-1}));
