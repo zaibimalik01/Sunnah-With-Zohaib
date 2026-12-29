@@ -133,7 +133,7 @@
       offline: 'یہ سب آپ کے موبائل میں محفوظ ہوتا ہے اور انٹرنیٹ کے بغیر چلتا ہے۔',
       // zakat
       zIntro: 'اپنے مال کی تفصیل لکھیں، زکوٰۃ خود حساب ہو جائے گی (ڈھائی فیصد)۔',
-      currency: 'کرنسی کا نام', goldG: 'سونا (گرام)', goldPrice: 'سونے کی قیمت فی گرام',
+      currency: 'کرنسی منتخب کریں', selectCurrency: 'کرنسی منتخب کریں', searchCurrency: 'کرنسی تلاش کریں…', goldG: 'سونا (گرام)', goldPrice: 'سونے کی قیمت فی گرام',
       silverG: 'چاندی (گرام)', silverPrice: 'چاندی کی قیمت فی گرام',
       cash: 'نقد رقم اور بینک بیلنس', trade: 'تجارتی مال کی قیمت',
       other: 'دیگر قابلِ زکوٰۃ مال (مثلاً وصول طلب قرض)', debts: 'قرض جو آپ نے دینا ہے (منہا ہوگا)',
@@ -180,7 +180,7 @@
       prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', jumuah: 'Jumu‘ah' },
       offline: 'All of this is saved on your phone and works without internet.',
       zIntro: 'Enter your wealth and your Zakat (2.5%) is calculated for you.',
-      currency: 'Currency name', goldG: 'Gold (grams)', goldPrice: 'Gold price per gram',
+      currency: 'Select Currency', selectCurrency: 'Select Currency', searchCurrency: 'Search currency…', goldG: 'Gold (grams)', goldPrice: 'Gold price per gram',
       silverG: 'Silver (grams)', silverPrice: 'Silver price per gram',
       cash: 'Cash and bank balance', trade: 'Value of trade goods',
       other: 'Other zakatable wealth (e.g. money owed to you)', debts: 'Debts you owe (deducted)',
@@ -223,7 +223,7 @@
       prayers: { fajr: '파즈르', dhuhr: '주흐르', asr: '아스르', maghrib: '마그립', isha: '이샤', jumuah: '주무아' },
       offline: '모두 휴대폰에 저장되며 인터넷 없이 작동합니다.',
       zIntro: '재산을 입력하면 자카트(2.5%)가 자동 계산됩니다.',
-      currency: '통화 이름', goldG: '금 (그램)', goldPrice: '금 1그램 가격',
+      currency: '통화 선택', selectCurrency: '통화 선택', searchCurrency: '통화 검색…', goldG: '금 (그램)', goldPrice: '금 1그램 가격',
       silverG: '은 (그램)', silverPrice: '은 1그램 가격',
       cash: '현금과 은행 잔고', trade: '상품 가치',
       other: '기타 자카트 대상 재산 (예: 받을 돈)', debts: '갚을 빚 (차감됩니다)',
@@ -343,17 +343,34 @@
   /* ---------------- 1) Zakat calculator ----------------------------- */
   function zakatView() {
     var t = L();
-    var s = store('swz-tools-zakat', { currency: 'Rs', basis: 'silver' });
+    /* Sir 2026-12-29: khanay khaali khulain, banda khud apni qeemat
+       aur cheezein likhe — pehle se likha hua (5, 0, 500) na aaye. */
+    var s = { currency: '', basis: 'silver' };
     function field(key, label, type) {
       return '<div class="swzt-row"><label for="swzt-z-' + key + '">' + esc(label) + '</label>' +
         '<input class="swzt-in" id="swzt-z-' + key + '" data-z="' + key + '" type="' + (type || 'number') +
-        '" inputmode="decimal" min="0" value="' + esc(s[key] == null ? '' : s[key]) + '"></div>';
+        '" inputmode="decimal" min="0" value=""></div>';
     }
+    /* Sir 2026-12-29: Select Currency — language selector jaisi list,
+       click par neeche khule, duniya ke tamam mulkon ki currencies. */
+    var codes = [];
+    try { codes = Intl.supportedValuesOf('currency'); } catch (e) {}
+    if (!codes.length) codes = ['PKR','USD','EUR','GBP','SAR','AED','INR','BDT','KRW','JPY','CNY','TRY','QAR','KWD','OMR','BHD','MYR','IDR','THB','AUD','CAD','CHF','ZAR','NGN','EGP','MAD','DZD','TND','IQD','JOD','LBP','AFN','LKR','NPR','MMK','PHP','VND','SGD','HKD','NZD','SEK','NOK','DKK','PLN','RUB','UAH','BRL','MXN','ARS','CLP','COP','PEN','KES','GHS','ETB','UGX','TZS','XOF','XAF'];
+    var dn = null;
+    try { dn = new Intl.DisplayNames([curLang() === 'ur' ? 'ur' : curLang() === 'ko' ? 'ko' : 'en'], { type: 'currency' }); } catch (e) {}
+    function curName(c) { try { return dn ? dn.of(c) : c; } catch (e) { return c; } }
+    var curList = codes.map(function (c) {
+      return '<button type="button" class="swzt-cur-item" data-cur="' + c + '" style="display:block;width:100%;text-align:start;padding:10px 12px;border:0;border-bottom:1px solid rgba(184,134,11,.25);background:transparent;font:inherit;cursor:pointer"><b>' + c + '</b> — ' + esc(curName(c)) + '</button>';
+    }).join('');
     openView('zakat', '🧮 ' + t.zakat, t.zIntro,
       '<div class="swzt-card">' +
-      field('currency', t.currency, 'text') +
-      field('goldG', t.goldG) + field('goldPrice', t.goldPrice) +
-      field('silverG', t.silverG) + field('silverPrice', t.silverPrice) +
+      '<div class="swzt-row"><label>' + esc(t.selectCurrency || t.currency) + '</label>' +
+      '<button type="button" id="swzt-cur-btn" class="cat" style="min-width:200px;min-height:48px">' + esc(t.selectCurrency || 'Select Currency') + ' ▾</button></div>' +
+      '<div id="swzt-cur-list" hidden style="border:1px solid rgba(184,134,11,.55);border-radius:14px;overflow:hidden;margin:6px 0 12px;background:#fffdf5">' +
+      '<input id="swzt-cur-search" type="search" placeholder="' + esc(t.searchCurrency || 'Search currency…') + '" style="width:100%;box-sizing:border-box;padding:12px;border:0;border-bottom:1px solid rgba(184,134,11,.4);font:inherit;background:#fffdf5">' +
+      '<div id="swzt-cur-items" style="max-height:320px;overflow-y:auto">' + curList + '</div></div>' +
+      field('goldPrice', t.goldPrice) + field('goldG', t.goldG) +
+      field('silverPrice', t.silverPrice) + field('silverG', t.silverG) +
       field('cash', t.cash) + field('trade', t.trade) +
       field('other', t.other) + field('debts', t.debts) +
       '<div class="swzt-row"><label>' + esc(t.basis) + '</label><span>' +
@@ -363,6 +380,24 @@
       '<p class="swzt-note">' + esc(t.zNote) + '</p></div>');
 
     var out = document.getElementById('swzt-z-out');
+    var curBtn = document.getElementById('swzt-cur-btn');
+    var curBox = document.getElementById('swzt-cur-list');
+    curBtn.onclick = function () { curBox.hidden = !curBox.hidden; };
+    var curSearch = document.getElementById('swzt-cur-search');
+    curSearch.oninput = function () {
+      var q = curSearch.value.trim().toLowerCase();
+      mainEl().querySelectorAll('[data-cur]').forEach(function (b) {
+        b.style.display = (!q || b.textContent.toLowerCase().indexOf(q) >= 0) ? 'block' : 'none';
+      });
+    };
+    mainEl().querySelectorAll('[data-cur]').forEach(function (b) {
+      b.onclick = function () {
+        s.currency = b.dataset.cur;
+        curBtn.textContent = (t.selectCurrency || 'Select Currency') + ': ' + b.dataset.cur + ' — ' + curName(b.dataset.cur) + ' ▾';
+        curBox.hidden = true;
+        render();
+      };
+    });
     function render() {
       mainEl().querySelectorAll('[data-basis]').forEach(function (b) {
         b.classList.toggle('active', b.dataset.basis === s.basis);
@@ -394,10 +429,10 @@
       out.innerHTML = html;
     }
     mainEl().querySelectorAll('[data-z]').forEach(function (inp) {
-      inp.oninput = function () { s[inp.dataset.z] = inp.value; save('swz-tools-zakat', s); render(); };
+      inp.oninput = function () { s[inp.dataset.z] = inp.value; render(); };
     });
     mainEl().querySelectorAll('[data-basis]').forEach(function (b) {
-      b.onclick = function () { s.basis = b.dataset.basis; save('swz-tools-zakat', s); render(); };
+      b.onclick = function () { s.basis = b.dataset.basis; render(); };
     });
     render();
   }
