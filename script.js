@@ -2048,7 +2048,7 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=89';
+    const sc=document.createElement('script');sc.src=f+'?v=110';
     sc.onload=()=>{if(i<=7)refresh();next();}; /* i=7 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };

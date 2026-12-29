@@ -1,60 +1,33 @@
-const C='sunnah-with-zohaib-v109';
-const FILES=['./','./index.html','./fonts.css?v=109','./style.css?v=109','./script.js?v=109','./prayer.js?v=109','./data.js?v=109','./translations.js?v=109','./extra-data.js?v=109','./add-tools.js?v=109','./upgrade.js?v=109','./noor.js?v=109','./upgrade.css?v=109','./add-worship.js?v=109','./add-content-dec28.js?v=109','./add-general.js?v=109','./add-hadith.js?v=109','./dedupe.js?v=109','./dedupe2.js?v=109','./islam-expand.js?v=109','./languages.js?v=109','./quran-full-1.js?v=109','./quran-full-2.js?v=109','./quran-full-3.js?v=109','./quran-full-4.js?v=109','./quran-full-5.js?v=109','./quran-full-6.js?v=109','./quran-full-7.js?v=109','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-maskable-512.png'];
-/* Malik 2026-12-26 blank fix:
-   - Cache-first har cheez: home hamesha foran dikhe, online ho ya offline.
-   - Background mein fresh copy cache hoti rahegi (stale-while-revalidate).
-   - Naya version tab hi activate ho jab core files precache ho jayein,
-     warna purana version chalta rahe. Purani cache foran delete nahi:
-     update race mein home blank ho jata tha. */
-const CORE=['./index.html','./style.css?v=109','./script.js?v=109','./data.js?v=109'];
-self.addEventListener('install',e=>{
-  self.skipWaiting(); /* v80: naya SW foran activate, precache ka intezar nahi warna slow phone purani Urdu line par atka rehta hai */
-  e.waitUntil((async()=>{
-    const c=await caches.open(C);
-    const results=await Promise.allSettled(FILES.map(u=>
-      fetch(u,{cache:'reload'}).then(r=>{if(r&&r.ok)return c.put(u,r);throw new Error(u);})
-    ));
-    const coreOk=CORE.every(u=>results[FILES.indexOf(u)].status==='fulfilled');
-    await self.skipWaiting(); /* Malik 2026-12-27: core fail par bhi naya SW activate ho, warna phone purani cache (purane labels/duplicate) par atka rehta tha. Activate mein purani cache tab hi delete hogi jab nayi core maujood ho. */
-  })());
-});
-self.addEventListener('activate',e=>{
-  e.waitUntil((async()=>{
-    /* Sirf bohat purani caches saaf karo, pichli wali fallback rakho */
-    /* Malik 2026-12-26: purani tamam caches delete, warna purani script/link wapas aata tha.
-       Naya core precache ho chuka hai, is liye blank ka khatra nahi. */
-    const nc=await caches.open(C);const coreThere=await nc.match('./index.html');if(coreThere){const ks=(await caches.keys()).filter(k=>k.startsWith('sunnah-with-zohaib-')&&k!==C);await Promise.all(ks.map(k=>caches.delete(k)));}
-    await self.clients.claim();
-  })());
-});
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET')return;
-  const url=new URL(e.request.url);
-  const sameOrigin=url.origin===self.location.origin;
-  e.respondWith((async()=>{
-    const curCache=await caches.open(C);
-    /* Version wali file exact match: purani style.css?v=109 nayi v75 ko na roke.
-       Pehle ignoreSearch:true tha, is liye phone purani cached style deta raha. */
-    let cached=await curCache.match(e.request,{ignoreSearch:!url.search});
-    if(!cached&&e.request.mode==='navigate')cached=await caches.match('./index.html',{ignoreSearch:true});
-    const net=fetch(e.request,{cache:sameOrigin?'no-cache':'default'}).then(res=>{
-      if(res&&(res.ok||res.type==='opaque')){const copy=res.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});}
-      return res;
-    }).catch(()=>null);
-    /* Navigation: online ho to fresh index pehle (2.5s timeout), warna cache.
-       Cache-first index ki wajah se phone purane kharab version par atka rehta tha. */
-    const isCore=/\/(index\.html|script\.js|style\.css|fonts\.css|data\.js|translations\.js|extra-data\.js|prayer\.js|add-tools\.js|upgrade\.js|upgrade\.css|add-worship\.js|add-content-dec28\.js|add-general\.js|add-hadith\.js|dedupe\.js|dedupe2\.js|islam-expand\.js|languages\.js|quran-full(-[1-7])?\.js)$/.test(url.pathname);
-    if((e.request.mode==='navigate'||isCore)&&cached){
-      const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),6000))]);
-      if(fresh&&fresh.ok)return fresh;
-      return cached;
-    }
-    if(cached){net.catch(()=>{});return cached;}
-    const res=await net;
-    if(res)return res;
+const C='sunnah-with-zohaib-v110';
+const CORE=['./', './index.html', './fonts.css?v=110', './style.css?v=110', './upgrade.css?v=110', './data.js?v=110', './translations.js?v=110', './extra-data.js?v=110', './prayer.js?v=110', './script.js?v=110', './add-tools.js?v=110', './upgrade.js?v=110', './noor.js?v=110', './add-general.js?v=110', './add-worship.js?v=110', './add-content-dec28.js?v=110', './islam-expand.js?v=110', './add-hadith.js?v=110', './dedupe.js?v=110', './dedupe2.js?v=110', './languages.js?v=110', './quran-full-1.js?v=110', './quran-full-2.js?v=110', './quran-full-3.js?v=110', './quran-full-4.js?v=110', './quran-full-5.js?v=110', './quran-full-6.js?v=110', './quran-full-7.js?v=110', './manifest.json'];
+const EXTRA=['./icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png', 'https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2', 'https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&display=swap'];
+async function putRetry(c,u){for(let i=0;i<3;i++){try{const r=await fetch(u,{cache:'reload'});if(r&&(r.ok||r.type==='opaque')){await c.put(u,r);return true;}}catch(e){}await new Promise(r=>setTimeout(r,600*(i+1)));}return false;}
+self.addEventListener('install',e=>{e.waitUntil((async()=>{const c=await caches.open(C);
+  /* Core pehle, ek ek karke retry ke saath: ek file fail ho to baqi phir bhi cache hon */
+  for(const u of CORE) await putRetry(c,u);
+  await Promise.allSettled(EXTRA.map(u=>putRetry(c,u)));
+  await self.skipWaiting();})());});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{const c=await caches.open(C);
+  /* Purani cache sirf tab delete ho jab nayi cache mein saari core files maujood hon,
+     warna purani mukammal cache offline fallback ke tor par rehne do */
+  let complete=true;for(const u of CORE){if(!await c.match(u,{ignoreSearch:true}))complete=false;}
+  if(complete){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith('sunnah-with-zohaib-')&&k!==C).map(k=>caches.delete(k)));}
+  await self.clients.claim();})());});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const url=new URL(e.request.url);
+  const same=url.origin===self.location.origin;
+  const fontHost=['fonts.googleapis.com','fonts.gstatic.com','cdn.jsdelivr.net','unpkg.com','cdnjs.cloudflare.com'].includes(url.hostname);
+  if(!same&&!fontHost)return;
+  e.respondWith((async()=>{const c=await caches.open(C);
+    /* ignoreSearch: file kisi bhi ?v= number se mangi jaye, cache wali mil jaye.
+       Yehi asal bug tha: lazy files purane number se mangi ja rahi theen. */
+    let cached=await c.match(e.request,{ignoreSearch:true});
+    if(!cached)cached=await caches.match(e.request,{ignoreSearch:true});
+    const net=fetch(e.request,{cache:same?'no-cache':'default'}).then(r=>{if(r&&(r.ok||r.type==='opaque')){const cp=r.clone();c.put(e.request,cp).catch(()=>{});}return r;}).catch(()=>null);
+    if(e.request.mode==='navigate'||/\.(html|js|css)$/.test(url.pathname)){
+      if(cached){const fresh=await Promise.race([net,new Promise(r=>setTimeout(()=>r(null),4000))]);return (fresh&&fresh.ok)?fresh:cached;}
+      const r=await net;if(r)return r;
+    }else if(cached){net.catch(()=>{});return cached;}
+    else{const r=await net;if(r)return r;}
     if(e.request.mode==='navigate')return (await caches.match('./index.html',{ignoreSearch:true}))||(await caches.match('./',{ignoreSearch:true}))||Response.error();
-    return Response.error();
-  })());
-});
-
+    return Response.error();})());});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
