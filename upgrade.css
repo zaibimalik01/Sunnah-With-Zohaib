@@ -1,0 +1,38 @@
+/* Sunnah With Zohaib — professional upgrade v96 (additive only) */
+:root{--swz-ar-scale:1;--swz-tr-scale:1}
+.arabic{font-size:calc(1.65rem*var(--swz-ar-scale))!important}
+.card .urdu{font-size:calc(1.08rem*var(--swz-tr-scale))}
+:focus-visible{outline:3px solid #c9a227;outline-offset:2px;border-radius:8px}
+.skip-link{position:fixed;top:-60px;left:12px;z-index:300;background:#0b3d2e;color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;transition:top .2s}
+.skip-link:focus{top:0}
+#swzOffline{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;z-index:150;background:#0b3d2e;color:#fdf8ec;padding:9px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(11,61,46,.35);display:none}
+#swzOffline.show{display:block}
+.upg-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 4px}
+.upg-tile{min-height:74px;border:1px solid rgba(184,134,11,.5);background:#fffdf5;color:#0b3d2e;border-radius:18px;padding:10px 4px;font-weight:800;font-size:.82rem;cursor:pointer;box-shadow:0 6px 16px rgba(11,61,46,.1)}
+.upg-tile span{display:block;font-size:1.45rem;margin-bottom:4px}
+body.dark .upg-tile{background:#123c2e;color:#fdf8ec}
+.upg-box{background:#fffdf5;border:1px solid rgba(184,134,11,.45);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 8px 22px rgba(11,61,46,.1)}
+body.dark .upg-box{background:#0f3528;color:#fdf8ec}
+.upg-box h3{margin:0 0 8px;color:#0b6b4a}
+body.dark .upg-box h3{color:#f6d365}
+.upg-input{width:100%;box-sizing:border-box;min-height:48px;border:1px solid rgba(184,134,11,.6);border-radius:14px;padding:10px 14px;font-size:1rem;background:#fff;color:#1d3a2f}
+.upg-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.upg-chip{min-height:40px;border:1px solid rgba(184,134,11,.6);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
+.upg-chip.active{background:#0b6b4a;color:#fff}
+.upg-result{display:block;width:100%;text-align:start;background:transparent;border:0;border-bottom:1px solid rgba(184,134,11,.3);padding:12px 4px;cursor:pointer;color:inherit;font-size:1rem}
+.upg-result small{display:block;opacity:.75;margin-top:3px}
+.upg-result mark{background:#f6d365;color:#0b3d2e;border-radius:3px;padding:0 2px}
+.upg-btn{min-height:46px;border:0;border-radius:999px;background:#0b6b4a;color:#fff;font-weight:800;padding:10px 20px;cursor:pointer;margin:4px 4px 4px 0}
+.upg-btn.gold{background:#c9a227;color:#0b3d2e}
+.upg-btn.danger{background:#b3261e}
+.upg-opt{display:block;width:100%;text-align:start;min-height:50px;margin:8px 0;border:1px solid rgba(184,134,11,.6);background:transparent;color:inherit;border-radius:14px;padding:12px 14px;font-size:1rem;cursor:pointer}
+.upg-opt.right{background:#dff3e4;border-color:#0b6b4a}
+.upg-opt.wrong{background:#fde3e1;border-color:#b3261e}
+.upg-note{width:100%;box-sizing:border-box;border:1px solid rgba(184,134,11,.5);border-radius:12px;padding:9px 12px;margin-top:8px;font-family:inherit;background:#fff;color:#1d3a2f}
+.upg-set{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(184,134,11,.25)}
+.upg-set input[type=range]{width:150px;accent-color:#0b6b4a}
+.drawer-upg{padding:10px 14px}
+.drawer-upg h4{margin:6px 0 8px;color:#b8860b;font-size:.85rem;letter-spacing:.06em}
+.drawer-upg button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;background:transparent;border:0;color:inherit;font-size:1rem;font-weight:700;padding:8px 6px;cursor:pointer;text-align:start}
+@media(max-width:420px){.upg-row{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

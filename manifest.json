@@ -1,6 +1,6 @@
 {
   "name": "Sunnah With Zohaib",
-  "short_name": "Sunnah With Zohaib",
+  "short_name": "Sunnah Zohaib",
   "id": "/Sunnah-With-Zohaib/",
   "start_url": "/Sunnah-With-Zohaib/",
   "scope": "/Sunnah-With-Zohaib/",
@@ -32,5 +32,13 @@
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
+  ],
+  "description": "Your Islamic Knowledge Companion — complete Quran with translation and tafsir, Hadith, duas, adhkar, seerah, prayer times and qibla in 123 languages, free and offline. By Malik Zada.",
+  "lang": "ur",
+  "dir": "rtl",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
   ]
 }

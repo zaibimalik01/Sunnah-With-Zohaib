@@ -1,0 +1,259 @@
+/* Sunnah With Zohaib — professional upgrade v96 (additive only).
+   Audit 2026-12-29: existing search only searched folder items (no Quran
+   verses, filters, highlight, history); no personal library notes/backup;
+   no quiz; settings had no theme system/arabic size/storage; no offline
+   indicator. This file adds those without touching existing order/settings.
+   No religious text is invented: quiz facts carry references, search reads
+   only content already in the app (QuranEnc/HadeethEnc sourced). */
+(function(){
+'use strict';
+var VERSION='v96';
+var T={
+ur:{deep:'🔎 Gehri Talash',deepD:'Quran ki ayat, hadees, dua, seerat — sab mein talash karein',lib:'📚 Meri Library',libD:'Pasandeeda, notes aur backup',quiz:'❓ Islamic Quiz',quizD:'Hawale ke saath sawal jawab',adv:'⚙️ Mazeed Settings',advD:'Theme, Arabic size, storage',all:'Sab',quran:'Quran',hadith:'Hadees',duas:'Duayein',seerat:'Seerat/Tareekh',topics:'Mozu',searchPh:'Ayat, hadees ya dua likhein…',clear:'Saaf karein',history:'Pichli talash',noRes:'Koi natija nahi mila. Dusra lafz aazmayein.',results:'nataij',back:'← Wapis',notes:'Mera note',saveNote:'Note save karein',saved:'Save ho gaya ✓',export:'Backup download karein',import:'Backup wapis layein',clearData:'Mera data saaf karein',clearSure:'Pasandeeda, notes aur history saaf kar dein?',favEmpty:'Abhi koi pasandeeda nahi. Kisi dua/hadees par ❤️ dabayein.',recent:'Haal hi mein dekha',lastRead:'Aakhri parhi hui jagah',score:'Score',next:'Agla sawal',restart:'Dobara shuru karein',correct:'Durust! ✓',wrong:'Ghalat. Durust jawab: ',ref:'Hawala',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic harf ka size',trSize:'Tarjumay ka size',storage:'Offline storage',version:'Version',offline:'📴 Internet band hai — app offline chal rahi hai',online:'✓ Internet wapis aa gaya',libSearch:'Library mein talash…',quizDone:'Quiz mukammal!',of:'mein se',question:'Sawal'},
+en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
+ko:{deep:'🔎 깊은 검색',deepD:'꾸란 구절, 하디스, 두아, 시라 검색',lib:'📚 내 라이브러리',libD:'즐겨찾기, 메모, 백업',quiz:'❓ 이슬람 퀴즈',quizD:'출처가 있는 질문',adv:'⚙️ 추가 설정',advD:'테마, 아랍어 크기, 저장공간',all:'전체',quran:'꾸란',hadith:'하디스',duas:'두아',seerat:'시라/역사',topics:'주제',searchPh:'구절, 하디스 또는 두아 입력…',clear:'지우기',history:'최근 검색',noRes:'결과가 없습니다.',results:'개 결과',back:'← 뒤로',notes:'내 메모',saveNote:'메모 저장',saved:'저장됨 ✓',export:'백업 다운로드',import:'백업 복원',clearData:'내 데이터 지우기',clearSure:'즐겨찾기, 메모, 기록을 지울까요?',favEmpty:'즐겨찾기가 없습니다.',recent:'최근 본 항목',lastRead:'마지막 읽은 곳',score:'점수',next:'다음 질문',restart:'다시 시작',correct:'정답! ✓',wrong:'오답. 정답: ',ref:'출처',theme:'테마',light:'라이트',dark:'다크',system:'시스템',arSize:'아랍어 글자 크기',trSize:'번역 글자 크기',storage:'오프라인 저장공간',version:'버전',offline:'📴 오프라인입니다 — 앱은 계속 작동합니다',online:'✓ 온라인으로 돌아왔습니다',libSearch:'라이브러리 검색…',quizDone:'퀴즈 완료!',of:'/',question:'질문'}};
+function L(){try{return T[lang]||T.en;}catch(e){return T.en;}}
+function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function mainEl(){return document.getElementById('main');}
+function head(title,desc){return '<button class="back" id="upgBack">'+esc2(L().back)+'</button><div class="sec-head"><h2>'+esc2(title)+'</h2><p>'+esc2(desc)+'</p></div>';}
+function bindBack(){var b=document.getElementById('upgBack');if(b)b.onclick=function(){try{view='home';home();}catch(e){location.hash='';}};window.scrollTo(0,0);}
+
+/* ---------- preferences: theme system + font scales ---------- */
+function applyUpgradePrefs(){
+  var theme=localStorage.getItem('swz-theme')||'';
+  if(theme==='system'){var dark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;document.body.classList.toggle('dark',dark);}
+  else if(theme==='dark')document.body.classList.add('dark');
+  else if(theme==='light')document.body.classList.remove('dark');
+  document.documentElement.style.setProperty('--swz-ar-scale',localStorage.getItem('swz-ar-scale')||'1');
+  document.documentElement.style.setProperty('--swz-tr-scale',localStorage.getItem('swz-tr-scale')||'1');
+}
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyUpgradePrefs);
+
+/* ---------- offline indicator ---------- */
+function offlineBanner(){
+  var el=document.getElementById('swzOffline');
+  if(!el){el=document.createElement('div');el.id='swzOffline';el.setAttribute('role','status');document.body.appendChild(el);}
+  function show(msg,keep){el.textContent=msg;el.classList.add('show');if(!keep)setTimeout(function(){el.classList.remove('show');},3500);}
+  window.addEventListener('offline',function(){show(L().offline,true);});
+  window.addEventListener('online',function(){show(L().online,false);});
+  if(!navigator.onLine)show(L().offline,true);
+}
+
+/* ---------- deep search ---------- */
+var HADITH_KEYS=['bukhari','muslim','abudawud','tirmidhi','nasai','ibnmajah','ahmad','hadith','riyad'];
+var SEERAT_KEYS=['seerat','anbiya','ghazwaat','islamic-history','sahaba','history'];
+function catOf(k){if(HADITH_KEYS.some(function(x){return k.indexOf(x)>=0;}))return 'hadith';if(SEERAT_KEYS.some(function(x){return k.indexOf(x)>=0;}))return 'seerat';if(/dua|azkaar|munajat|subah|sham|namaz|zikr|darood/.test(k))return 'duas';return 'topics';}
+function highlight(text,q){var t=esc2(text);if(!q)return t;var i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0)return t;return t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);}
+function snippet(text,q){text=String(text||'');var i=text.toLowerCase().indexOf(q.toLowerCase());if(i<0)return text.slice(0,140);return (i>40?'…':'')+text.slice(Math.max(0,i-40),i+110)+'…';}
+function deepSearchView(){
+  var l=L(),m=mainEl();try{view='deepsearch';current=null;}catch(e){}
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
+  m.innerHTML=head(l.deep,l.deepD)+
+  '<div class="upg-box"><input class="upg-input" id="upgQ" type="search" placeholder="'+esc2(l.searchPh)+'" aria-label="'+esc2(l.deep)+'">'+
+  '<div class="upg-chips" id="upgCats">'+['all','quran','hadith','duas','seerat','topics'].map(function(c,i){return '<button class="upg-chip'+(i===0?' active':'')+'" data-c="'+c+'">'+esc2(l[c])+'</button>';}).join('')+'</div>'+
+  (hist.length?'<p><b>'+esc2(l.history)+':</b></p><div class="upg-chips">'+hist.map(function(h){return '<button class="upg-chip" data-h="'+esc2(h)+'">'+esc2(h)+'</button>';}).join('')+'</div>':'')+
+  '<button class="upg-btn gold" id="upgClear">'+esc2(l.clear)+'</button><div id="upgRes" aria-live="polite"></div></div>'+
+  '<p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>';
+  bindBack();
+  var cat='all',timer=null;
+  var inp=document.getElementById('upgQ'),box=document.getElementById('upgRes');
+  function run(){
+    var q=inp.value.trim();if(q.length<2){box.innerHTML='';return;}
+    var ql=q.toLowerCase(),hits=[];
+    try{
+      if(cat==='all'||cat==='quran'){
+        if(typeof SURAH_NAMES!=='undefined')SURAH_NAMES.forEach(function(sn,i){
+          if((sn[0]+' '+sn[1]+' '+sn[2]+' '+(i+1)).toLowerCase().indexOf(ql)>=0)
+            hits.push({cat:'quran',title:(i+1)+'. '+sn[1]+' — '+sn[0],sub:sn[3]+' ayat',go:function(){quranSurahView(i,0,'tafsir');}});
+        });
+        if(typeof QURAN_FULL!=='undefined'&&q.length>=3){
+          outer:for(var s=0;s<114;s++){var sura=QURAN_FULL[s];if(!sura)continue;
+            for(var a=0;a<sura.length;a++){var x=sura[a];var hay=(x[0]+' '+x[1]+' '+x[2]+' '+(x[3]||'')).toLowerCase();
+              if(hay.indexOf(ql)>=0){(function(s,a,x){hits.push({cat:'quran',title:'Quran '+(s+1)+':'+(a+1)+' — '+SURAH_NAMES[s][1],sub:snippet(x[2]||x[1],q),go:function(){quranSurahView(s,a,'tafsir');}});})(s,a,x);
+                if(hits.length>=60)break outer;}}}
+        }
+      }
+      if(cat!=='quran'&&typeof DATA!=='undefined'){
+        Object.keys(DATA).forEach(function(k){
+          if(cat!=='all'&&catOf(k)!==cat)return;
+          DATA[k].items.forEach(function(it,i){
+            var tr={};try{tr=trOf(k+':'+i)||{};}catch(e){}
+            var hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+(tr.ne||'')+' '+(tr.ue||'')+' '+(tr.nk||'')+' '+(tr.uk||'')).toLowerCase();
+            if(hay.indexOf(ql)>=0&&hits.length<80)
+              hits.push({cat:catOf(k),title:it.n||tr.ne||k,sub:fTitle(k)+' · '+snippet(it.u||tr.ue||it.a||'',q),go:(function(k){return function(){render(k);};})(k)});
+          });
+        });
+      }
+    }catch(e){}
+    box.innerHTML='<p><b>'+hits.length+' '+esc2(l.results)+'</b></p>'+(hits.length?hits.slice(0,60).map(function(h,i){
+      return '<button class="upg-result" data-i="'+i+'">'+highlight(h.title,q)+'<small>'+esc2(l[h.cat]||h.cat)+' · '+highlight(h.sub,q)+'</small></button>';}).join('')
+      :'<p class="empty-note">'+esc2(l.noRes)+'</p>');
+    box.querySelectorAll('.upg-result').forEach(function(b){b.onclick=function(){
+      var h2=[];try{h2=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
+      h2=[q].concat(h2.filter(function(x){return x!==q;})).slice(0,8);
+      localStorage.setItem('swz-search-hist',JSON.stringify(h2));
+      hits[+b.dataset.i].go();};});
+  }
+  inp.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,250);});
+  m.querySelectorAll('#upgCats .upg-chip').forEach(function(b){b.onclick=function(){
+    m.querySelectorAll('#upgCats .upg-chip').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');cat=b.dataset.c;run();};});
+  m.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){inp.value=b.dataset.h;run();};});
+  document.getElementById('upgClear').onclick=function(){inp.value='';box.innerHTML='';inp.focus();};
+  inp.focus();
+}
+
+/* ---------- personal library: favorites + notes + backup ---------- */
+function notes(){try{return JSON.parse(localStorage.getItem('swz-notes')||'{}');}catch(e){return{};}}
+function libraryView(){
+  var l=L(),m=mainEl();try{view='library';current=null;}catch(e){}
+  var ids=[];try{ids=[...favSet()].filter(function(id){return itemOf(id);});}catch(e){}
+  var nt=notes(),last=null,recent=[];
+  try{last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');}catch(e){}
+  try{recent=JSON.parse(localStorage.getItem('swz-recent')||'[]');}catch(e){}
+  m.innerHTML=head(l.lib,l.libD)+
+  '<div class="upg-box"><input class="upg-input" id="libQ" type="search" placeholder="'+esc2(l.libSearch)+'" aria-label="'+esc2(l.libSearch)+'">'+
+  (last?'<p><b>'+esc2(l.lastRead)+':</b> Quran '+(last.s+1)+':'+(last.a+1)+' <button class="upg-btn" id="libResume">▶</button></p>':'')+
+  (recent.length?'<p><b>'+esc2(l.recent)+':</b> '+recent.map(function(k){try{return esc2(fTitle(k));}catch(e){return esc2(k);}}).join(' · ')+'</p>':'')+
+  '<div id="libList">'+(ids.length?ids.map(function(id){
+      var k=id.split(':')[0],it=itemOf(id);
+      return '<div class="upg-libitem" data-text="'+esc2(((it.n||'')+' '+(it.u||'')+' '+(nt[id]||'')).toLowerCase())+'"><p class="search-folder">'+esc2(DATA[k].icon)+' '+esc2(fTitle(k))+'</p>'+cardHTML(k,it,+id.split(':')[1])+
+      '<textarea class="upg-note" data-note="'+esc2(id)+'" placeholder="'+esc2(l.notes)+'" rows="2">'+esc2(nt[id]||'')+'</textarea>'+
+      '<button class="upg-btn" data-savenote="'+esc2(id)+'">'+esc2(l.saveNote)+'</button> <span data-msg="'+esc2(id)+'"></span></div>';
+    }).join(''):'<p class="empty-note">'+esc2(l.favEmpty)+'</p>')+'</div>'+
+  '<hr><button class="upg-btn" id="libExport">'+esc2(l.export)+'</button>'+
+  '<label class="upg-btn gold" style="display:inline-block">'+esc2(l.import)+'<input type="file" id="libImport" accept="application/json" hidden></label>'+
+  '<button class="upg-btn danger" id="libClear">'+esc2(l.clearData)+'</button></div>';
+  bindBack();try{bindCards(m);}catch(e){}
+  var rb=document.getElementById('libResume');if(rb)rb.onclick=function(){quranSurahView(last.s,last.a,'tafsir');};
+  m.querySelectorAll('[data-savenote]').forEach(function(b){b.onclick=function(){
+    var id=b.dataset.savenote,ta=m.querySelector('[data-note="'+id+'"]'),n=notes();
+    if(ta.value.trim())n[id]=ta.value.trim();else delete n[id];
+    localStorage.setItem('swz-notes',JSON.stringify(n));
+    m.querySelector('[data-msg="'+id+'"]').textContent=l.saved;};});
+  document.getElementById('libQ').addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase();
+    m.querySelectorAll('.upg-libitem').forEach(function(el){el.style.display=!q||el.dataset.text.indexOf(q)>=0?'':'none';});});
+  document.getElementById('libExport').onclick=function(){
+    var data={app:'Sunnah With Zohaib',version:VERSION,exported:new Date().toISOString(),
+      favorites:JSON.parse(localStorage.getItem('swz-fav')||'[]'),notes:notes(),
+      searchHistory:JSON.parse(localStorage.getItem('swz-search-hist')||'[]'),
+      recent:JSON.parse(localStorage.getItem('swz-recent')||'[]'),
+      quranLast:JSON.parse(localStorage.getItem('swz-quran-last')||'null'),
+      language:localStorage.getItem('swz-sel-lang')||'ur'};
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+    a.download='sunnah-with-zohaib-backup.json';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);};
+  document.getElementById('libImport').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    f.text().then(function(txt){var d=JSON.parse(txt);
+      if(d.app!=='Sunnah With Zohaib')throw new Error('bad');
+      if(Array.isArray(d.favorites))localStorage.setItem('swz-fav',JSON.stringify(d.favorites));
+      if(d.notes)localStorage.setItem('swz-notes',JSON.stringify(d.notes));
+      if(Array.isArray(d.searchHistory))localStorage.setItem('swz-search-hist',JSON.stringify(d.searchHistory));
+      if(Array.isArray(d.recent))localStorage.setItem('swz-recent',JSON.stringify(d.recent));
+      if(d.quranLast)localStorage.setItem('swz-quran-last',JSON.stringify(d.quranLast));
+      libraryView();}).catch(function(){alert(l.noRes);});});
+  document.getElementById('libClear').onclick=function(){
+    if(!confirm(l.clearSure))return;
+    ['swz-fav','swz-notes','swz-search-hist','swz-recent','swz-quran-last','swz-last-folder'].forEach(function(k){localStorage.removeItem(k);});
+    libraryView();};
+}
+
+/* ---------- quiz: verified facts with references only ---------- */
+var QUIZ=[
+{cat:'Quran',ur:{q:'Quran ki pehli surat kaun si hai?',o:['Surah Al-Fatiha','Surah Al-Baqarah','Surah Ya-Sin','Surah Al-Ikhlas'],e:'Quran ki pehli surat Al-Fatiha hai, 7 ayat.'},en:{q:'What is the first surah of the Quran?',o:['Surah Al-Fatiha','Surah Al-Baqarah','Surah Ya-Sin','Surah Al-Ikhlas'],e:'The first surah is Al-Fatiha, with 7 verses.'},a:0,ref:'Quran 1:1-7'},
+{cat:'Quran',ur:{q:'Quran ki sab se lambi surat kaun si hai?',o:['Surah Aal-e-Imran','Surah Al-Baqarah','Surah An-Nisa','Surah Al-Kahf'],e:'Al-Baqarah sab se lambi hai, 286 ayat.'},en:{q:'What is the longest surah of the Quran?',o:['Surah Aal-e-Imran','Surah Al-Baqarah','Surah An-Nisa','Surah Al-Kahf'],e:'Al-Baqarah is the longest, with 286 verses.'},a:1,ref:'Quran 2:1-286'},
+{cat:'Quran',ur:{q:'Pehli wahi ka pehla lafz kya tha?',o:['Alhamdu','Iqra','Qul','Tabarak'],e:'Pehli wahi "Iqra" se shuru hui.'},en:{q:'What was the first word of the first revelation?',o:['Alhamdu','Iqra','Qul','Tabarak'],e:'The first revelation began with "Iqra" (Read).'},a:1,ref:'Quran 96:1'},
+{cat:'Quran',ur:{q:'Ramadan ke rozon ka hukm kis ayat mein hai?',o:['2:183','2:255','36:1','112:1'],e:'"Tum par rozay farz kiye gaye" — 2:183.'},en:{q:'Which verse commands fasting in Ramadan?',o:['2:183','2:255','36:1','112:1'],e:'"Fasting is prescribed for you" — 2:183.'},a:0,ref:'Quran 2:183'},
+{cat:'Hadith',ur:{q:'Islam ke kitne arkaan (buniyadein) hain?',o:['3','4','5','7'],e:'Islam paanch cheezon par qaim hai.'},en:{q:'How many pillars is Islam built upon?',o:['3','4','5','7'],e:'Islam is built upon five things.'},a:2,ref:'Sahih al-Bukhari 8 · Sahih Muslim 16'},
+{cat:'Hadith',ur:{q:'"Aamaal ka daromadar niyyaton par hai" — ye hadees kis kitab ki pehli hadees hai?',o:['Sahih Muslim','Sahih al-Bukhari','Sunan Abi Dawud','Jami at-Tirmidhi'],e:'Ye Sahih al-Bukhari ki pehli hadees hai.'},en:{q:'"Actions are but by intentions" is the first hadith of which book?',o:['Sahih Muslim','Sahih al-Bukhari','Sunan Abi Dawud','Jami at-Tirmidhi'],e:'It is the first hadith of Sahih al-Bukhari.'},a:1,ref:'Sahih al-Bukhari 1'},
+{cat:'Seerah',ur:{q:'Nabi ﷺ ne Makkah se hijrat karke kis sheher tashreef laye?',o:['Taif','Madinah','Khaibar','Tabuk'],e:'Hijrat Madinah ki taraf hui, wahi se Hijri saal shuru hua.'},en:{q:'To which city did the Prophet ﷺ migrate from Makkah?',o:['Taif','Madinah','Khaybar','Tabuk'],e:'The migration was to Madinah, starting the Hijri calendar.'},a:1,ref:'Sahih al-Bukhari 3906 (Hijrah)'},
+{cat:'Seerah',ur:{q:'Ghazwa-e-Badr kis Hijri saal mein hua?',o:['1 Hijri','2 Hijri','3 Hijri','5 Hijri'],e:'Badr Ramadan 2 Hijri mein hua.'},en:{q:'In which Hijri year was the Battle of Badr?',o:['1 AH','2 AH','3 AH','5 AH'],e:'Badr took place in Ramadan, 2 AH.'},a:1,ref:'Quran 3:123 · Seerah (Ibn Hisham)'},
+{cat:'Quran',ur:{q:'Ayat al-Kursi kis surat mein hai?',o:['Surah Al-Baqarah','Surah Al-Mulk','Surah Al-Kahf','Surah Ar-Rahman'],e:'Ayat al-Kursi 2:255 hai.'},en:{q:'In which surah is Ayat al-Kursi?',o:['Surah Al-Baqarah','Surah Al-Mulk','Surah Al-Kahf','Surah Ar-Rahman'],e:'Ayat al-Kursi is verse 2:255.'},a:0,ref:'Quran 2:255'},
+{cat:'Hadith',ur:{q:'Qibla Makkah ki taraf badalne ka hukm kis surat mein aaya?',o:['Surah Al-Baqarah','Surah Al-Anfal','Surah At-Tawbah','Surah Al-Hajj'],e:'"Apna rukh Masjid al-Haram ki taraf pher lo" — 2:144.'},en:{q:'Which surah contains the command to face Makkah in prayer?',o:['Surah Al-Baqarah','Surah Al-Anfal','Surah At-Tawbah','Surah Al-Hajj'],e:'"Turn your face toward al-Masjid al-Haram" — 2:144.'},a:0,ref:'Quran 2:144'}];
+function quizView(){
+  var l=L(),m=mainEl();try{view='quiz';current=null;}catch(e){}
+  var order=QUIZ.map(function(_,i){return i;}).sort(function(){return Math.random()-0.5;});
+  var pos=0,score=0,answered=false;
+  function show(){
+    if(pos>=order.length){
+      var best=+localStorage.getItem('swz-quiz-best')||0;
+      if(score>best)localStorage.setItem('swz-quiz-best',score);
+      m.innerHTML=head(l.quiz,l.quizD)+'<div class="upg-box"><h3>🎉 '+esc2(l.quizDone)+'</h3><p><b>'+esc2(l.score)+': '+score+' '+esc2(l.of)+' '+order.length+'</b></p><button class="upg-btn" id="quizAgain">'+esc2(l.restart)+'</button></div>';
+      bindBack();document.getElementById('quizAgain').onclick=quizView;return;
+    }
+    var item=QUIZ[order[pos]],txt=item[lang]||item.en;answered=false;
+    m.innerHTML=head(l.quiz,l.quizD)+'<div class="upg-box"><p><b>'+esc2(l.question)+' '+(pos+1)+' '+esc2(l.of)+' '+order.length+'</b> · '+esc2(item.cat)+' · '+esc2(l.score)+': '+score+'</p><h3>'+esc2(txt.q)+'</h3>'+
+    txt.o.map(function(o,i){return '<button class="upg-opt" data-i="'+i+'">'+esc2(o)+'</button>';}).join('')+
+    '<div id="quizFb" aria-live="polite"></div></div>';
+    bindBack();
+    m.querySelectorAll('.upg-opt').forEach(function(b){b.onclick=function(){
+      if(answered)return;answered=true;var i=+b.dataset.i,right=i===item.a;
+      if(right)score++;
+      m.querySelectorAll('.upg-opt').forEach(function(x,j){x.classList.toggle('right',j===item.a);x.classList.toggle('wrong',j===i&&!right);});
+      document.getElementById('quizFb').innerHTML='<p><b>'+esc2(right?l.correct:l.wrong+txt.o[item.a])+'</b></p><p>'+esc2(txt.e)+'</p><p><small>'+esc2(l.ref)+': '+esc2(item.ref)+'</small></p><button class="upg-btn" id="quizNext">'+esc2(l.next)+'</button>';
+      document.getElementById('quizNext').onclick=function(){pos++;show();};};});
+  }
+  show();
+}
+
+/* ---------- advanced settings ---------- */
+function advSettingsView(){
+  var l=L(),m=mainEl();try{view='advsettings';current=null;}catch(e){}
+  var theme=localStorage.getItem('swz-theme')||'system';
+  m.innerHTML=head(l.adv,l.advD)+'<div class="upg-box">'+
+  '<div class="upg-set"><span>'+esc2(l.theme)+'</span><span>'+['light','dark','system'].map(function(x){
+    return '<button class="upg-chip'+(theme===x?' active':'')+'" data-theme="'+x+'">'+esc2(l[x])+'</button>';}).join(' ')+'</span></div>'+
+  '<div class="upg-set"><span>'+esc2(l.arSize)+'</span><input type="range" id="arScale" min="0.8" max="1.6" step="0.1" value="'+(localStorage.getItem('swz-ar-scale')||'1')+'" aria-label="'+esc2(l.arSize)+'"></div>'+
+  '<div class="upg-set"><span>'+esc2(l.trSize)+'</span><input type="range" id="trScale" min="0.8" max="1.5" step="0.1" value="'+(localStorage.getItem('swz-tr-scale')||'1')+'" aria-label="'+esc2(l.trSize)+'"></div>'+
+  '<div class="upg-set"><span>'+esc2(l.storage)+'</span><b id="upgStorage">…</b></div>'+
+  '<div class="upg-set"><span>'+esc2(l.version)+'</span><b>Sunnah With Zohaib '+VERSION+' · Malik Zada</b></div>'+
+  '<p><button class="upg-btn" id="advLib">'+esc2(l.lib)+'</button></p></div>';
+  bindBack();
+  m.querySelectorAll('[data-theme]').forEach(function(b){b.onclick=function(){
+    localStorage.setItem('swz-theme',b.dataset.theme);
+    if(b.dataset.theme==='dark')localStorage.setItem('swz-dark','1');
+    if(b.dataset.theme==='light')localStorage.setItem('swz-dark','0');
+    applyUpgradePrefs();advSettingsView();};});
+  document.getElementById('arScale').addEventListener('input',function(e){localStorage.setItem('swz-ar-scale',e.target.value);applyUpgradePrefs();});
+  document.getElementById('trScale').addEventListener('input',function(e){localStorage.setItem('swz-tr-scale',e.target.value);applyUpgradePrefs();});
+  document.getElementById('advLib').onclick=libraryView;
+  var st=document.getElementById('upgStorage');
+  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){
+    st.textContent=Math.round((e.usage||0)/1048576*10)/10+' MB / '+Math.round((e.quota||0)/1048576)+' MB';}).catch(function(){st.textContent='—';});
+  else st.textContent='—';
+}
+
+/* ---------- entry points: drawer section + homepage tiles ---------- */
+var VIEWS={deep:deepSearchView,lib:libraryView,quiz:quizView,adv:advSettingsView};
+function injectDrawer(){
+  var box=document.getElementById('drawerItems');if(!box||box.querySelector('.drawer-upg'))return;
+  var l=L(),sec=document.createElement('div');sec.className='drawer-upg';
+  sec.innerHTML='<h4>✦ Sunnah With Zohaib</h4>'+Object.keys(VIEWS).map(function(k){
+    return '<button data-upg="'+k+'">'+esc2(l[k])+'</button>';}).join('');
+  box.appendChild(sec);
+  sec.querySelectorAll('[data-upg]').forEach(function(b){b.onclick=function(){
+    try{closeDrawer();}catch(e){}VIEWS[b.dataset.upg]();};});
+}
+function injectHome(){
+  var bar=document.querySelector('#main .searchbar');if(!bar||document.querySelector('.upg-row'))return;
+  var l=L(),row=document.createElement('div');row.className='upg-row';
+  row.innerHTML=Object.keys(VIEWS).map(function(k){
+    var parts=l[k].split(' ');return '<button class="upg-tile" data-upg="'+k+'"><span>'+esc2(parts[0])+'</span>'+esc2(parts.slice(1).join(' '))+'</button>';}).join('');
+  bar.parentNode.insertBefore(row,bar.nextSibling);
+  row.querySelectorAll('[data-upg]').forEach(function(b){b.onclick=function(){VIEWS[b.dataset.upg]();};});
+}
+function init(){
+  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();
+  var mo=new MutationObserver(function(){injectDrawer();injectHome();});
+  mo.observe(document.body,{childList:true,subtree:true});
+  /* skip link for keyboard/screen-reader users */
+  if(!document.querySelector('.skip-link')){
+    var a=document.createElement('a');a.className='skip-link';a.href='#main';a.textContent='Skip to content';
+    document.body.insertBefore(a,document.body.firstChild);}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.SWZUpgrade={version:VERSION,deepSearch:deepSearchView,library:libraryView,quiz:quizView,settings:advSettingsView};
+})();
