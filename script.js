@@ -1400,62 +1400,80 @@ function buildBottomNav(){
 const PARA_NAMES=['Alif Lam Meem','Sayaqool','Tilkar Rusul','Lan Tanalu','Wal Mohsanat','La Yuhibbullah','Wa Iza Samiu','Wa Lau Annana','Qalal Malao',"Wa'lamu",'Yatazeroon',"Wa Mamin Da'abat","Wa Ma Ubarri'u",'Rubama','Subhanallazi','Qal Alam','Iqtaraba','Qad Aflaha','Wa Qalallazina','Amman Khalaq','Utlu Ma Oohi','Wa Man Yaqnut','Wa Mali','Faman Azlam','Ilaihi Yurad','Ha Meem','Qala Fama Khatbukum','Qad Sami Allah','Tabarakallazi','Amma Yatasa\'aloon'];
 const PARA_START=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
 const QTXT={
- ur:{surah:'سورۃ کے حساب سے',para:'پارے کے حساب سے',ayat:'آیات',paraWord:'پارہ',search:'سورۃ تلاش کریں…',src:'ماخذ: QuranEnc.com — اردو ترجمہ محمد جوناگڑھی v1.1.3، حواشی سمیت۔ آسان ترجمہ (مفتی تقی عثمانی) کی اشاعت کی اجازت ملنے پر شامل کیا جائے گا۔',last:'آخری پڑھی ہوئی جگہ',ramadanCal:'🌙 رمضان کیلنڈر — سحری و افطار',sehriEnd:'سحری ختم (فجر)',iftar:'افطار (مغرب)',day:'رمضان',note:'اوقات آپ کی location کے حساب سے ہیں۔ سحری فجر سے پہلے ختم کریں، افطار مغرب پر ہے۔ چاند کی رویت سے تاریخ ایک دن آگے پیچھے ہو سکتی ہے، ترتیبات میں ہجری درستگی موجود ہے۔'},
- en:{surah:'By Surah',para:'By Para (Juz)',ayat:'ayat',paraWord:'Para',search:'Search surah…',src:'Source: QuranEnc.com — English Rowwad v1.0.22, with footnotes. Aasan Tarjuma (Mufti Taqi Usmani) will be added when publication permission is received.',last:'Last read',ramadanCal:'🌙 Ramadan Calendar — Sehri & Iftar',sehriEnd:'Sehri ends (Fajr)',iftar:'Iftar (Maghrib)',day:'Ramadan',note:'Times are for your location. Finish sehri before Fajr; iftar is at Maghrib. Moon sighting may shift dates by a day; Hijri adjustment is in Settings.'},
- ko:{surah:'수라별',para:'파라(주즈)별',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11 (수라 14–35는 Hamed Choi 번역), 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
-function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
+ ur:{surah:'سورۃ کے حساب سے',para:'پارے کے حساب سے',tafsir:'ترجمہ اور تفسیر',tafsirWord:'تفسیر',onlyTr:'صرف ترجمہ',onlyAr:'صرف عربی',ayat:'آیات',paraWord:'پارہ',search:'سورۃ تلاش کریں…',src:'ماخذ: QuranEnc.com — اردو ترجمہ محمد جوناگڑھی v1.1.3، حواشی سمیت۔ آسان ترجمہ (مفتی تقی عثمانی) کی اشاعت کی اجازت ملنے پر شامل کیا جائے گا۔',last:'آخری پڑھی ہوئی جگہ',ramadanCal:'🌙 رمضان کیلنڈر — سحری و افطار',sehriEnd:'سحری ختم (فجر)',iftar:'افطار (مغرب)',day:'رمضان',note:'اوقات آپ کی location کے حساب سے ہیں۔ سحری فجر سے پہلے ختم کریں، افطار مغرب پر ہے۔ چاند کی رویت سے تاریخ ایک دن آگے پیچھے ہو سکتی ہے، ترتیبات میں ہجری درستگی موجود ہے۔'},
+ en:{surah:'By Surah',para:'By Para (Juz)',tafsir:'Translation & Tafsir',tafsirWord:'Tafsir',onlyTr:'Translation only',onlyAr:'Arabic only',ayat:'ayat',paraWord:'Para',search:'Search surah…',src:'Source: QuranEnc.com — English Rowwad v1.0.22, with footnotes. Aasan Tarjuma (Mufti Taqi Usmani) will be added when publication permission is received.',last:'Last read',ramadanCal:'🌙 Ramadan Calendar — Sehri & Iftar',sehriEnd:'Sehri ends (Fajr)',iftar:'Iftar (Maghrib)',day:'Ramadan',note:'Times are for your location. Finish sehri before Fajr; iftar is at Maghrib. Moon sighting may shift dates by a day; Hijri adjustment is in Settings.'},
+ ko:{surah:'수라별',para:'파라(주즈)별',tafsir:'번역과 해설',tafsirWord:'해설',onlyTr:'번역만',onlyAr:'아랍어만',ayat:'아야',paraWord:'파라',search:'수라 검색…',src:'출처: QuranEnc.com — 한국어 Rowwad v1.0.11 (수라 14–35는 Hamed Choi 번역), 각주 포함.',last:'마지막 읽은 곳',ramadanCal:'🌙 라마단 달력 — 세흐리와 이프타르',sehriEnd:'세흐리 종료 (파즈르)',iftar:'이프타르 (마그립)',day:'라마단',note:'시간은 내 위치 기준입니다. 세흐리는 파즈르 전에 마치고, 이프타르는 마그립입니다.'}};
+function qtxt(){if(isBaseLang())return QTXT[lang];const u=uiPack();return Object.assign({},QTXT.en,{surah:u.bySurah||'By Surah',para:u.byPara||'By Para (Juz)',tafsir:(u.translation||'Translation')+' & Tafsir',ayat:u.ayat||'ayat',paraWord:u.para||'Para',last:u.lastRead||'Last read',ramadanCal:'🌙 '+(u.ramadanCalendar||'Ramadan Calendar'),sehriEnd:u.sehri||'Sehri ends (Fajr)',iftar:u.iftar||'Iftar (Maghrib)',src:'Source: QuranEnc.com — '+qkey()[1]+', with footnotes.'});}
 function quranListView(mode){
   if(!isBaseLang()&&langInfo()[4])downloadQuranPack();
   view='home';current='quranfull';mode=mode||'surah';
   const q=qtxt(),last=JSON.parse(localStorage.getItem('swz-quran-last')||'null');
   let list='';
-  if(mode==='surah'){
-    list=SURAH_NAMES.map((s,i)=>`<button class="folder" data-surah="${i}"><span class="ficon">📖</span><b>${i+1}. ${esc(lang==='ur'?'سورۃ '+s[0]:s[lang==='en'?1:2])}</b><small>${s[3]} ${q.ayat}</small></button>`).join('');
+  if(mode==='para'){
+    list=PARA_NAMES.map((n,i)=>{const st=PARA_START[i];return `<button class="folder" data-para="${i}"><span class="ficon">📗</span><b>${q.paraWord} ${i+1} — ${esc(n)}</b><small>${esc(SURAH_NAMES[st[0]-1][lang==='ur'?0:lang==='en'?1:2])} ${st[1]} · ${q.onlyAr||'Arabic only'}</small></button>`}).join('');
   }else{
-    list=PARA_NAMES.map((n,i)=>{const st=PARA_START[i];return `<button class="folder" data-para="${i}"><span class="ficon">📗</span><b>${q.paraWord} ${i+1} — ${esc(n)}</b><small>${esc(SURAH_NAMES[st[0]-1][lang==='ur'?0:lang==='en'?1:2])} ${st[1]}</small></button>`}).join('');
+    list=SURAH_NAMES.map((sn,i)=>`<button class="folder" data-surah="${i}"><span class="ficon">${mode==='tafsir'?'📚':'📖'}</span><b>${i+1}. ${esc(lang==='ur'?'سورۃ '+sn[0]:sn[lang==='en'?1:2])}</b><small>${sn[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyTr||'Translation only')}</small></button>`).join('');
   }
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
   <div class="sec-head"><h2>📖 ${esc(fTitle('quranfull'))}</h2><p>${esc(fDesc('quranfull'))}</p></div>
   ${last?`<button class="aaj-main" id="qLast">▶ ${q.last}: ${last.s+1}:${last.a+1}</button>`:''}
-  <div class="cats"><button class="cat ${mode==='surah'?'active':''}" id="qModeSurah">${q.surah}</button><button class="cat ${mode==='para'?'active':''}" id="qModePara">${q.para}</button></div>
+  <div class="cats"><button class="cat ${mode==='surah'?'active':''}" id="qModeSurah">${q.surah}</button><button class="cat ${mode==='para'?'active':''}" id="qModePara">${q.para}</button><button class="cat ${mode==='tafsir'?'active':''}" id="qModeTafsir">${q.tafsir}</button></div>
   <div class="folders">${list}</div>
   <p class="place-note">${q.src}</p>
   <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>`;
   document.getElementById('back').onclick=()=>{if(history.state&&history.state.folder==='quranfull')history.back();else home('quranfull');};
   document.getElementById('qModeSurah').onclick=()=>quranListView('surah');
   document.getElementById('qModePara').onclick=()=>quranListView('para');
-  const lb=document.getElementById('qLast');if(lb)lb.onclick=()=>quranSurahView(last.s,last.a);
-  main.querySelectorAll('[data-surah]').forEach(b=>b.onclick=()=>quranSurahView(+b.dataset.surah,0));
+  document.getElementById('qModeTafsir').onclick=()=>quranListView('tafsir');
+  const lb=document.getElementById('qLast');if(lb)lb.onclick=()=>quranSurahView(last.s,last.a,'tafsir');
+  main.querySelectorAll('[data-surah]').forEach(b=>b.onclick=()=>quranSurahView(+b.dataset.surah,0,mode));
   main.querySelectorAll('[data-para]').forEach(b=>b.onclick=()=>quranParaView(+b.dataset.para));
   window.scrollTo(0,0);
 }
-function ayahHTML(s,a){
+/* Sir 2026-12-29: Quran ke teen folders —
+   1) Surah ke hisaab se: sirf tarjuma (selected language, na ho to
+      English label ke saath), tafsir nahi.
+   2) Para ke hisaab se: sirf Arabic zabar/zer/pesh, na tarjuma na tafsir.
+   3) Tarjuma aur Tafsir: ayat, phir tarjuma, phir tafsir (footnotes). */
+function ayahHTML(s,a,mode){
+  mode=mode||'tafsir';
   const x=QURAN_FULL[s][a],pack=QPACK[selLang+':'+s];
-  /* Malik 2026-12-28: jis language mein translation/tafseer na mile,
-     wahan English mein show ho, khaali na aaye. Arabic hamesha dikhe. */
+  if(mode==='para'){
+    return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
+  <p class="arabic">${esc(x[0])}</p></article>`;
+  }
   const own=pack&&pack[a]?pack[a]:null;
-  const tr=own||x[lang==='ur'?1:lang==='ko'?3:2];
+  const full=own||x[lang==='ur'?1:lang==='ko'?3:2];
   const fb=(!isBaseLang()&&!own)?' <small>(English)</small>':'';
+  const cut=full.indexOf('\n');
+  const tr=cut>=0?full.slice(0,cut):full;
+  const taf=cut>=0?full.slice(cut+1).trim():'';
+  const q=qtxt();
+  if(mode==='surah'){
+    return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
+  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p></article>`;
+  }
   return `<article class="card" id="ayah-${s}-${a}"><h3><span>${s+1}:${a+1}</span></h3>
   <p class="arabic">${esc(x[0])}</p>
-  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p></article>`;
+  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${t().tarjuma}${fb}</b> ${esc(tr)}</p>${taf?`
+  <p class="urdu" ${lang!=='ur'?'dir="ltr" style="text-align:left"':''}><b>${q.tafsirWord||'Tafsir'}${fb}:</b> ${esc(taf)}</p>`:''}</article>`;
 }
-function quranSurahView(s,focusA){if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA);});
+function quranSurahView(s,focusA,mode){mode=mode||'tafsir';if(!isBaseLang()&&langInfo()[4]&&!QPACK[selLang+':'+s])loadQuranSura(s).then(arr=>{if(arr&&current==='quranfull')quranSurahView(s,focusA,mode);});
   current='quranfull';const q=qtxt(),name=SURAH_NAMES[s];
   localStorage.setItem('swz-quran-last',JSON.stringify({s,a:focusA||0}));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>📖 ${s+1}. ${esc(lang==='ur'?'سورۃ '+name[0]:name[lang==='en'?1:2])}</h2><p>${name[3]} ${q.ayat}</p></div>
-  ${QURAN_FULL[s].map((_,a)=>ayahHTML(s,a)).join('')}
+  <div class="sec-head"><h2>${mode==='tafsir'?'📚':'📖'} ${s+1}. ${esc(lang==='ur'?'سورۃ '+name[0]:name[lang==='en'?1:2])}</h2><p>${name[3]} ${q.ayat} · ${mode==='tafsir'?q.tafsir:(q.onlyTr||'Translation only')}</p></div>
+  ${QURAN_FULL[s].map((_,a)=>ayahHTML(s,a,mode)).join('')}
   <div class="cats">${s>0?`<button class="cat" id="qPrev">← ${s}. ${esc(SURAH_NAMES[s-1][lang==='ur'?0:lang==='en'?1:2])}</button>`:''}${s<113?`<button class="cat" id="qNext">${s+2}. ${esc(SURAH_NAMES[s+1][lang==='ur'?0:lang==='en'?1:2])} →</button>`:''}</div>
-  <p class="place-note">${q.src}</p>`;
-  document.getElementById('back').onclick=()=>quranListView('surah');
+  <p class="place-note">${q.src}</p>
+  <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>`;
+  document.getElementById('back').onclick=()=>quranListView(mode);
   const pv=document.getElementById('qPrev'),nx=document.getElementById('qNext');
-  if(pv)pv.onclick=()=>quranSurahView(s-1,0);if(nx)nx.onclick=()=>quranSurahView(s+1,0);
+  if(pv)pv.onclick=()=>quranSurahView(s-1,0,mode);if(nx)nx.onclick=()=>quranSurahView(s+1,0,mode);
   if(focusA){const el=document.getElementById('ayah-'+s+'-'+focusA);if(el)el.scrollIntoView();}
   else window.scrollTo(0,0);
 }
 function quranParaView(p){
-  if(!isBaseLang()&&langInfo()[4]){const st0=PARA_START[p];for(let s0=st0[0]-1;s0<Math.min(st0[0]+6,114);s0++){if(!QPACK[selLang+':'+s0])loadQuranSura(s0).then(arr=>{if(arr&&current==='quranfull')quranParaView(p);});}}
   current='quranfull';const q=qtxt();
   const [ss,sa]=PARA_START[p];const end=p<29?PARA_START[p+1]:[115,1];
   let html='',count=0;
@@ -1464,12 +1482,13 @@ function quranParaView(p){
     const to=(end[0]===115||s<end[0]-1)?QURAN_FULL[s].length:end[1]-1;
     if(to<=from)continue;
     html+=`<div class="sec-head"><h2>${s+1}. ${esc(lang==='ur'?'سورۃ '+SURAH_NAMES[s][0]:SURAH_NAMES[s][lang==='en'?1:2])}</h2></div>`;
-    for(let a=from;a<to;a++){html+=ayahHTML(s,a);count++;}
+    for(let a=from;a<to;a++){html+=ayahHTML(s,a,'para');count++;}
   }
   localStorage.setItem('swz-quran-last',JSON.stringify({s:ss-1,a:sa-1}));
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>📗 ${q.paraWord} ${p+1} — ${esc(PARA_NAMES[p])}</h2><p>${count} ${q.ayat}</p></div>
-  ${html}<p class="place-note">${q.src}</p>`;
+  <div class="sec-head"><h2>📗 ${q.paraWord} ${p+1} — ${esc(PARA_NAMES[p])}</h2><p>${count} ${q.ayat} · ${q.onlyAr||'Arabic only'}</p></div>
+  ${html}<p class="place-note">${q.src}</p>
+  <p class="partner">Content from IslamHouse.com, QuranEnc.com and HadeethEnc.com</p>`;
   document.getElementById('back').onclick=()=>quranListView('para');
   window.scrollTo(0,0);
 }
