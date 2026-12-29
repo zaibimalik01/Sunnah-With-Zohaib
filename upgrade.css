@@ -38,3 +38,5 @@ body.dark .upg-box h3{color:#f6d365}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .ayat-actions{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:10px}.ayat-btn{border:1px solid rgba(184,134,11,.6);background:#fffdf5;color:#0b6b4a;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;min-height:40px}.ayat-src{width:100%;color:#6b5a2a;font-size:.72rem}.mail-unsub{font-size:.8rem;line-height:1.7;opacity:.9}.mail-unsub a{color:inherit;font-weight:700}
+
+.home-search-tools{margin:2px 0 6px}.home-search-tools .upg-chips{margin:6px 0}.home-search-tools small{align-self:center}

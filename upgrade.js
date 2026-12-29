@@ -7,10 +7,10 @@
    only content already in the app (QuranEnc/HadeethEnc sourced). */
 (function(){
 'use strict';
-var VERSION='v99';
+var VERSION='v100';
 var T={
-ur:{deep:'🔎 Gehri Talash',deepD:'Quran ki ayat, hadees, dua, seerat — sab mein talash karein',lib:'📚 Meri Library',libD:'Pasandeeda, notes aur backup',quiz:'❓ Islamic Quiz',quizD:'Hawale ke saath sawal jawab',adv:'⚙️ Mazeed Settings',advD:'Theme, Arabic size, storage',all:'Sab',quran:'Quran',hadith:'Hadees',duas:'Duayein',seerat:'Seerat/Tareekh',topics:'Mozu',searchPh:'Ayat, hadees ya dua likhein…',clear:'Saaf karein',history:'Pichli talash',noRes:'Koi natija nahi mila. Dusra lafz aazmayein.',results:'nataij',back:'← Wapis',notes:'Mera note',saveNote:'Note save karein',saved:'Save ho gaya ✓',export:'Backup download karein',import:'Backup wapis layein',clearData:'Mera data saaf karein',clearSure:'Pasandeeda, notes aur history saaf kar dein?',favEmpty:'Abhi koi pasandeeda nahi. Kisi dua/hadees par ❤️ dabayein.',recent:'Haal hi mein dekha',lastRead:'Aakhri parhi hui jagah',score:'Score',next:'Agla sawal',restart:'Dobara shuru karein',correct:'Durust! ✓',wrong:'Ghalat. Durust jawab: ',ref:'Hawala',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic harf ka size',trSize:'Tarjumay ka size',storage:'Offline storage',version:'Version',offline:'📴 Internet band hai — app offline chal rahi hai',online:'✓ Internet wapis aa gaya',libSearch:'Library mein talash…',quizDone:'Quiz mukammal!',of:'mein se',question:'Sawal'},
-en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
+ur:{deep:'🔎 Gehri Talash',deepD:'Quran ki ayat, hadees, dua, seerat — sab mein talash karein',lib:'📚 Meri Library',libD:'Pasandeeda, notes aur backup',quiz:'❓ Islamic Quiz',quizD:'Hawale ke saath sawal jawab',adv:'⚙️ Mazeed Settings',advD:'Theme, Arabic size, storage',all:'Sab',quran:'Quran',hadith:'Hadees',duas:'Duayein',seerat:'Seerat/Tareekh',topics:'Mozu',searchPh:'Surah, ayat, hadees ya dua likhein…',clear:'Saaf karein',history:'Pichli talash',noRes:'Koi natija nahi mila. Dusra lafz aazmayein.',results:'nataij',back:'← Wapis',notes:'Mera note',saveNote:'Note save karein',saved:'Save ho gaya ✓',export:'Backup download karein',import:'Backup wapis layein',clearData:'Mera data saaf karein',clearSure:'Pasandeeda, notes aur history saaf kar dein?',favEmpty:'Abhi koi pasandeeda nahi. Kisi dua/hadees par ❤️ dabayein.',recent:'Haal hi mein dekha',lastRead:'Aakhri parhi hui jagah',score:'Score',next:'Agla sawal',restart:'Dobara shuru karein',correct:'Durust! ✓',wrong:'Ghalat. Durust jawab: ',ref:'Hawala',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic harf ka size',trSize:'Tarjumay ka size',storage:'Offline storage',version:'Version',offline:'📴 Internet band hai — app offline chal rahi hai',online:'✓ Internet wapis aa gaya',libSearch:'Library mein talash…',quizDone:'Quiz mukammal!',of:'mein se',question:'Sawal'},
+en:{deep:'🔎 Deep Search',deepD:'Search Quran verses, hadith, duas and seerah',lib:'📚 My Library',libD:'Favorites, notes and backup',quiz:'❓ Islamic Quiz',quizD:'Questions with references',adv:'⚙️ More Settings',advD:'Theme, Arabic size, storage',all:'All',quran:'Quran',hadith:'Hadith',duas:'Duas',seerat:'Seerah/History',topics:'Topics',searchPh:'Type a surah, verse, hadith or dua…',clear:'Clear',history:'Recent searches',noRes:'No results. Try another word.',results:'results',back:'← Back',notes:'My note',saveNote:'Save note',saved:'Saved ✓',export:'Download backup',import:'Restore backup',clearData:'Clear my data',clearSure:'Clear favorites, notes and history?',favEmpty:'No favorites yet. Tap ❤️ on any dua or hadith.',recent:'Recently viewed',lastRead:'Last read',score:'Score',next:'Next question',restart:'Restart',correct:'Correct! ✓',wrong:'Wrong. Correct answer: ',ref:'Reference',theme:'Theme',light:'Light',dark:'Dark',system:'System',arSize:'Arabic font size',trSize:'Translation font size',storage:'Offline storage',version:'Version',offline:'📴 You are offline — the app keeps working',online:'✓ Back online',libSearch:'Search your library…',quizDone:'Quiz complete!',of:'of',question:'Question'},
 ko:{deep:'🔎 깊은 검색',deepD:'꾸란 구절, 하디스, 두아, 시라 검색',lib:'📚 내 라이브러리',libD:'즐겨찾기, 메모, 백업',quiz:'❓ 이슬람 퀴즈',quizD:'출처가 있는 질문',adv:'⚙️ 추가 설정',advD:'테마, 아랍어 크기, 저장공간',all:'전체',quran:'꾸란',hadith:'하디스',duas:'두아',seerat:'시라/역사',topics:'주제',searchPh:'구절, 하디스 또는 두아 입력…',clear:'지우기',history:'최근 검색',noRes:'결과가 없습니다.',results:'개 결과',back:'← 뒤로',notes:'내 메모',saveNote:'메모 저장',saved:'저장됨 ✓',export:'백업 다운로드',import:'백업 복원',clearData:'내 데이터 지우기',clearSure:'즐겨찾기, 메모, 기록을 지울까요?',favEmpty:'즐겨찾기가 없습니다.',recent:'최근 본 항목',lastRead:'마지막 읽은 곳',score:'점수',next:'다음 질문',restart:'다시 시작',correct:'정답! ✓',wrong:'오답. 정답: ',ref:'출처',theme:'테마',light:'라이트',dark:'다크',system:'시스템',arSize:'아랍어 글자 크기',trSize:'번역 글자 크기',storage:'오프라인 저장공간',version:'버전',offline:'📴 오프라인입니다 — 앱은 계속 작동합니다',online:'✓ 온라인으로 돌아왔습니다',libSearch:'라이브러리 검색…',quizDone:'퀴즈 완료!',of:'/',question:'질문'}};
 function L(){try{return T[lang]||T.en;}catch(e){return T.en;}}
 function esc2(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -45,6 +45,62 @@ var SEERAT_KEYS=['seerat','anbiya','ghazwaat','islamic-history','sahaba','histor
 function catOf(k){if(HADITH_KEYS.some(function(x){return k.indexOf(x)>=0;}))return 'hadith';if(SEERAT_KEYS.some(function(x){return k.indexOf(x)>=0;}))return 'seerat';if(/dua|azkaar|munajat|subah|sham|namaz|zikr|darood/.test(k))return 'duas';return 'topics';}
 function highlight(text,q){var t=esc2(text);if(!q)return t;var i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0)return t;return t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length);}
 function snippet(text,q){text=String(text||'');var i=text.toLowerCase().indexOf(q.toLowerCase());if(i<0)return text.slice(0,140);return (i>40?'…':'')+text.slice(Math.max(0,i-40),i+110)+'…';}
+function normSearch(s){return String(s||'').toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]/g,'')
+  .replace(/[إأآٱٰ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d);})
+  .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+function saveSearchHist(q){var h=[];try{h=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
+  h=[q].concat(h.filter(function(x){return x!==q;})).slice(0,8);
+  try{localStorage.setItem('swz-search-hist',JSON.stringify(h));}catch(e){}}
+/* Asal gehra search: Quran surah/ayat + tamam folders. Homepage box aur
+   Gehri Talash dono yehi istemal karte hain, jhoota dawa nahi. */
+function searchAll(q,cat){
+  var ql=normSearch(q.trim()),hits=[];
+  if(ql.length<2)return hits;
+  try{
+    if(cat==='all'||cat==='quran'){
+      var ref=q.trim().match(/^(\d{1,3})\s*[:\/]\s*(\d{1,3})$/);
+      if(ref&&typeof SURAH_NAMES!=='undefined'){
+        var rs=+ref[1]-1,ra=+ref[2]-1;
+        if(SURAH_NAMES[rs]&&ra>=0&&ra<SURAH_NAMES[rs][3])
+          hits.push({cat:'quran',title:'Quran '+(rs+1)+':'+(ra+1)+' — '+SURAH_NAMES[rs][1],sub:SURAH_NAMES[rs][0],go:function(){quranSurahView(rs,ra,'tafsir');}});
+      }
+      if(typeof SURAH_NAMES!=='undefined')SURAH_NAMES.forEach(function(sn,i){
+        if(normSearch(sn[0]+' '+sn[1]+' '+sn[2]+' surah '+(i+1)+' سورة '+(i+1)).indexOf(ql)>=0)
+          hits.push({cat:'quran',title:(i+1)+'. '+sn[1]+' — '+sn[0],sub:sn[3]+' ayat',go:function(){quranSurahView(i,0,'tafsir');}});
+      });
+      if(typeof QURAN_FULL!=='undefined'&&ql.length>=3){
+        outer:for(var s2=0;s2<114;s2++){var sura=QURAN_FULL[s2];if(!sura)continue;
+          for(var a=0;a<sura.length;a++){var x=sura[a];
+            var hay=normSearch(x[0]+' '+x[1]+' '+x[2]+' '+(x[3]||''));
+            if(hay.indexOf(ql)>=0){(function(s2,a,x){hits.push({cat:'quran',title:'Quran '+(s2+1)+':'+(a+1)+' — '+SURAH_NAMES[s2][1],sub:snippet(x[2]||x[1],q),go:function(){quranSurahView(s2,a,'tafsir');}});})(s2,a,x);
+              if(hits.length>=60)break outer;}}}
+      }
+    }
+    if(cat!=='quran'&&typeof DATA!=='undefined'){
+      Object.keys(DATA).forEach(function(k){
+        if(cat!=='all'&&catOf(k)!==cat)return;
+        if(normSearch(fTitle(k)).indexOf(ql)>=0&&hits.length<80)
+          hits.push({cat:catOf(k),title:(DATA[k].icon||'')+' '+fTitle(k),sub:DATA[k].items.length+' items',go:(function(k){return function(){render(k);};})(k)});
+        DATA[k].items.forEach(function(it,i){
+          var tr={};try{tr=trOf(k+':'+i)||{};}catch(e){}
+          var hay=normSearch(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+(tr.ne||'')+' '+(tr.ue||'')+' '+(tr.nk||'')+' '+(tr.uk||''));
+          if(hay.indexOf(ql)>=0&&hits.length<80)
+            hits.push({cat:catOf(k),title:it.n||tr.ne||k,sub:fTitle(k)+' · '+snippet(it.u||tr.ue||it.a||'',q),go:(function(k){return function(){render(k);};})(k)});
+        });
+      });
+    }
+  }catch(e){}
+  return hits;
+}
+function renderHits(box,hits,q){
+  var l=L();
+  box.innerHTML='<p><b>'+hits.length+' '+esc2(l.results)+'</b></p>'+(hits.length?hits.slice(0,60).map(function(h,i){
+    return '<button class="upg-result" data-i="'+i+'">'+highlight(h.title,q)+'<small>'+esc2(l[h.cat]||h.cat)+' · '+highlight(h.sub,q)+'</small></button>';}).join('')
+    :'<p class="empty-note">'+esc2(l.noRes)+'</p>');
+  box.querySelectorAll('.upg-result').forEach(function(b){b.onclick=function(){saveSearchHist(q);hits[+b.dataset.i].go();};});
+}
 function deepSearchView(){
   var l=L(),m=mainEl();try{view='deepsearch';current=null;}catch(e){}
   var hist=[];try{hist=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
@@ -57,43 +113,7 @@ function deepSearchView(){
   bindBack();
   var cat='all',timer=null;
   var inp=document.getElementById('upgQ'),box=document.getElementById('upgRes');
-  function run(){
-    var q=inp.value.trim();if(q.length<2){box.innerHTML='';return;}
-    var ql=q.toLowerCase(),hits=[];
-    try{
-      if(cat==='all'||cat==='quran'){
-        if(typeof SURAH_NAMES!=='undefined')SURAH_NAMES.forEach(function(sn,i){
-          if((sn[0]+' '+sn[1]+' '+sn[2]+' '+(i+1)).toLowerCase().indexOf(ql)>=0)
-            hits.push({cat:'quran',title:(i+1)+'. '+sn[1]+' — '+sn[0],sub:sn[3]+' ayat',go:function(){quranSurahView(i,0,'tafsir');}});
-        });
-        if(typeof QURAN_FULL!=='undefined'&&q.length>=3){
-          outer:for(var s=0;s<114;s++){var sura=QURAN_FULL[s];if(!sura)continue;
-            for(var a=0;a<sura.length;a++){var x=sura[a];var hay=(x[0]+' '+x[1]+' '+x[2]+' '+(x[3]||'')).toLowerCase();
-              if(hay.indexOf(ql)>=0){(function(s,a,x){hits.push({cat:'quran',title:'Quran '+(s+1)+':'+(a+1)+' — '+SURAH_NAMES[s][1],sub:snippet(x[2]||x[1],q),go:function(){quranSurahView(s,a,'tafsir');}});})(s,a,x);
-                if(hits.length>=60)break outer;}}}
-        }
-      }
-      if(cat!=='quran'&&typeof DATA!=='undefined'){
-        Object.keys(DATA).forEach(function(k){
-          if(cat!=='all'&&catOf(k)!==cat)return;
-          DATA[k].items.forEach(function(it,i){
-            var tr={};try{tr=trOf(k+':'+i)||{};}catch(e){}
-            var hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+(tr.ne||'')+' '+(tr.ue||'')+' '+(tr.nk||'')+' '+(tr.uk||'')).toLowerCase();
-            if(hay.indexOf(ql)>=0&&hits.length<80)
-              hits.push({cat:catOf(k),title:it.n||tr.ne||k,sub:fTitle(k)+' · '+snippet(it.u||tr.ue||it.a||'',q),go:(function(k){return function(){render(k);};})(k)});
-          });
-        });
-      }
-    }catch(e){}
-    box.innerHTML='<p><b>'+hits.length+' '+esc2(l.results)+'</b></p>'+(hits.length?hits.slice(0,60).map(function(h,i){
-      return '<button class="upg-result" data-i="'+i+'">'+highlight(h.title,q)+'<small>'+esc2(l[h.cat]||h.cat)+' · '+highlight(h.sub,q)+'</small></button>';}).join('')
-      :'<p class="empty-note">'+esc2(l.noRes)+'</p>');
-    box.querySelectorAll('.upg-result').forEach(function(b){b.onclick=function(){
-      var h2=[];try{h2=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
-      h2=[q].concat(h2.filter(function(x){return x!==q;})).slice(0,8);
-      localStorage.setItem('swz-search-hist',JSON.stringify(h2));
-      hits[+b.dataset.i].go();};});
-  }
+  function run(){var q=inp.value.trim();if(q.length<2){box.innerHTML='';return;}renderHits(box,searchAll(q,cat),q);}
   inp.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,250);});
   m.querySelectorAll('#upgCats .upg-chip').forEach(function(b){b.onclick=function(){
     m.querySelectorAll('#upgCats .upg-chip').forEach(function(x){x.classList.remove('active');});
@@ -101,6 +121,37 @@ function deepSearchView(){
   m.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){inp.value=b.dataset.h;run();};});
   document.getElementById('upgClear').onclick=function(){inp.value='';box.innerHTML='';inp.focus();};
   inp.focus();
+}
+/* Homepage search box: sirf menu/folder nahi, poori app search hoti hai */
+function injectHomeSearch(){
+  var inp=document.getElementById('searchInput');
+  if(!inp||inp.dataset.deepSearch)return;
+  var box=document.getElementById('searchResults');if(!box)return;
+  inp.dataset.deepSearch='1';
+  var l=L();inp.placeholder=l.searchPh;inp.setAttribute('aria-label',l.deep);
+  var tools=document.createElement('div');tools.className='home-search-tools';
+  tools.innerHTML='<div class="upg-chips" id="homeCats">'+['all','quran','hadith','duas','seerat','topics'].map(function(c,i){return '<button type="button" class="upg-chip'+(i===0?' active':'')+'" data-c="'+c+'">'+esc2(l[c])+'</button>';}).join('')+
+    '<button type="button" class="upg-chip" id="homeClear">'+esc2(l.clear)+'</button></div><div class="upg-chips" id="homeHist"></div>';
+  box.parentNode.insertBefore(tools,box);
+  var cat='all',timer=null;
+  function showHist(){
+    var hist=[];try{hist=JSON.parse(localStorage.getItem('swz-search-hist')||'[]');}catch(e){}
+    var hb=tools.querySelector('#homeHist');
+    hb.innerHTML=hist.length?'<small><b>'+esc2(l.history)+':</b></small>'+hist.map(function(h){return '<button type="button" class="upg-chip" data-h="'+esc2(h)+'">'+esc2(h)+'</button>';}).join(''):'';
+    hb.querySelectorAll('[data-h]').forEach(function(b){b.onclick=function(){inp.value=b.dataset.h;run();};});
+  }
+  function run(){
+    var q=inp.value.trim();
+    if(q.length<2){box.innerHTML='';showHist();return;}
+    renderHits(box,searchAll(q,cat),q);
+  }
+  inp.oninput=function(){clearTimeout(timer);timer=setTimeout(run,250);};
+  inp.addEventListener('focus',showHist);
+  tools.querySelectorAll('#homeCats [data-c]').forEach(function(b){b.onclick=function(){
+    tools.querySelectorAll('#homeCats [data-c]').forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');cat=b.dataset.c;run();};});
+  tools.querySelector('#homeClear').onclick=function(){inp.value='';box.innerHTML='';showHist();inp.focus();};
+  showHist();
 }
 
 /* ---------- personal library: favorites + notes + backup ---------- */
@@ -303,8 +354,8 @@ document.addEventListener('keydown',function(e){
 });
 
 function init(){
-  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();injectAyatButtons();injectUnsubscribe();
-  var mo=new MutationObserver(function(){injectDrawer();injectHome();injectAyatButtons();injectUnsubscribe();});
+  applyUpgradePrefs();offlineBanner();injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();
+  var mo=new MutationObserver(function(){injectDrawer();injectHome();injectHomeSearch();injectAyatButtons();injectUnsubscribe();});
   mo.observe(document.body,{childList:true,subtree:true});
   /* skip link for keyboard/screen-reader users */
   if(!document.querySelector('.skip-link')){
