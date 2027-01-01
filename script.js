@@ -126,7 +126,8 @@ const COUNT_LABEL={
  muwatta:['حدیثیں','hadiths','하디스'],musnadahmad:['حدیثیں','hadiths','하디스'],ibnhibban:['حدیثیں','hadiths','하디스'],
  mustadrak:['حدیثیں','hadiths','하디스'],mishkat:['حدیثیں','hadiths','하디스'],mishkat2:['حدیثیں','hadiths','하디스'],
  seerattimeline:['واقعات','events','사건'],sahaba:['صحابہ','Companions','교우'],masailroz:['مسائل','issues','문제'],
- hajjumrah:['قدم','steps','단계'],bachonkahaniyan:['کہانیاں','stories','이야기']};
+ hajjumrah:['قدم','steps','단계'],bachonkahaniyan:['کہانیاں','stories','이야기'],
+ nasab:['حصے','parts','부분'],sahabaSilsila:['صحابہ','Companions','교우'],tabieen:['تابعین','Tabi\'een','타비인'],imam:['امام و شاگرد','imams & students','이맘과 제자'],muhaddiseen:['محدثین','muhadditheen','하디스 학자']};
 function countLabel(k){if(selLang==='ar'&&COUNT_AR[k])return COUNT_AR[k];const L=COUNT_LABEL[k];if(!L)return t().duas;return lang==='ur'?L[0]:lang==='ko'?L[2]:L[1];}
 const TITLE_UR={bukhari:'صحیح بخاری کی حدیثیں',muslim:'صحیح مسلم کی حدیثیں',abudawud:'سنن ابوداؤد کی حدیثیں',tirmizi:'جامع ترمذی کی حدیثیں',nasai:'سنن نسائی کی حدیثیں',ibnmajah:'سنن ابن ماجہ کی حدیثیں',muwatta:'موطا امام مالک کی حدیثیں',musnadahmad:'مسند احمد کی حدیثیں',ibnhibban:'صحیح ابن حبان کی حدیثیں',mustadrak:'مستدرک حاکم کی حدیثیں',mishkat:'مشکوٰۃ المصابیح کی حدیثیں',mishkat2:'مشکوٰۃ المصابیح کی مزید حدیثیں'};
 function applyLang(){
@@ -335,7 +336,7 @@ function render(k,opts){dashHeader(false);
   if(k==='quranfull'){quranListView();return;}
   const s=DATA[k];
   main.innerHTML=`<button class="back" id="back">${t().back}</button>
-  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+`<div class="${['seerat','anbiya','ghazwaat','islamic-history'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
+  <div class="sec-head"><h2>${s.icon} ${esc(fTitle(k))}</h2><p>${esc(fDesc(k))}</p></div>`+`<div class="${['seerat','anbiya','ghazwaat','islamic-history','nasab','sahabaSilsila','tabieen','imam','muhaddiseen'].includes(k)?'timeline':''}">`+s.items.map((it,i)=>cardHTML(k,it,i)).join('')+`</div>`;
   document.getElementById('back').onclick=()=>{
     if(history.state&&history.state.folder===k)history.back();
     else home(k);
@@ -488,7 +489,7 @@ function bindSearch(){
     const q=inp.value.trim().toLowerCase();
     if(q.length<2){box.innerHTML='';return;}
     const hits=[];
-    for(const k of keys){
+    for(const k of Object.keys(DATA)){
       DATA[k].items.forEach((it,i)=>{
         const tr=trOf(k+':'+i);const hay=(it.n+' '+(it.a||'')+' '+(it.u||'')+' '+(it.i||'')+' '+(tr.ne||'')+' '+(tr.ue||'')+' '+(tr.nk||'')+' '+(tr.uk||'')+' '+fTitle(k)).toLowerCase();
         if(hay.includes(q))hits.push([k,it,i]);
@@ -990,7 +991,7 @@ const GROUPS=[
   ur:['دعائیں موقع کے حساب سے','سفر، کھانا، گھر، بیماری، رزق اور بچوں کے لیے'],
   en:['Duas by Occasion','Travel, food, home, illness, rizq and for children'],
   ko:['상황별 두아','여행, 식사, 집, 질병, 생계와 어린이를 위해']},
- {id:'historyG',icon:'🕌',folders:['seerat','anbiya','ghazwaat','islamic-history','seerattimeline','sahaba'],
+ {id:'historyG',icon:'🕌',folders:['seerat','anbiya','ghazwaat','islamic-history','seerattimeline','sahaba','nasab','sahabaSilsila','tabieen','imam','muhaddiseen'],
   ur:['سیرت اور تاریخ','نبی ﷺ، انبیا، غزوات اور اسلامی تاریخ'],
   en:['Seerah & History','The Prophet ﷺ, prophets, battles and Islamic history'],
   ko:['시라와 역사','예언자 ﷺ, 예언자들, 전투와 이슬람 역사']}
@@ -1716,7 +1717,8 @@ bachonkahaniyan:['🎈','#fff7ed','#ea580c'],seerat:['🕌','#e9f5ec','#0b6b4a']
 ghazwaat:['⚔️','#f1f5f9','#475569'],'islamic-history':['🏛️','#fdf3d3','#92400e'],
 seerattimeline:['🗓️','#e6f7f5','#0f766e'],sahaba:['⭐','#fff6da','#b8860b'],
 manzil:['🛡️','#e6f0fd','#1e40af'],namaznabvi:['🕌','#e9f5ec','#0b6b4a'],hisnulmuslim:['🏰','#e0e7ff','#4338ca'],
-soneazkar:['🌙','#eef2ff','#4338ca'],namesMuhammad:['🌟','#fff6da','#b8860b']};
+soneazkar:['🌙','#eef2ff','#4338ca'],namesMuhammad:['🌟','#fff6da','#b8860b'],
+ nasab:['🌙','#e9f5ec','#0b6b4a'],sahabaSilsila:['⭐','#fff6da','#b8860b'],tabieen:['🌿','#eef7e6','#4d7c0f'],imam:['🕌','#e6f7f5','#0f766e'],muhaddiseen:['📚','#fdf3d3','#a16207']};
 const folderLook=k=>FOLDER_LOOK[k]||['📁','#fffdf5','#b8860b'];
 /* Roz ki ayat/hadeeth card ka background roz badle (date hisaab se,
    offline CSS gradient + Islami pattern, koi tasveer nahi) */
@@ -2042,14 +2044,14 @@ document.querySelectorAll('[data-foot="copyright"]').forEach(b=>b.onclick=()=>po
 (function(){
   /* Counts pehle sahi hon: translations+expansion files SAB SE PEHLE,
      Quran ki 9MB files sab se aakhir mein (warna Subah 16 dikhta tha) */
-  const files=['add-general.js','add-worship.js','add-content-dec28.js','islam-expand.js','add-hadith.js','dedupe.js','dedupe2.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
+  const files=['add-general.js','add-worship.js','add-content-dec28.js','add-ulama.js','islam-expand.js','add-hadith.js','dedupe.js','dedupe2.js','languages.js','quran-full-1.js','quran-full-2.js','quran-full-3.js','quran-full-4.js','quran-full-5.js','quran-full-6.js','quran-full-7.js'];
   let i=0;
   const refresh=()=>{try{applyLang();buildDrawer();if(view==='home'&&!current)home();}catch(e){}};
   const next=()=>{
     if(i>=files.length){refresh();return;}
     const f=files[i++];
-    const sc=document.createElement('script');sc.src=f+'?v=110';
-    sc.onload=()=>{if(i<=7)refresh();next();}; /* i=7 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
+    const sc=document.createElement('script');sc.src=f+'?v=113';
+    sc.onload=()=>{if(i<=8)refresh();next();}; /* i=7 dedupe2.js: duplicate khatam hote hi homepage refresh, Quran load ka intezar nahi (Malik 2026-12-27) */
     sc.onerror=next;document.body.appendChild(sc);
   };
   next();
