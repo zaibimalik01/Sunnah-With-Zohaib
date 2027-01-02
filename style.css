@@ -819,3 +819,10 @@ body.dark .dash-ayat-tr,body.dark .dash-continue-text span,body.dark .dash-dua-t
 body.dark .dash-feat{color:#e8f3ec}
 body.dark .dash-feat-head h3,body.dark .dash-continue-text b,body.dark .dash-dua-text b{color:#fdf3d3}
 @media(max-width:480px){.dash-prayer-main{max-width:60%}.dash-next-name{font-size:1.65rem}.dash-next-time{font-size:2.05rem}.dash-mosque{width:40%;inset-inline-end:12px;top:14px}.dash-quran-icon{display:none}}
+
+/* v116: LTR (English) mode mein bhi Urdu/Arabic lafz Nastaleeq/Traditional Arabic mein.
+   Manrope/Fraunces pehle rehte hain (English waisa hi), Urdu glyphs Nastaleeq par girte hain,
+   taake jis device par Urdu font na ho wahan tofu boxes na aayein. Tartib/settings same. */
+body.ltr,body.ltr button,body.ltr input,body.ltr select,body.ltr textarea,body.ltr p,body.ltr .fdesc,body.ltr .daily-tr,body.ltr .urdu,body.ltr .imp,body.ltr .sharah,body.ltr .sec-head p,body.ltr .dash,footer,footer a,footer p,footer small,footer .flink{font-family:'Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',system-ui,sans-serif}
+body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo,body.ltr .mailing h3,body.ltr .sec-head h2,body.ltr .group-head h3,body.ltr .card h3,footer .flogo{font-family:'Fraunces','Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',serif}
+html:not([lang="ur"]) .urdu,html:not([lang="ur"]) .imp,html:not([lang="ur"]) .sharah,html:not([lang="ur"]) .daily-tr,html:not([lang="ur"]) .grade-line{font-family:'Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',system-ui,sans-serif!important}
