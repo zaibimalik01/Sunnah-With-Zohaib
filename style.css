@@ -826,3 +826,13 @@ body.dark .dash-feat-head h3,body.dark .dash-continue-text b,body.dark .dash-dua
 body.ltr,body.ltr button,body.ltr input,body.ltr select,body.ltr textarea,body.ltr p,body.ltr .fdesc,body.ltr .daily-tr,body.ltr .urdu,body.ltr .imp,body.ltr .sharah,body.ltr .sec-head p,body.ltr .dash,footer,footer a,footer p,footer small,footer .flink{font-family:'Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',system-ui,sans-serif}
 body.ltr h1,body.ltr h2,body.ltr h3,body.ltr .folder b,body.ltr .flogo,body.ltr .mailing h3,body.ltr .sec-head h2,body.ltr .group-head h3,body.ltr .card h3,footer .flogo{font-family:'Fraunces','Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',serif}
 html:not([lang="ur"]) .urdu,html:not([lang="ur"]) .imp,html:not([lang="ur"]) .sharah,html:not([lang="ur"]) .daily-tr,html:not([lang="ur"]) .grade-line{font-family:'Manrope','Noto Sans KR','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Traditional Arabic',system-ui,sans-serif!important}
+
+/* v117: chhote Urdu labels parhne ke qabil — Nastaleeq chhote size par bohat chhota
+   dikhta hai, is liye bottom-nav, prayer-time, feature aur language labels ka size
+   thora barhaya. Tartib/settings/layout same, sirf font-size. */
+.bnav-item small{font-size:13.5px;line-height:1.7}
+.dash-time span{font-size:.98rem!important;line-height:1.7}
+.dash-feat-label{font-size:.95rem!important}
+header .lang-select-btn{font-size:.82rem!important}
+#bismillahSplash .bs-by{font-size:1rem!important}
+.tagu{font-size:1.05rem}
