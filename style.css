@@ -836,3 +836,18 @@ html:not([lang="ur"]) .urdu,html:not([lang="ur"]) .imp,html:not([lang="ur"]) .sh
 header .lang-select-btn{font-size:.82rem!important}
 #bismillahSplash .bs-by{font-size:1rem!important}
 .tagu{font-size:1.05rem}
+
+/* v118: Nastaleeq glyphs nominal size se bohat chhote render hote hain, is liye
+   Urdu mode ke chhote labels ka size mazeed barhaya taake parhne ke qabil hon.
+   Sirf Urdu mode; English/LTR sizes aur tartib/settings same. */
+html[lang="ur"] .bnav-item small{font-size:21px;line-height:1.55}
+html[lang="ur"] .dash-time span{font-size:1.45rem!important;line-height:1.55}
+html[lang="ur"] .dash-feat-label{font-size:1.35rem!important;line-height:1.55}
+html[lang="ur"] .dash-salaam{font-size:1.35rem}
+html[lang="ur"] .dash-hijri{font-size:1.25rem}
+html[lang="ur"] .dash-next-label{font-size:1.3rem}
+html[lang="ur"] .dash-remain{font-size:1.2rem}
+html[lang="ur"] .dash-place{font-size:1.15rem}
+html[lang="ur"] .tagu{font-size:1.45rem;line-height:1.9}
+html[lang="ur"] #bismillahSplash .bs-by{font-size:1.35rem!important}
+header .lang-select-btn{font-size:.95rem!important;width:min(232px,calc(100vw - 120px))!important;min-width:min(232px,calc(100vw - 120px))!important;max-width:min(232px,calc(100vw - 120px))!important;height:52px!important;min-height:52px!important;max-height:52px!important}
